@@ -8,6 +8,53 @@ export function integrationSetupUrl(provider: IntegrationProvider): string {
   return `${INTEGRATIONS_SETUP_DOCS_URL}#${provider}`;
 }
 
+/** GitHub's limit on the length of a GitHub App's name. */
+const GITHUB_APP_NAME_MAX_LENGTH = 34;
+
+/**
+ * GitHub's "New GitHub App" form, filled in for this instance through the URL
+ * parameters in GitHub's "Registering a GitHub App using URL parameters": the
+ * dashboard as the homepage, the API's setup route as the Setup URL, no OAuth on
+ * install, no webhook, private to its owner, and only the permissions Nijam uses.
+ * With `githubOrg` the app is registered on that GitHub organization, otherwise on
+ * the personal account of whoever opens the link.
+ *
+ * The link only fills in the form. The operator creates the app, generates its
+ * private key and sets the app's variables in `.env`; nothing reaches the API.
+ */
+export function githubAppRegistrationUrl({
+  apiUrl,
+  dashboardUrl,
+  githubOrg,
+}: {
+  apiUrl: string;
+  dashboardUrl: string;
+  githubOrg: string;
+}): string {
+  const org = githubOrg.trim();
+  const base = org
+    ? `https://github.com/organizations/${encodeURIComponent(org)}/settings/apps/new`
+    : 'https://github.com/settings/apps/new';
+  // App names are unique across GitHub, so suggest one that names this instance.
+  // The operator can change it on the form.
+  const name = `Nijam for ${org || new URL(dashboardUrl).hostname}`
+    .slice(0, GITHUB_APP_NAME_MAX_LENGTH)
+    .trim();
+  const params = new URLSearchParams({
+    name,
+    url: dashboardUrl,
+    setup_url: `${apiUrl}/v1/integrations/github/setup`,
+    setup_on_update: 'true',
+    request_oauth_on_install: 'false',
+    public: 'false',
+    webhook_active: 'false',
+    checks: 'write',
+    pull_requests: 'write',
+    metadata: 'read',
+  });
+  return `${base}?${params.toString()}`;
+}
+
 /**
  * The line a "not connected" panel shows while the API reports `configured: false`.
  * On an instance someone runs, that means its operator has not registered the app

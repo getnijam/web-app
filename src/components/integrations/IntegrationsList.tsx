@@ -80,6 +80,17 @@ interface Entry {
   installing: boolean;
 }
 
+/** Takes an admin to the GitHub page, which builds this instance's registration link. */
+function RegisterGitHubAppLink({ orgId }: { orgId: string }) {
+  return (
+    <Button asChild size="sm">
+      <Link to={ORG_INTEGRATIONS_GITHUB_ROUTE} params={{ orgId } as never}>
+        Register app
+      </Link>
+    </Button>
+  );
+}
+
 /** One available/coming-soon integration row: a logo badge, then a title + description
  *  beside the action. On mobile the action drops below the text (starting after the
  *  badge) instead of squeezing it into a narrow column. */
@@ -241,8 +252,17 @@ export function IntegrationsList({ orgId }: { orgId: string }) {
   const connectButton = (e: Entry) => {
     // An unconfigured integration is a state of the instance, so it comes before the
     // role check: "ask an admin" would send a member to someone who cannot connect it
-    // either. Admins also get the link to the operator guide.
-    if (!e.configured) return <NotConfigured provider={e.key} showGuide={isAdmin} />;
+    // either. Admins also get the link to the operator guide, and for GitHub the way to
+    // the page that opens GitHub's registration form already filled in.
+    if (!e.configured) {
+      return (
+        <NotConfigured
+          provider={e.key}
+          showGuide={isAdmin}
+          action={e.key === 'github' && <RegisterGitHubAppLink orgId={orgId} />}
+        />
+      );
+    }
     if (!isAdmin)
       return <Text className="text-sm text-muted-foreground">Ask an admin to connect.</Text>;
     return (
