@@ -33,7 +33,9 @@ import { GitHubLogo } from './GitHubLogo';
 import { GitLabLogo } from './GitLabLogo';
 import { TeamsLogo } from './TeamsLogo';
 import { DiscordLogo } from './DiscordLogo';
+import { NotConfigured } from './NotConfigured';
 import { openExternal } from '@/lib/navigation';
+import type { IntegrationProvider } from '@/lib/integration-setup';
 
 const TRIGGER_SUMMARY: Record<string, string> = {
   every: 'every run',
@@ -64,7 +66,7 @@ const COMING_SOON = [
 ];
 
 interface Entry {
-  key: string;
+  key: IntegrationProvider;
   name: string;
   to: string;
   desc: string;
@@ -237,11 +239,12 @@ export function IntegrationsList({ orgId }: { orgId: string }) {
   const available = entries.filter((e) => !e.connected);
 
   const connectButton = (e: Entry) => {
+    // An unconfigured integration is a state of the instance, so it comes before the
+    // role check: "ask an admin" would send a member to someone who cannot connect it
+    // either. Admins also get the link to the operator guide.
+    if (!e.configured) return <NotConfigured provider={e.key} showGuide={isAdmin} />;
     if (!isAdmin)
       return <Text className="text-sm text-muted-foreground">Ask an admin to connect.</Text>;
-    // Same tag treatment as the not-yet-built integrations below: an unconfigured
-    // integration is a state of the product, not a sentence the reader must parse.
-    if (!e.configured) return <Badge variant="outline">Not yet available</Badge>;
     return (
       <Button
         variant={e.connected ? 'outline' : 'default'}

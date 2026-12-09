@@ -17,3 +17,10 @@ export const SOURCE_URL = 'https://github.com/getnijam';
 
 /** The self-hosting deploy guide on the docs site. */
 export const SELF_HOSTING_DOCS_URL = 'https://docs.nijam.dev/self-hosting/deploy/';
+
+/**
+ * The operator guide for the Slack app, GitHub App and GitLab application an instance
+ * has to register before those integrations can be connected. Each provider has its
+ * own section (`#slack`, `#github`, `#gitlab`).
+ */
+export const INTEGRATIONS_SETUP_DOCS_URL = 'https://docs.nijam.dev/self-hosting/integrations/';

@@ -44,7 +44,9 @@ import { SlackLogo } from './SlackLogo';
 import { IntegrationHeader } from './IntegrationHeader';
 import { SlackPreview, type PreviewState } from './SlackPreview';
 import { Segmented } from './Segmented';
+import { NotConfigured } from './NotConfigured';
 import { openExternal } from '@/lib/navigation';
+import { notConfiguredHint } from '@/lib/integration-setup';
 
 type TriggerMode = SlackStatusResponse['triggerMode'];
 type DetailLevel = SlackStatusResponse['detailLevel'];
@@ -268,15 +270,23 @@ function SlackDetailInner({
         <SettingsPanel title="Slack">
           <SettingsRow
             label="Not connected"
-            hint="Connect a Slack workspace to start posting run results."
+            hint={
+              data.configured
+                ? 'Connect a Slack workspace to start posting run results.'
+                : notConfiguredHint('Slack')
+            }
           >
-            <Flex>
-              <Button asChild variant="outline">
-                <Link to={ORG_INTEGRATIONS_ROUTE} params={{ orgId }}>
-                  Back to integrations
-                </Link>
-              </Button>
-            </Flex>
+            {data.configured ? (
+              <Flex>
+                <Button asChild variant="outline">
+                  <Link to={ORG_INTEGRATIONS_ROUTE} params={{ orgId }}>
+                    Back to integrations
+                  </Link>
+                </Button>
+              </Flex>
+            ) : (
+              <NotConfigured provider="slack" showGuide={isAdmin} />
+            )}
           </SettingsRow>
         </SettingsPanel>
       ) : (
