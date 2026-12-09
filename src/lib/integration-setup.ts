@@ -11,11 +11,16 @@ export function integrationSetupUrl(provider: IntegrationProvider): string {
 /** GitHub's limit on the length of a GitHub App's name. */
 const GITHUB_APP_NAME_MAX_LENGTH = 34;
 
+/** What the app's page on GitHub says it does. */
+const GITHUB_APP_DESCRIPTION =
+  'Posts a check and a test results comment on pull requests whose tests report to Nijam.';
+
 /**
  * GitHub's "New GitHub App" form, filled in for this instance through the URL
- * parameters in GitHub's "Registering a GitHub App using URL parameters": the
- * dashboard as the homepage, the API's setup route as the Setup URL, no OAuth on
- * install, no webhook, private to its owner, and only the permissions Nijam uses.
+ * parameters in GitHub's "Registering a GitHub App using URL parameters": a
+ * description, the dashboard as the homepage, the API's setup route as the Setup
+ * URL, no OAuth on install, no webhook, private to its owner, and only the
+ * permissions Nijam uses.
  * With `githubOrg` the app is registered on that GitHub organization, otherwise on
  * the personal account of whoever opens the link.
  *
@@ -42,6 +47,7 @@ export function githubAppRegistrationUrl({
     .trim();
   const params = new URLSearchParams({
     name,
+    description: GITHUB_APP_DESCRIPTION,
     url: dashboardUrl,
     setup_url: `${apiUrl}/v1/integrations/github/setup`,
     setup_on_update: 'true',
