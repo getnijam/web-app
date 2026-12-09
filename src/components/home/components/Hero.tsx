@@ -103,7 +103,7 @@ export function Hero() {
 
             <Text className="mt-4 max-w-lg text-sm text-pretty text-muted-foreground">
               Your own instance has no limits. The hosted sandbox is free for one organization and
-              100 tests a month, enough to see your own suite in it.
+              1,000 tests a month, enough to see your own suite in it.
             </Text>
           </div>
 

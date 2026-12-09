@@ -63,7 +63,7 @@ export function CTA({
           </Button>
         </Flex>
         <Text className="mt-4.5 text-xs text-background/60">
-          Open source · the hosted sandbox is free for one organization and 100 tests a month ·
+          Open source · the hosted sandbox is free for one organization and 1,000 tests a month ·
           works with GitHub Actions, Jenkins, GitLab CI and CircleCI
         </Text>
       </Reveal>

@@ -133,7 +133,7 @@ function TermsPage() {
 
       <Section title="7. Usage limits & fair use">
         <P>
-          The Service is limited to 100 test results per organization in each monthly cycle and to
+          The Service is limited to 1,000 test results per organization in each monthly cycle and to
           one organization per account. A test result is one reported attempt, so retries and shards
           count, and Playwright, pytest, and Vitest count the same. When an organization reaches the
           limit, ingestion pauses until its next cycle starts; a cycle starts each month on the day

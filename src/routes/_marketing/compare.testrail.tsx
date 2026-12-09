@@ -158,7 +158,7 @@ const GROUPS: CompareGroup[] = [
       {
         feature: 'Free hosted tier',
         competitor: { state: 'partial', text: 'Trial' },
-        nijam: { state: 'partial', text: 'Sandbox only: 100 tests a month, one organization' },
+        nijam: { state: 'partial', text: 'Sandbox only: 1,000 tests a month, one organization' },
       },
       {
         feature: 'Automated-first',
@@ -238,7 +238,7 @@ const NIJAM_COST = [
   'Open source under the MIT license, nothing to buy',
   'Unlimited members on your own instance, no seats to count',
   'Reads your CI reports directly, no mapping',
-  'Hosted sandbox to try it: free, 100 tests a month, one organization',
+  'Hosted sandbox to try it: free, 1,000 tests a month, one organization',
 ];
 
 const FAQS: { q: string; a: string }[] = [

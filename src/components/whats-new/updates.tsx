@@ -92,7 +92,7 @@ export const UPDATES: Update[] = [
         heading: 'nijam.dev is now a hosted sandbox',
         body: 'The hosted service stays free, as a place to see Nijam working on your own suite. It is the same build with two limits set.',
         bullets: [
-          '100 test results per organization each month. A test result is one reported attempt, so retries and shards count.',
+          '1,000 test results per organization each month. A test result is one reported attempt, so retries and shards count.',
           'One organization per account, with unlimited members.',
           'Every feature except single sign-on.',
           'At the limit, reporting pauses and resumes at the next monthly cycle. It never fails your CI.',

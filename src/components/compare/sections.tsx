@@ -155,7 +155,7 @@ const NIJAM_COST_ROWS = [
   'Your own instance: no test limit, no organization limit',
   'Runs and artifacts in your own Postgres and storage',
   'Unlimited members, every feature included',
-  'Hosted sandbox to try it: free, 100 tests a month, one organization',
+  'Hosted sandbox to try it: free, 1,000 tests a month, one organization',
 ];
 
 /**
