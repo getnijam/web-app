@@ -7,15 +7,9 @@ import {
   LOGIN_ROUTE,
   SELF_HOST_ROUTE,
 } from '@/lib/routes';
-import { SOURCE_URL } from '@/lib/cloud';
 import { motion, type Transition } from 'motion/react';
 import { HugeiconsIcon } from '@hugeicons/react';
-import {
-  ArrowUpRight01Icon,
-  Cancel01Icon,
-  Menu01Icon,
-  SourceCodeIcon,
-} from '@hugeicons/core-free-icons';
+import { ArrowUpRight01Icon, Cancel01Icon, Menu01Icon } from '@hugeicons/core-free-icons';
 import { useQuery } from '@tanstack/react-query';
 import { meQueryOptions } from '@/lib/me-query';
 import { DashboardLink } from './DashboardLink';
@@ -145,10 +139,10 @@ function DesktopNavLinks() {
  * Home/marketing nav: one floating bordered card under the top edge, modeled on
  * reframe.shadcn.io, the SAME shell for everyone. Only the right-side cluster
  * changes with the session: a skeleton while /me loads, signed-in (dashboard +
- * account menu) or guest (log in + self-host). The source link sits beside it in
- * every state. Below `lg` the links (and the source link) collapse into a
- * hamburger menu that expands inside the card: five links plus the cluster do
- * not fit a tablet-width card.
+ * account menu) or guest (log in, the one primary button). Self-host is a nav
+ * link only, and the source link lives in the footer. Below `lg` the links
+ * collapse into a hamburger menu that expands inside the card: five links plus
+ * the cluster do not fit a tablet-width card.
  */
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -171,12 +165,7 @@ export function Nav() {
   let actions: ReactNode;
   let menuExtras: ReactNode = null;
   if (me.isLoading) {
-    actions = (
-      <Flex align="center" gap={2}>
-        <Skeleton className="h-8 w-14" />
-        <Skeleton className="h-8 w-20 rounded-full" />
-      </Flex>
-    );
+    actions = <Skeleton className="h-7 w-18 rounded-full" />;
   } else if (user) {
     actions = (
       <>
@@ -193,19 +182,9 @@ export function Nav() {
     );
   } else {
     actions = (
-      <>
-        <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-          <Link to={LOGIN_ROUTE}>Log in</Link>
-        </Button>
-        <Button asChild size="sm" className="rounded-full px-4">
-          <Link to={SELF_HOST_ROUTE}>Self-host</Link>
-        </Button>
-      </>
-    );
-    menuExtras = (
-      <Link to={LOGIN_ROUTE} className={cn(LINK, 'sm:hidden')} onClick={closeMenu}>
-        Log in
-      </Link>
+      <Button asChild size="sm" className="rounded-full px-4">
+        <Link to={LOGIN_ROUTE}>Log in</Link>
+      </Button>
     );
   }
 
@@ -233,12 +212,6 @@ export function Nav() {
             <DesktopNavLinks />
             <Flex align="center" gap={2} className="ml-auto shrink-0">
               <ThemeSegmentedControl minified />
-              <Button asChild variant="ghost" size="sm" className="hidden lg:inline-flex">
-                <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
-                  <HugeiconsIcon icon={SourceCodeIcon} size={14} strokeWidth={2} />
-                  Source
-                </a>
-              </Button>
               {actions}
               <Button
                 variant="ghost"
@@ -262,15 +235,6 @@ export function Nav() {
               className="w-full pt-2 pb-1 lg:hidden"
             >
               <NavLinks onNavigate={closeMenu} />
-              <a
-                href={SOURCE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(LINK, LINK_INACTIVE)}
-                onClick={closeMenu}
-              >
-                Source
-              </a>
               {menuExtras}
             </Flex>
           )}
