@@ -19,6 +19,7 @@ import { Text } from '@/components/ui/text';
 import { ErrorBanner } from '@/components/states/ErrorState';
 import { LoadingState } from '@/components/states/LoadingState';
 import { isApiError } from '@/lib/api-error';
+import { tooLongMessage } from '@/lib/form-messages';
 import { redirectAuthedToDashboard } from '@/lib/auth-redirect';
 import { IS_NIJAM_CLOUD } from '@/lib/cloud';
 import { useInstance } from '@/lib/instance';
@@ -49,9 +50,17 @@ export const Route = createFileRoute('/signup')({
 });
 
 const SignupSchema = z.object({
-  name: z.string().min(1, 'Enter your name.').max(80).optional().or(z.literal('')),
+  name: z
+    .string()
+    .min(1, 'Enter your name.')
+    .max(80, tooLongMessage(80))
+    .optional()
+    .or(z.literal('')),
   email: z.string().email('Enter a valid email address.'),
-  password: z.string().min(8, 'Password must be at least 8 characters.').max(128),
+  password: z
+    .string()
+    .min(8, 'Password must be at least 8 characters.')
+    .max(128, tooLongMessage(128)),
 });
 type SignupForm = z.infer<typeof SignupSchema>;
 

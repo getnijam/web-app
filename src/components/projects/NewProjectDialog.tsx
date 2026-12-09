@@ -22,6 +22,7 @@ import { ErrorBanner } from '@/components/states/ErrorState';
 import { FieldError } from '@/components/auth/AuthLayout';
 import { track } from '@/lib/betterstack';
 import { isApiError } from '@/lib/api-error';
+import { tooLongMessage } from '@/lib/form-messages';
 import { notify } from '@/lib/notify';
 import { GlyphPicker } from '@/components/projects/GlyphPicker';
 import { FrameworkPicker } from '@/components/projects/FrameworkPicker';
@@ -29,8 +30,8 @@ import { type TestFramework } from '@/lib/test-framework';
 import { type IconKey, type ColorKey } from '@/lib/project-glyph';
 
 const CreateSchema = z.object({
-  name: z.string().min(1, 'Enter a project name.').max(80),
-  description: z.string().max(500).optional(),
+  name: z.string().min(1, 'Enter a project name.').max(80, tooLongMessage(80)),
+  description: z.string().max(500, tooLongMessage(500)).optional(),
 });
 type CreateForm = z.infer<typeof CreateSchema>;
 

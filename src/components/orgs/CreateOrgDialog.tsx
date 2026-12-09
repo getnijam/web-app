@@ -22,10 +22,11 @@ import { Label } from '@/components/ui/label';
 import { ErrorBanner } from '@/components/states/ErrorState';
 import { FieldError } from '@/components/auth/AuthLayout';
 import { isApiError } from '@/lib/api-error';
+import { tooLongMessage } from '@/lib/form-messages';
 import { notify } from '@/lib/notify';
 
 const CreateSchema = z.object({
-  name: z.string().min(1, 'Enter an organization name.').max(120),
+  name: z.string().min(1, 'Enter an organization name.').max(120, tooLongMessage(120)),
 });
 type CreateForm = z.infer<typeof CreateSchema>;
 

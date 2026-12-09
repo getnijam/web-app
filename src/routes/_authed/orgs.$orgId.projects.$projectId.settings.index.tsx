@@ -32,6 +32,7 @@ import { GlyphPicker } from '@/components/projects/GlyphPicker';
 import { FRAMEWORK_LABELS, type TestFramework } from '@/lib/test-framework';
 import { FrameworkLogo } from '@/components/projects/framework-logos';
 import { isApiError } from '@/lib/api-error';
+import { tooLongMessage } from '@/lib/form-messages';
 import { notify } from '@/lib/notify';
 import { ALL_ICON_KEYS, COLOR_KEYS, type IconKey, type ColorKey } from '@/lib/project-glyph';
 
@@ -40,8 +41,8 @@ export const Route = createFileRoute('/_authed/orgs/$orgId/projects/$projectId/s
 });
 
 const Schema = z.object({
-  name: z.string().min(1, 'Enter a project name.').max(80),
-  description: z.string().max(500).optional(),
+  name: z.string().min(1, 'Enter a project name.').max(80, tooLongMessage(80)),
+  description: z.string().max(500, tooLongMessage(500)).optional(),
 });
 type FormValues = z.infer<typeof Schema>;
 
