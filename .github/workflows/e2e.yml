@@ -19,7 +19,10 @@ jobs:
     name: Playwright (chromium)
     # Fork PRs get no secrets and no Vercel preview, skip them.
     if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is now 26.04, where Playwright 1.60 cannot install its
+    # browser dependencies. Go back to ubuntu-latest after upgrading Playwright to a
+    # release that supports it.
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - name: Check out the PR head
