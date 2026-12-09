@@ -106,6 +106,14 @@ export function slackAppRegistrationUrl(apiUrl: string): string {
 }
 
 /**
+ * The tag an integration carries while the API reports `configured: false`. On the
+ * hosted build nobody can configure it, so the tag says only that it is not available.
+ */
+export function notConfiguredLabel(): string {
+  return IS_NIJAM_CLOUD ? 'Not yet available' : 'Not configured on this instance';
+}
+
+/**
  * The line a "not connected" panel shows while the API reports `configured: false`.
  * On an instance someone runs, that means its operator has not registered the app
  * yet, so say so. nijam.dev users cannot act on that, so the hosted build keeps the

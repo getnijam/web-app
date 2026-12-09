@@ -33,9 +33,8 @@ import { GitHubLogo } from './GitHubLogo';
 import { GitLabLogo } from './GitLabLogo';
 import { TeamsLogo } from './TeamsLogo';
 import { DiscordLogo } from './DiscordLogo';
-import { NotConfigured } from './NotConfigured';
 import { openExternal } from '@/lib/navigation';
-import type { IntegrationProvider } from '@/lib/integration-setup';
+import { notConfiguredLabel, type IntegrationProvider } from '@/lib/integration-setup';
 
 const TRIGGER_SUMMARY: Record<string, string> = {
   every: 'every run',
@@ -80,21 +79,47 @@ interface Entry {
   installing: boolean;
 }
 
-/** The providers whose page builds a link to their pre-filled app registration form. */
-const HAS_REGISTRATION_LINK: Record<IntegrationProvider, boolean> = {
-  slack: true,
-  github: true,
-  gitlab: false,
-};
-
-/** Takes an admin to an integration's page, which builds this instance's registration link. */
-function RegisterAppLink({ to, orgId }: { to: string; orgId: string }) {
+/** A whole-row link to an integration's page: a logo badge, the `title` line (name and
+ *  a status tag) over a blurb, and a chevron. Used for connected integrations, and for
+ *  ones this instance has not configured, whose page says what to do about it. */
+function LinkCardRow({
+  to,
+  orgId,
+  logo,
+  title,
+  children,
+}: {
+  to: string;
+  orgId: string;
+  logo: ReactNode;
+  title: ReactNode;
+  children: ReactNode;
+}) {
   return (
-    <Button asChild size="sm">
-      <Link to={to} params={{ orgId } as never}>
-        Register app
-      </Link>
-    </Button>
+    <Flex
+      as={Link}
+      to={to}
+      params={{ orgId } as never}
+      align="center"
+      gap={3.5}
+      className="border-b border-border px-5 py-4 transition-colors last:border-b-0 hover:bg-accent"
+    >
+      <Flex
+        as="span"
+        align="center"
+        justify="center"
+        className="size-9 shrink-0 rounded-lg bg-muted"
+      >
+        {logo}
+      </Flex>
+      <Flex direction="col" gap={0.5} className="min-w-0 flex-1">
+        <Flex align="center" gap={2} wrap>
+          {title}
+        </Flex>
+        {children}
+      </Flex>
+      <HugeiconsIcon icon={ArrowRight01Icon} size={18} className="shrink-0 text-muted-foreground" />
+    </Flex>
   );
 }
 
@@ -257,19 +282,6 @@ export function IntegrationsList({ orgId }: { orgId: string }) {
   const available = entries.filter((e) => !e.connected);
 
   const connectButton = (e: Entry) => {
-    // An unconfigured integration is a state of the instance, so it comes before the
-    // role check: "ask an admin" would send a member to someone who cannot connect it
-    // either. Admins also get the link to the operator guide, and for Slack and GitHub
-    // the way to the page that opens the provider's registration form already filled in.
-    if (!e.configured) {
-      return (
-        <NotConfigured
-          provider={e.key}
-          showGuide={isAdmin}
-          action={HAS_REGISTRATION_LINK[e.key] && <RegisterAppLink to={e.to} orgId={orgId} />}
-        />
-      );
-    }
     if (!isAdmin)
       return <Text className="text-sm text-muted-foreground">Ask an admin to connect.</Text>;
     return (
@@ -281,6 +293,44 @@ export function IntegrationsList({ orgId }: { orgId: string }) {
         {e.logo(16)}
         {e.connectLabel}
       </Button>
+    );
+  };
+
+  // An integration this instance has not configured is a state of the instance, not of
+  // the org, so nobody can connect it from here: the whole row opens its page, which
+  // explains it (and, for admins, links the operator guide and any registration help).
+  const availableRow = (e: Entry) => {
+    if (!e.configured) {
+      return (
+        <LinkCardRow
+          key={e.key}
+          to={e.to}
+          orgId={orgId}
+          logo={e.logo(22)}
+          title={
+            <>
+              <Text as="span" className="text-sm font-semibold">
+                {e.name}
+              </Text>
+              <Badge variant="outline">{notConfiguredLabel()}</Badge>
+            </>
+          }
+        >
+          <Text as="span" className="text-xs text-muted-foreground">
+            {e.desc}
+          </Text>
+        </LinkCardRow>
+      );
+    }
+    return (
+      <CardRow key={e.key} icon={e.logo(22)} action={connectButton(e)}>
+        <Text as="span" className="text-sm font-semibold">
+          {e.name}
+        </Text>
+        <Text as="span" className="text-xs text-muted-foreground">
+          {e.desc}
+        </Text>
+      </CardRow>
     );
   };
 
@@ -304,25 +354,13 @@ export function IntegrationsList({ orgId }: { orgId: string }) {
           </Text>
           <Card className="flex flex-col overflow-hidden">
             {connected.map((e) => (
-              <Flex
+              <LinkCardRow
                 key={e.key}
-                as={Link}
                 to={e.to}
-                params={{ orgId } as never}
-                align="center"
-                gap={3.5}
-                className="border-b border-border px-5 py-4 transition-colors last:border-b-0 hover:bg-accent"
-              >
-                <Flex
-                  as="span"
-                  align="center"
-                  justify="center"
-                  className="size-9 shrink-0 rounded-lg bg-muted"
-                >
-                  {e.logo(22)}
-                </Flex>
-                <Flex direction="col" gap={0.5} className="min-w-0 flex-1">
-                  <Flex align="center" gap={2}>
+                orgId={orgId}
+                logo={e.logo(22)}
+                title={
+                  <>
                     <Text as="span" className="text-sm font-semibold">
                       {e.name}
                     </Text>
@@ -338,17 +376,13 @@ export function IntegrationsList({ orgId }: { orgId: string }) {
                       />
                       {e.status === 'error' ? 'Needs attention' : 'Connected'}
                     </Badge>
-                  </Flex>
-                  <Text as="span" className="truncate text-xs text-muted-foreground">
-                    {e.connectedBlurb}
-                  </Text>
-                </Flex>
-                <HugeiconsIcon
-                  icon={ArrowRight01Icon}
-                  size={18}
-                  className="shrink-0 text-muted-foreground"
-                />
-              </Flex>
+                  </>
+                }
+              >
+                <Text as="span" className="truncate text-xs text-muted-foreground">
+                  {e.connectedBlurb}
+                </Text>
+              </LinkCardRow>
             ))}
           </Card>
         </Flex>
@@ -362,16 +396,7 @@ export function IntegrationsList({ orgId }: { orgId: string }) {
           Available
         </Text>
         <Card className="flex flex-col overflow-hidden">
-          {available.map((e) => (
-            <CardRow key={e.key} icon={e.logo(22)} action={connectButton(e)}>
-              <Text as="span" className="text-sm font-semibold">
-                {e.name}
-              </Text>
-              <Text as="span" className="text-xs text-muted-foreground">
-                {e.desc}
-              </Text>
-            </CardRow>
-          ))}
+          {available.map((e) => availableRow(e))}
           {/* The MCP server has no server-side connection state, the setup
               (a read key + a copy-paste command) lives on the keys page. */}
           <CardRow
