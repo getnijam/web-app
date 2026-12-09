@@ -41,7 +41,7 @@ const PILLARS: Pillar[] = [
     icon: <HugeiconsIcon icon={SquareLock02Icon} size={22} />,
     tint: 'bg-primary/15 text-primary',
     title: 'Encryption everywhere',
-    body: 'All traffic runs over HTTPS/TLS. Passwords are hashed with argon2id, session and ingest tokens are stored only as SHA-256 hashes, and Slack tokens and two-factor secrets are encrypted with AES-256-GCM, never in plaintext.',
+    body: 'All traffic runs over HTTPS/TLS. Passwords are hashed with argon2id, session and ingest tokens are stored only as SHA-256 hashes, and Slack and GitLab tokens and two-factor secrets are encrypted with AES-256-GCM, never in plaintext.',
   },
   {
     icon: <HugeiconsIcon icon={FingerPrintIcon} size={22} />,
@@ -144,8 +144,9 @@ function SecurityPage() {
                     or the one-time key you copy.
                   </>,
                   <>
-                    <b>Slack bot tokens</b> are encrypted at rest with <b>AES-256-GCM</b> and are
-                    never returned to clients or written to logs.
+                    <b>Slack bot tokens and GitLab access and refresh tokens</b> are encrypted at
+                    rest with <b>AES-256-GCM</b> and are never returned to clients or written to
+                    logs.
                   </>,
                   <>
                     Our managed database (Neon Postgres) and object storage (Cloudflare R2) encrypt
@@ -206,6 +207,18 @@ function SecurityPage() {
                     uses short-lived installation tokens minted on demand and signed by the App’s
                     private key, and the App holds only the permissions it needs, writing commit
                     checks and pull-request comments. It never reads your source code.
+                  </>,
+                  <>
+                    <b>GitLab</b> (gitlab.com), posts a commit status and a single sticky note on
+                    the merge request for a run. GitLab has no app with narrower permissions, so an
+                    admin authorizes an OAuth application with the{' '}
+                    <code className="font-mono">api</code> scope, which can read and write every
+                    project that GitLab account can reach. Nijam uses it only to list project names
+                    for its settings and to post statuses and notes for the projects you turn on.
+                    The connection uses <b>PKCE</b>, and the access and refresh tokens are encrypted
+                    at rest with <b>AES-256-GCM</b> and never returned to clients or written to
+                    logs. Connecting with an account that belongs only to the projects you want
+                    Nijam to post on keeps that access small.
                   </>,
                   <>
                     <b>Slack</b>, posts run notifications to the channel you choose. The bot token
@@ -292,8 +305,9 @@ function SecurityPage() {
                     <b>Better Stack</b>, error monitoring (PII disabled).
                   </>,
                   <>
-                    <b>Slack</b> and the <b>Nijam GitHub App</b>, only for the integrations you
-                    connect; and <b>Google</b>/<b>GitHub</b> for the sign-in methods you use.
+                    <b>Slack</b>, <b>GitLab</b>, and the <b>Nijam GitHub App</b>, only for the
+                    integrations you connect; and <b>Google</b>/<b>GitHub</b> for the sign-in
+                    methods you use.
                   </>,
                 ]}
               />

@@ -66,14 +66,28 @@ function PrivacyPage() {
           our servers.
         </P>
         <P>
+          <strong className="font-semibold text-foreground">Feedback you send.</strong> If you send
+          feedback from the dashboard, we store your note, the page you were on (its path and any
+          project or run ID in it), your window size, theme, and browser user agent, and, unless you
+          remove it before sending, a screenshot of what was on your screen. Fields that show a new
+          API key, a two-factor secret, or recovery codes are hidden in the screenshot. The note is
+          sent to the Nijam team by Slack and email, and the screenshot link in it expires after 7
+          days.
+        </P>
+        <P>
           <strong className="font-semibold text-foreground">Integrations you connect.</strong> If
           you sign in with Google or GitHub, we receive basic profile information (email, name, and
           avatar) from that provider. If you connect the Nijam GitHub App, we store the installation
           identifier, the connected account, and the repositories you grant, and we receive
           pull-request and commit metadata for the runs we post checks and comments on. If you
-          connect Slack, we store the workspace and channel you select plus an encrypted bot token.
-          If you point an AI agent at Nijam over MCP, the test data it requests is returned to that
-          agent and its model provider.
+          connect GitLab, we store your GitLab user ID and username and an encrypted access token
+          and refresh token. GitLab has no narrower permission that can post statuses and notes, so
+          the token has the <code className="font-mono">api</code> scope, which can read and write
+          every project your GitLab account can reach. Nijam uses it only to list your project names
+          in its settings and, for the projects you turn it on for, to post a commit status and a
+          merge request note for each run. If you connect Slack, we store the workspace and channel
+          you select plus an encrypted bot token. If you point an AI agent at Nijam over MCP, the
+          test data it requests is returned to that agent and its model provider.
         </P>
         <P>
           <strong className="font-semibold text-foreground">Single sign-on (SSO).</strong> SSO is
@@ -89,7 +103,8 @@ function PrivacyPage() {
             'to provide the Service, store your runs and produce history, flakiness detection, and analytics;',
             'to authenticate you, secure accounts, enforce usage limits, and prevent abuse;',
             'to send transactional email (verification, password reset, organization invitations);',
-            'to power the integrations you enable, posting run checks and comments to GitHub, notifications to Slack, and answering MCP queries made with read keys;',
+            'to power the integrations you enable, posting run checks and comments to GitHub, commit statuses and merge request notes to GitLab, notifications to Slack, and answering MCP queries made with read keys;',
+            'to read and act on feedback you send us from the dashboard;',
             'to operate, debug, and improve the Service and keep it reliable.',
           ]}
         />
@@ -107,16 +122,17 @@ function PrivacyPage() {
             'Neon, managed PostgreSQL database hosting;',
             'Cloudflare R2, storage for artifacts (traces, screenshots, videos) and uploaded images;',
             'Vercel and Railway, hosting for the web app and API;',
-            'Slack, delivering run notifications to your workspace, if you connect it;',
+            'Slack, delivering run notifications to your workspace if you connect it, and feedback you send to ours;',
             'GitHub, posting checks and pull-request comments via the Nijam GitHub App, if you connect it;',
+            'GitLab, posting commit statuses and merge request notes, if you connect it;',
             'Better Stack, error monitoring and diagnostics, with personal data scrubbed before it is sent.',
           ]}
         />
         <P>
-          When you sign in with Google or GitHub, or connect Slack or the GitHub App, you also share
-          data with those providers under their own terms. And if you connect an AI agent over MCP,
-          the test data it queries is sent to that agent and its model provider, both chosen and
-          controlled by you, not by Nijam.
+          When you sign in with Google or GitHub, or connect Slack, the GitHub App, or GitLab, you
+          also share data with those providers under their own terms. And if you connect an AI agent
+          over MCP, the test data it queries is sent to that agent and its model provider, both
+          chosen and controlled by you, not by Nijam.
         </P>
         <P>
           We may also disclose information if required by law or to protect the rights, safety, and

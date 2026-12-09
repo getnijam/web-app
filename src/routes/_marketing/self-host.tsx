@@ -93,7 +93,7 @@ const STEPS: { title: string; body: string }[] = [
   },
   {
     title: 'Configure.',
-    body: 'Copy the example env file. It runs on localhost as it is. On a domain, set your two URLs and the encryption key. Email, single sign-on, Slack, and the GitHub app are optional.',
+    body: 'Copy the example env file. It runs on localhost as it is. On a domain, set your two URLs and the encryption key. Email, Google and GitHub sign-in, single sign-on, Slack, GitHub, and GitLab are optional.',
   },
   {
     title: 'Start.',

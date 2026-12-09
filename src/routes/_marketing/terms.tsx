@@ -99,9 +99,11 @@ function TermsPage() {
         <P>
           You may connect optional integrations. When you install the{' '}
           <strong className="font-semibold text-foreground">Nijam GitHub App</strong> or connect{' '}
+          <strong className="font-semibold text-foreground">GitLab</strong> or{' '}
           <strong className="font-semibold text-foreground">Slack</strong>, you authorize Nijam to
-          post run checks, pull-request comments, and notifications on your behalf, and your use of
-          those platforms stays governed by their own terms. When you point an{' '}
+          post run checks, commit statuses, pull-request comments, merge request notes, and
+          notifications on your behalf, and your use of those platforms stays governed by their own
+          terms. When you point an{' '}
           <strong className="font-semibold text-foreground">AI agent</strong> at Nijam over MCP, you
           control what you connect, and the data you expose to it is sent to that agent and its
           model provider; you’re responsible for that choice. You can disconnect any integration or
