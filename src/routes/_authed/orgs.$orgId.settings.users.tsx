@@ -14,6 +14,7 @@ import {
 } from '@hugeicons/core-free-icons';
 import type { MemberSummary, InvitationSummary } from '@/client';
 import {
+  getOrgOptions,
   getMeOptions,
   listOrgMembersOptions,
   listOrgMembersQueryKey,
@@ -60,6 +61,7 @@ import { isApiError } from '@/lib/api-error';
 import { timeAgo } from '@/lib/format';
 import { notify } from '@/lib/notify';
 import { useIsOrgAdmin } from '@/hooks/use-org-role';
+import { useInstance } from '@/lib/instance';
 import { privateSeo } from '@/lib/seo';
 
 const ROLE_OPTIONS: ComboboxOption[] = [
@@ -78,6 +80,9 @@ function UsersPage() {
   const me = useQuery({ ...getMeOptions(), retry: false });
   const members = useQuery(listOrgMembersOptions({ path: { orgId } }));
   const invites = useQuery(listOrgInvitationsOptions({ path: { orgId } }));
+  // The org layout already loaded this, so it is a cache read.
+  const org = useQuery(getOrgOptions({ path: { orgId } })).data;
+  const { instance } = useInstance();
 
   const [query, setQuery] = useState('');
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -173,11 +178,36 @@ function UsersPage() {
         </Text>
       )}
 
+      {org?.ssoAutoJoin && <AutoJoinNote providerName={instance.sso.providerName} />}
+
       <SettingsPanel title="Members">{renderMembers()}</SettingsPanel>
 
       {isAdmin && <SettingsPanel title="Pending invitations">{renderInvites()}</SettingsPanel>}
 
       {isAdmin && <InviteDialog orgId={orgId} open={inviteOpen} onOpenChange={setInviteOpen} />}
+    </Flex>
+  );
+}
+
+/**
+ * Shown on the organization named in `SSO_AUTO_JOIN_ORG_ID`: people arrive here through
+ * the identity provider, not through invitations, and a removal sticks.
+ */
+function AutoJoinNote({ providerName }: { providerName: string | null }) {
+  return (
+    <Flex
+      direction="col"
+      gap={1}
+      className="rounded-lg border border-info/40 bg-info/5 px-4 py-3"
+      data-testid="sso-auto-join-note"
+    >
+      <Text as="span" className="text-sm font-medium">
+        People who sign in with {providerName ?? 'single sign-on'} join this organization
+      </Text>
+      <Text as="span" className="text-sm text-pretty text-muted-foreground">
+        Each person is added as a member the first time, with no invitation. If you remove someone,
+        they stay removed until you invite them.
+      </Text>
     </Flex>
   );
 }
@@ -378,7 +408,7 @@ function MemberRow({
           options={ROLE_OPTIONS}
           placeholder="Role"
           clearable={false}
-                searchable={false}
+          searchable={false}
           disabled={roleMutation.isPending}
           width="w-28 shrink-0"
         />

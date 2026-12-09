@@ -89,6 +89,14 @@ export function OrgSwitcher({ orgId }: { orgId: string }) {
                     setOpen(false);
                     setCreateOpen(true);
                   }}
+                  // Off once this account has created as many organizations as the
+                  // instance allows; the organizations page says why.
+                  disabled={list.data?.canCreate === false}
+                  title={
+                    list.data?.canCreate === false
+                      ? 'This account has created as many organizations as this instance allows.'
+                      : undefined
+                  }
                   className={cn('h-auto justify-start gap-2.5', menuItem)}
                   data-testid="create-org-trigger"
                 >

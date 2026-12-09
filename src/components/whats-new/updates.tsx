@@ -1,13 +1,12 @@
 import type { ReactNode } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { BubbleChatIcon, CloudServerIcon, ShieldBanIcon } from '@hugeicons/core-free-icons';
+import { BubbleChatIcon, OpenSourceIcon, ShieldBanIcon } from '@hugeicons/core-free-icons';
 import { GitHubLogo } from '@/components/integrations/GitHubLogo';
 import { GitLabLogo } from '@/components/integrations/GitLabLogo';
 import {
   ORG_INTEGRATIONS_GITHUB_ROUTE,
   ORG_INTEGRATIONS_GITLAB_ROUTE,
   ORG_PROJECTS_ROUTE,
-  ORG_SETTINGS_BYOC_ROUTE,
 } from '@/lib/routes';
 
 /**
@@ -67,6 +66,48 @@ export function isRecentUpdate(update: Update): boolean {
 }
 
 export const UPDATES: Update[] = [
+  {
+    id: 'open-source',
+    title: 'Nijam is open source',
+    date: '2026-12-09',
+    tag: 'Product',
+    summary: 'MIT licensed, free to run on your own infrastructure, with nothing to buy.',
+    icon: (size) => (
+      <HugeiconsIcon icon={OpenSourceIcon} size={size} strokeWidth={1.8} className="text-primary" />
+    ),
+    sections: [
+      {
+        body: 'Nijam is now open source under the MIT license: the API, the dashboard, and the reporters. There is no paid tier behind them and nothing to buy. Every feature is in the same repositories, with no gate.',
+      },
+      {
+        heading: 'Run your own instance',
+        bullets: [
+          'Two containers, the API and the dashboard, in front of your own Postgres and your own storage bucket.',
+          'No limits unless you set them: unlimited tests, organizations, and members.',
+          'Single sign-on through your own identity provider, set in the env file.',
+          'Runs, traces, and video stay on your infrastructure.',
+        ],
+      },
+      {
+        heading: 'nijam.dev is now a hosted sandbox',
+        body: 'The hosted service stays free, as a place to see Nijam working on your own suite. It is the same build with two limits set.',
+        bullets: [
+          '100 test results per organization each month. A test result is one reported attempt, so retries and shards count.',
+          'One organization per account, with unlimited members.',
+          'Every feature except single sign-on.',
+          'At the limit, reporting pauses and resumes at the next monthly cycle. It never fails your CI.',
+        ],
+      },
+      {
+        heading: 'Good to know',
+        bullets: [
+          'Plans and payments are gone. Nobody is charged for anything.',
+          'Storing data in your own cloud from nijam.dev, verified domains, and per-organization single sign-on settings have been removed. Running your own instance replaces all three.',
+          'History on nijam.dev does not move to your own instance. There is no export or import, so a new instance starts empty.',
+        ],
+      },
+    ],
+  },
   {
     id: 'test-quarantine',
     title: 'Quarantine a known-bad test',
@@ -168,40 +209,6 @@ export const UPDATES: Update[] = [
       },
     ],
     cta: { label: 'Set up GitLab', to: ORG_INTEGRATIONS_GITLAB_ROUTE },
-  },
-  {
-    id: 'byoc',
-    title: 'Bring your own cloud',
-    date: '2026-07-15',
-    tag: 'Platform',
-    summary: 'Keep runs, traces, and artifacts in infrastructure you own.',
-    icon: (size) => (
-      <HugeiconsIcon
-        icon={CloudServerIcon}
-        size={size}
-        strokeWidth={1.8}
-        className="text-success"
-      />
-    ),
-    sections: [
-      {
-        body: 'Bring your own cloud points Nijam at infrastructure you control. Run and project data is written to your Postgres, and traces, screenshots, and videos go to your own bucket. Nijam keeps the product and the reporting; the data stays in your account.',
-      },
-      {
-        heading: 'What you get',
-        bullets: [
-          'Your own Postgres. Give us a connection string and run and project data lives in your database.',
-          'Your own storage. Traces, screenshots, and videos go to your S3, Google Cloud Storage, or Azure bucket.',
-          'Flat pricing. Enabling it waives metered usage, since the storage cost is already yours.',
-          'A header indicator, so everyone in the organization can see their runs are on your infrastructure.',
-        ],
-      },
-      {
-        heading: 'Good to know',
-        body: 'Bring your own cloud is a Pro feature, and it has to be set up on a fresh organization. Moving an organization that already has projects is not supported yet. The database and storage move together: both are on, or neither.',
-      },
-    ],
-    cta: { label: 'Open BYOC settings', to: ORG_SETTINGS_BYOC_ROUTE },
   },
   {
     id: 'github-integration',

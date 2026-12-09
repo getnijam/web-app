@@ -1,13 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { ByocSettings } from '@/components/byoc/ByocSettings';
-import { privateSeo } from '@/lib/seo';
+import { createFileRoute, redirect } from '@tanstack/react-router';
+import { ORG_SETTINGS_ROUTE } from '@/lib/routes';
 
+// This settings tab was removed. Old links and bookmarks land on General.
 export const Route = createFileRoute('/_authed/orgs/$orgId/settings/byoc')({
-  head: () => privateSeo('Bring your own cloud'),
-  component: ByocTab,
+  beforeLoad: ({ params }) => {
+    throw redirect({ to: ORG_SETTINGS_ROUTE, params: { orgId: params.orgId }, replace: true });
+  },
 });
-
-function ByocTab() {
-  const { orgId } = Route.useParams();
-  return <ByocSettings orgId={orgId} />;
-}

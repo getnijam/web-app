@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { SidebarInset, SidebarProvider, useSidebar } from '@/components/ui/sidebar';
 import { AppSidebar } from './AppSidebar';
 import { TopBar } from './TopBar';
-import { UsageLimitBanner } from '@/components/billing/UsageLimitBanner';
+import { UsageLimitBanner } from '@/components/usage/UsageLimitBanner';
 
 /** Sidebar fixed at the design's 264px (default shadcn width is 16rem/256px). */
 const SHELL_STYLE = { '--sidebar-width': '16.5rem' } as CSSProperties;

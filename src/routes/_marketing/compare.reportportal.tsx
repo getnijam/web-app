@@ -1,16 +1,13 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 import type { IconSvgElement } from '@hugeicons/react';
 import {
-  CloudUploadIcon,
+  ContainerIcon,
   RocketIcon,
   Bug01Icon,
   Target01Icon,
   AiChat02Icon,
   Wrench01Icon,
 } from '@hugeicons/core-free-icons';
-import { PRICING_ROUTE, SIGNUP_ROUTE } from '@/lib/routes';
-import { Button } from '@/components/ui/button';
-import { Flex } from '@/components/ui/flex';
 import { Grid } from '@/components/ui/grid';
 import { Text } from '@/components/ui/text';
 import {
@@ -21,16 +18,17 @@ import {
 } from '@/components/ui/accordion';
 import { CTA } from '@/components/home/components/CTA';
 import { Reveal } from '@/components/home/Reveal';
-import { LogoMark } from '@/components/auth/Logo';
 import { MockPair } from '@/components/compare/ProductMockups';
 import { ReportPortalMock } from '@/components/compare/ReportPortalMock';
 import { CompareTable, type CompareGroup } from '@/components/compare/CompareTable';
 import { ReportPortalWordmark } from '@/components/compare/ReportPortalWordmark';
 import {
+  CompareActions,
   SectionHead,
   ReasonCard,
   FrameworkCard,
-  PricingCard,
+  CostCard,
+  NijamCostCard,
   FeatureLegend,
 } from '@/components/compare/sections';
 import { seo } from '@/lib/seo';
@@ -40,37 +38,39 @@ export const Route = createFileRoute('/_marketing/compare/reportportal')({
     seo({
       title: 'Nijam vs ReportPortal',
       description:
-        'Nijam vs ReportPortal for test reporting. See why teams pick Nijam as a hosted, zero-ops dashboard for Playwright, pytest, and Vitest, instead of standing up and operating a self-hosted ReportPortal analytics platform.',
+        'Nijam vs ReportPortal for test reporting. Both are open source and both run on your own infrastructure. ReportPortal is a broad analytics platform to stand up and configure. Nijam is two containers that report Playwright, pytest, and Vitest and are useful on the first run.',
       path: '/compare/reportportal',
     }),
   component: CompareReportPortalPage,
 });
 
-// Baseline is ReportPortal the open-source, typically self-hosted platform; claims
-// are kept fair (ReportPortal's ML auto-analysis and breadth are real strengths).
+// Both products are open source and both are run by the team that uses them, so the
+// honest comparison is not hosted vs self-hosted: it is how much there is to stand up and
+// configure before the first useful report. Claims are kept fair (ReportPortal's ML
+// auto-analysis, language breadth, and managed SaaS are real strengths).
 const GROUPS: CompareGroup[] = [
   {
-    title: 'Hosting & setup',
+    title: 'Running it',
     rows: [
       {
         feature: 'What it is',
-        competitor: { state: 'partial', text: 'An open-source test analytics platform' },
-        nijam: { state: 'yes', text: 'A focused, hosted test-reporting dashboard' },
+        competitor: { text: 'An open-source test analytics platform' },
+        nijam: { text: 'An open source test-reporting dashboard' },
       },
       {
-        feature: 'Hosting',
-        competitor: { state: 'no', text: 'Self-host the stack, or pay for managed' },
-        nijam: { state: 'yes', text: 'Fully hosted, nothing to run' },
+        feature: 'Where it runs',
+        competitor: { state: 'yes', text: 'Your infrastructure, or a paid managed SaaS' },
+        nijam: { state: 'yes', text: 'Your infrastructure' },
       },
       {
-        feature: 'Infrastructure',
-        competitor: { state: 'no', text: 'Docker, Postgres, and analytics services to operate' },
-        nijam: { state: 'yes', text: 'None, it is a SaaS' },
+        feature: 'What you operate',
+        competitor: { state: 'partial', text: 'Docker, Postgres, and analytics services' },
+        nijam: { state: 'yes', text: 'Two containers, a Postgres, and a bucket' },
       },
       {
         feature: 'Onboarding',
         competitor: { state: 'partial', text: 'Stand up the platform, configure agents' },
-        nijam: { state: 'yes', text: 'Add the reporter, push a run' },
+        nijam: { state: 'yes', text: 'Compose up, add the reporter, push a run' },
       },
     ],
   },
@@ -115,7 +115,7 @@ const GROUPS: CompareGroup[] = [
       {
         feature: 'Run history',
         competitor: { state: 'yes', text: 'Kept in your instance' },
-        nijam: { state: 'yes', text: 'Every run and attempt, hosted' },
+        nijam: { state: 'yes', text: 'Every run and attempt, in your Postgres' },
       },
       {
         feature: 'Time to value',
@@ -143,9 +143,9 @@ const GROUPS: CompareGroup[] = [
         nijam: { state: 'yes', text: 'MCP server for agents' },
       },
       {
-        feature: 'Data footprint',
-        competitor: { state: 'partial', text: 'You store and secure it (self-host)' },
-        nijam: { state: 'yes', text: 'Managed, minimal test data' },
+        feature: 'Data ownership',
+        competitor: { state: 'yes', text: 'You store and secure it' },
+        nijam: { state: 'yes', text: 'You store and secure it' },
       },
     ],
   },
@@ -155,22 +155,24 @@ const GROUPS: CompareGroup[] = [
       {
         feature: 'License',
         competitor: { state: 'yes', text: 'Open source' },
-        nijam: { state: 'yes', text: 'Free tier, then simple credits' },
+        nijam: { state: 'yes', text: 'Open source, MIT' },
       },
       {
         feature: 'Managed option',
-        competitor: { state: 'partial', text: 'Paid managed SaaS' },
-        nijam: { state: 'yes', text: 'Hosting included' },
+        competitor: { state: 'yes', text: 'Paid managed SaaS' },
+        nijam: { state: 'no', text: 'None. The hosted sandbox is for trying it' },
       },
       {
         feature: 'Ongoing effort',
-        competitor: { state: 'no', text: 'Patching, scaling, and backups on you' },
-        nijam: { state: 'yes', text: 'Zero, fully managed' },
+        competitor: { state: 'partial', text: 'Patching, scaling, and backups on you' },
+        nijam: { state: 'partial', text: 'On you too, for two containers and a database' },
       },
       {
         feature: 'Best for',
         competitor: { text: 'Teams wanting a self-run analytics platform with ML auto-analysis' },
-        nijam: { text: 'Teams that want hosted reporting for JS and Python tests without the ops' },
+        nijam: {
+          text: 'Teams that want self-run reporting for JS and Python tests, working on day one',
+        },
       },
     ],
   },
@@ -178,16 +180,16 @@ const GROUPS: CompareGroup[] = [
 
 const REASONS: { icon: IconSvgElement; tint: string; title: string; body: string }[] = [
   {
-    icon: CloudUploadIcon,
+    icon: ContainerIcon,
     tint: 'bg-primary/15 text-primary',
-    title: 'Hosted, zero ops',
-    body: 'ReportPortal is powerful, but that power ships as infrastructure: self-host Docker, Postgres, and analytics services, or pay for managed. Nijam is hosted, with nothing to run.',
+    title: 'Two containers, not a platform',
+    body: 'Both are open source and both run on your infrastructure. ReportPortal ships as a stack of services to operate. Nijam is two containers, the API and the dashboard, in front of a Postgres and a bucket.',
   },
   {
     icon: RocketIcon,
     tint: 'bg-info/15 text-info',
-    title: 'Live in minutes',
-    body: 'No cluster to stand up and no agents to wire per project. Add the reporter, push a run, and the dashboard is there.',
+    title: 'Live in an afternoon',
+    body: 'Copy the example env file, bring the stack up, add the reporter, and push a run. There are no agents to wire per project and no dashboards to build first.',
   },
   {
     icon: Bug01Icon,
@@ -199,7 +201,7 @@ const REASONS: { icon: IconSvgElement; tint: string; title: string; body: string
     icon: Target01Icon,
     tint: 'bg-primary/15 text-primary',
     title: 'Focused, not sprawling',
-    body: 'ReportPortal is a broad analytics platform with dashboards, widgets, and rules to configure. Nijam does reporting for three frameworks, well, with no setup.',
+    body: 'ReportPortal is a broad analytics platform with dashboards, widgets, and rules to configure. Nijam does reporting for three frameworks, well, and every view is there on the first run.',
   },
   {
     icon: AiChat02Icon,
@@ -210,8 +212,8 @@ const REASONS: { icon: IconSvgElement; tint: string; title: string; body: string
   {
     icon: Wrench01Icon,
     tint: 'bg-info/15 text-info',
-    title: 'No maintenance',
-    body: 'No services to patch, scale, or back up, and no upgrades to schedule. Uptime and updates are on us.',
+    title: 'Less to maintain',
+    body: 'You patch, back up, and scale what you run, and that is true of both. With Nijam it is two containers and one database: a new version is a pull and a restart, and migrations run on boot.',
   },
 ];
 
@@ -226,35 +228,35 @@ const FRAMEWORKS: { name: string; body: string }[] = [
   },
   {
     name: 'Vitest',
-    body: 'A first-class Vitest reporter turns unit and component runs into the same hosted history, flakiness scoring, and failure views as the rest.',
+    body: 'A first-class Vitest reporter turns unit and component runs into the same history, flakiness scoring, and failure views as the rest.',
   },
 ];
 
-const RP_PRICE = [
+const RP_COST = [
   'Open source, self-hosted for free',
   'You run Docker, Postgres, and analytics services',
   'Managed SaaS is a paid plan',
   'The real cost is infra and ops time',
 ];
-const NIJAM_PRICE = [
-  'Hosting, history, and flaky tracking included',
-  '1 credit = one Playwright report',
-  'Free forever tier, then $20/mo Pro',
-  'No cluster to run or maintain',
+const NIJAM_COST = [
+  'Open source under the MIT license, nothing to buy',
+  'You run two containers, a Postgres, and a bucket',
+  'No test, member, or organization limit on your own instance',
+  'Hosted sandbox to try it: free, 100 tests a month, one organization',
 ];
 
 const FAQS: { q: string; a: string }[] = [
   {
     q: 'Does Nijam replace ReportPortal?',
-    a: 'For hosted reporting of Playwright, pytest, and Vitest, yes, without running a platform. ReportPortal is broader (ML auto-analysis, agents for many languages); if you want that and can operate it, it is a strong tool.',
+    a: 'For reporting Playwright, pytest, and Vitest runs, yes, with a smaller stack to operate. ReportPortal is broader (ML auto-analysis, agents for many languages); if you want that and can operate it, it is a strong tool.',
   },
   {
     q: 'Do I need to host anything?',
-    a: 'No. ReportPortal is typically self-hosted (or paid managed), which means running and scaling several services. Nijam is fully hosted, so there is nothing to deploy or maintain.',
+    a: 'Yes, the same as ReportPortal: both are open source tools you run yourself. The difference is the size of the job. A Nijam instance is two containers, a Postgres database, and a storage bucket, and it works on the first run with no dashboards, rules, or agents to configure.',
   },
   {
     q: 'What about ReportPortal’s ML auto-analysis?',
-    a: 'It is a genuine strength for triaging large suites. Nijam takes a different tack: make each run and its flakiness obvious with zero setup, and let your own agents query the data over MCP.',
+    a: 'It is a genuine strength for triaging large suites. Nijam takes a different tack: make each run and its flakiness obvious with nothing to configure, and let your own agents query the data over MCP.',
   },
   {
     q: 'Which frameworks are supported?',
@@ -262,11 +264,11 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Can I use both?',
-    a: 'Yes. Keep ReportPortal where it already fits and send your JavaScript and Python CI results to Nijam for hosted, zero-ops reporting.',
+    a: 'Yes. Keep ReportPortal where it already fits and send your JavaScript and Python CI results to a Nijam instance beside it. The reporters do not depend on each other.',
   },
   {
-    q: 'Is my data managed?',
-    a: 'With Nijam, yes, it stores only your test results and artifacts. A self-hosted ReportPortal means you store, secure, and back up results yourself.',
+    q: 'Is there a hosted version of Nijam?',
+    a: 'Only a sandbox. nijam.dev runs the same build, free for one organization and 100 tests a month, so you can see your own suite in it before you deploy. ReportPortal sells a managed SaaS. Nijam does not.',
   },
 ];
 
@@ -282,24 +284,21 @@ function CompareReportPortalPage() {
             Nijam vs ReportPortal
           </Text>
           <Text className="mx-auto mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">
-            ReportPortal is a powerful open-source test analytics platform you run yourself. Nijam is
-            the hosted, zero-ops dashboard focused on Playwright, pytest, and Vitest, useful from the
-            very first run, with no cluster to operate.
+            ReportPortal is a powerful open-source test analytics platform you run yourself. Nijam
+            is open source and self-run too, with a much smaller job: two containers that report
+            Playwright, pytest, and Vitest, useful from the very first run.
           </Text>
-          <Flex justify="center" gap={3} wrap className="mt-7">
-            <Button asChild size="lg">
-              <Link to={SIGNUP_ROUTE}>Start free</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link to={PRICING_ROUTE}>See pricing</Link>
-            </Button>
-          </Flex>
+          <CompareActions />
         </Reveal>
 
         <section className="mt-16 md:mt-24">
-          <SectionHead eyebrow="Platform vs product" title="A hosted dashboard, not a platform to run">
-            The same test results. One is an analytics platform you stand up and operate; the other
-            is a hosted dashboard that works the moment you push a run.
+          <SectionHead
+            eyebrow="Platform vs product"
+            title="A dashboard, not a platform to configure"
+          >
+            The same test results, on your own infrastructure either way. One is an analytics
+            platform you stand up and configure; the other is a dashboard that is useful the moment
+            you push a run.
           </SectionHead>
           <Reveal>
             <MockPair
@@ -311,8 +310,8 @@ function CompareReportPortalPage() {
 
         <section className="mt-20 md:mt-28">
           <SectionHead eyebrow="Why Nijam" title="Why teams pick Nijam over ReportPortal">
-            All the reporting you need for JavaScript and Python tests, hosted, with none of the
-            infrastructure to run.
+            All the reporting you need for JavaScript and Python tests, with far less to stand up
+            and nothing to configure before the first run.
           </SectionHead>
           <Reveal>
             <Grid cols={[1, 2, 3]} gap={5}>
@@ -342,8 +341,8 @@ function CompareReportPortalPage() {
             eyebrow="Playwright · pytest · Vitest"
             title="First-class for the frameworks you report"
           >
-            Deep, hosted support for the three we focus on, ready to use without agents or a platform
-            to configure.
+            Deep support for the three we focus on, ready to use without agents or dashboards to
+            configure.
           </SectionHead>
           <Reveal>
             <Grid cols={[1, 1, 3]} gap={5}>
@@ -355,35 +354,18 @@ function CompareReportPortalPage() {
         </section>
 
         <section className="mt-20 md:mt-28">
-          <SectionHead eyebrow="Pricing" title="Free to self-run, or hosted for you">
-            ReportPortal is free to host yourself; the real bill is infrastructure and operations.
-            Nijam hosts everything for a simple per-report price.
+          <SectionHead eyebrow="Cost" title="Free either way, with less to operate">
+            Neither tool has a license fee when you host it yourself. The bill for both is
+            infrastructure and the time spent operating it, and Nijam asks for less of each.
           </SectionHead>
           <Reveal>
             <Grid cols={[1, 2]} gap={5} className="mx-auto max-w-4xl items-start">
-              <PricingCard
+              <CostCard
                 header={<ReportPortalWordmark className="h-6" />}
                 kicker="Open source + managed"
-                rows={RP_PRICE}
+                rows={RP_COST}
               />
-              <PricingCard
-                highlight
-                header={
-                  <>
-                    <LogoMark className="size-6" />
-                    <Text as="span" className="text-base font-semibold tracking-tight">
-                      Nijam
-                    </Text>
-                  </>
-                }
-                kicker="Hosted, simple credits"
-                rows={NIJAM_PRICE}
-                footer={
-                  <Button asChild variant="outline" className="w-full">
-                    <Link to={PRICING_ROUTE}>See full pricing</Link>
-                  </Button>
-                }
-              />
+              <NijamCostCard kicker="Open source, a smaller stack" rows={NIJAM_COST} />
             </Grid>
           </Reveal>
         </section>
@@ -408,8 +390,8 @@ function CompareReportPortalPage() {
       </main>
 
       <CTA
-        title="Reporting without the platform to run"
-        description="Point your CI at Nijam and get hosted history, flaky ranking, and root cause for Playwright, pytest, and Vitest, with no services to operate."
+        title="Reporting without the platform to operate."
+        description="Run Nijam next to your CI and get history, flaky ranking, and root cause for Playwright, pytest, and Vitest, from two containers and a database you already know how to run."
       />
     </>
   );

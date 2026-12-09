@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { PRICING_ROUTE, PRIVACY_ROUTE, SECURITY_ROUTE } from '@/lib/routes';
+import { PRIVACY_ROUTE, SECURITY_ROUTE, SELF_HOST_ROUTE } from '@/lib/routes';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Mail01Icon, BookOpen01Icon, PlugSocketIcon, Bug01Icon } from '@hugeicons/core-free-icons';
 import { CTA } from '@/components/home/components/CTA';
@@ -25,7 +25,7 @@ export const Route = createFileRoute('/_marketing/support')({
   component: SupportPage,
 });
 
-const UPDATED = 'June 20, 2026';
+const UPDATED = 'December 9, 2026';
 
 type Channel = {
   icon: ReactNode;
@@ -40,7 +40,7 @@ const CHANNELS: Channel[] = [
     icon: <HugeiconsIcon icon={Mail01Icon} size={22} />,
     tint: 'bg-primary/15 text-primary',
     title: 'Email us',
-    body: 'The fastest way to reach a human. Account, billing, bugs, feature requests, anything. We usually reply within one business day.',
+    body: 'The fastest way to reach a human. Account, self-hosting, bugs, feature requests, anything. We usually reply within one business day.',
     action: (
       <a
         href={`mailto:${SUPPORT_EMAIL}`}
@@ -107,7 +107,7 @@ function SupportPage() {
           </Text>
           <Text className="mx-auto mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">
             Nijam is built by a small team that reads every message. Whether you’re stuck on setup,
-            have a billing question, or hit a bug, here’s how to get unblocked fast.
+            deploying your own instance, or hit a bug, here’s how to get unblocked fast.
           </Text>
           <Text className="mt-4 text-sm text-muted-foreground">Last updated {UPDATED}</Text>
         </section>
@@ -194,25 +194,28 @@ function SupportPage() {
               />
             </Section>
 
-            <Section title="Account & billing">
+            <Section title="Account & limits">
               <P>
                 You can change your password, set up two-factor authentication, and manage connected
-                accounts from your account settings. For plan changes, invoices, or anything billing
-                related, email{' '}
+                accounts from your account settings. Nijam is free and open source, so there is
+                nothing to buy. The hosted sandbox on nijam.dev is limited to one organization per
+                account and 100 tests a month; when an organization reaches the limit, reporting
+                pauses and resumes at its next monthly cycle. To report without limits, run your own
+                instance: the{' '}
+                <Link
+                  to={SELF_HOST_ROUTE}
+                  className="text-primary underline-offset-4 hover:underline"
+                >
+                  self-host page
+                </Link>{' '}
+                shows how. For anything else about your account, email{' '}
                 <a
                   href={`mailto:${SUPPORT_EMAIL}`}
                   className="text-primary underline-offset-4 hover:underline"
                 >
                   {SUPPORT_EMAIL}
-                </a>{' '}
-                and we’ll sort it out. Billing is handled by Polar, see the{' '}
-                <Link
-                  to={PRICING_ROUTE}
-                  className="text-primary underline-offset-4 hover:underline"
-                >
-                  pricing page
-                </Link>{' '}
-                for current plans.
+                </a>
+                .
               </P>
             </Section>
 

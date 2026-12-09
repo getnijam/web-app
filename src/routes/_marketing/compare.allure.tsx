@@ -1,16 +1,13 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 import type { IconSvgElement } from '@hugeicons/react';
 import {
-  CloudUploadIcon,
+  ServerStack01Icon,
   ChartBarStackedIcon,
   Bug01Icon,
   DashboardSquare01Icon,
   AiChat02Icon,
   Wrench01Icon,
 } from '@hugeicons/core-free-icons';
-import { PRICING_ROUTE, SIGNUP_ROUTE } from '@/lib/routes';
-import { Button } from '@/components/ui/button';
-import { Flex } from '@/components/ui/flex';
 import { Grid } from '@/components/ui/grid';
 import { Text } from '@/components/ui/text';
 import {
@@ -21,16 +18,17 @@ import {
 } from '@/components/ui/accordion';
 import { CTA } from '@/components/home/components/CTA';
 import { Reveal } from '@/components/home/Reveal';
-import { LogoMark } from '@/components/auth/Logo';
 import { MockPair } from '@/components/compare/ProductMockups';
 import { AllureMock } from '@/components/compare/AllureMock';
 import { CompareTable, type CompareGroup } from '@/components/compare/CompareTable';
 import { AllureGlyph } from '@/components/compare/AllureGlyph';
 import {
+  CompareActions,
   SectionHead,
   ReasonCard,
   FrameworkCard,
-  PricingCard,
+  CostCard,
+  NijamCostCard,
   FeatureLegend,
 } from '@/components/compare/sections';
 import { seo } from '@/lib/seo';
@@ -40,37 +38,48 @@ export const Route = createFileRoute('/_marketing/compare/allure')({
     seo({
       title: 'Nijam vs Allure Report',
       description:
-        'Nijam vs Allure Report for test reporting. See why teams pick Nijam as a hosted dashboard with cross-run history, flaky ranking, and team triage for Playwright, pytest, and Vitest, instead of generating, publishing, and retaining static Allure reports themselves.',
+        'Nijam vs Allure Report for test reporting. Both are free and open source. Allure generates a static report per run that you publish and retain from CI. Nijam is one instance you deploy that keeps cross-run history, flaky ranking, and team triage for Playwright, pytest, and Vitest.',
       path: '/compare/allure',
     }),
   component: CompareAllurePage,
 });
 
 // Baseline is Allure Report (the open-source reporter), not Allure TestOps (the
-// paid hosted product); claims are kept fair and non-absolute.
+// paid hosted product). Both tools are free and self-run, so the honest comparison is
+// the shape of the work: a publish pipeline in every repository, or one instance that
+// keeps history for all of them. Claims are kept fair and non-absolute (Allure needs
+// no server at all, and that row goes its way).
 const GROUPS: CompareGroup[] = [
   {
-    title: 'Hosting & setup',
+    title: 'Setup & hosting',
     rows: [
       {
         feature: 'What it is',
-        competitor: { state: 'partial', text: 'An open-source report generator you run in CI' },
-        nijam: { state: 'yes', text: 'A hosted dashboard, reports upload automatically' },
+        competitor: { text: 'An open-source report generator you run in CI' },
+        nijam: { text: 'An open source dashboard you deploy once' },
       },
       {
         feature: 'Where reports live',
-        competitor: { state: 'no', text: 'A static HTML site you publish and host yourself' },
-        nijam: { state: 'yes', text: 'Hosted for you, a link per run' },
+        competitor: { state: 'partial', text: 'A static HTML site you publish and host yourself' },
+        nijam: { state: 'yes', text: 'In your instance, a link per run' },
+      },
+      {
+        feature: 'What you run',
+        competitor: { state: 'yes', text: 'No server, only static files' },
+        nijam: { state: 'partial', text: 'Two containers, a Postgres, and a bucket' },
       },
       {
         feature: 'Onboarding',
         competitor: { state: 'partial', text: 'Adapter + generate step + publish/retain in CI' },
-        nijam: { state: 'yes', text: 'Add the reporter, push a run' },
+        nijam: { state: 'yes', text: 'Deploy once, then add the reporter per project' },
       },
       {
         feature: 'Maintenance',
-        competitor: { state: 'no', text: 'You own the generate, publish, and history pipeline' },
-        nijam: { state: 'yes', text: 'Zero, nothing to deploy or retain' },
+        competitor: {
+          state: 'partial',
+          text: 'You own the generate, publish, and history pipeline',
+        },
+        nijam: { state: 'partial', text: 'You own one instance: update by pull and restart' },
       },
     ],
   },
@@ -160,22 +169,22 @@ const GROUPS: CompareGroup[] = [
       {
         feature: 'License',
         competitor: { state: 'yes', text: 'Open source and free' },
-        nijam: { state: 'yes', text: 'Free tier, then simple credits' },
+        nijam: { state: 'yes', text: 'Open source and free, MIT' },
       },
       {
         feature: 'Hosted product',
         competitor: { state: 'partial', text: 'Allure TestOps, a paid enterprise product' },
-        nijam: { state: 'yes', text: 'Hosting included, no separate SKU' },
+        nijam: { state: 'partial', text: 'Sandbox only: 100 tests a month, one organization' },
       },
       {
-        feature: 'Total effort',
-        competitor: { state: 'no', text: 'CI glue, hosting, and retention are on you' },
-        nijam: { state: 'yes', text: 'Managed end to end' },
+        feature: 'Effort per pipeline',
+        competitor: { state: 'no', text: 'Generate, publish, and history steps in each one' },
+        nijam: { state: 'yes', text: 'One reporter in the test config' },
       },
       {
         feature: 'Best for',
         competitor: { text: 'Teams that want a free per-run report and will run the pipeline' },
-        nijam: { text: 'Teams that want hosted history and triage without the ops' },
+        nijam: { text: 'Teams that want history and triage across runs and will run one service' },
       },
     ],
   },
@@ -183,22 +192,22 @@ const GROUPS: CompareGroup[] = [
 
 const REASONS: { icon: IconSvgElement; tint: string; title: string; body: string }[] = [
   {
-    icon: CloudUploadIcon,
+    icon: ServerStack01Icon,
     tint: 'bg-primary/15 text-primary',
-    title: 'Hosted, not homework',
-    body: 'Allure gives you a static report to generate and publish yourself. Nijam hosts every run automatically, a link per run, with nothing to deploy, publish, or babysit.',
+    title: 'One instance, not a pipeline per repo',
+    body: 'Allure gives you a static report to generate and publish from every pipeline. Nijam is deployed once: each project adds a reporter and its runs appear, a link per run, with no publish job to write.',
   },
   {
     icon: ChartBarStackedIcon,
     tint: 'bg-info/15 text-info',
     title: 'History without the glue',
-    body: 'Allure trends need a history folder carried between CI runs, which is easy to get wrong. Nijam keeps every run and attempt automatically, no pipeline plumbing.',
+    body: 'Allure trends need a history folder carried between CI runs, which is easy to get wrong. Nijam keeps every run and attempt in its database automatically, no pipeline plumbing.',
   },
   {
     icon: Bug01Icon,
     tint: 'bg-warning/15 text-warning',
     title: 'Flakiness, ranked',
-    body: 'Allure flags a test as flaky only if you configure it. Nijam auto-detects flakiness and ranks it per test across every run, on every plan.',
+    body: 'Allure flags a test as flaky only if you configure it. Nijam auto-detects flakiness and ranks it per test across every run, out of the box.',
   },
   {
     icon: DashboardSquare01Icon,
@@ -215,8 +224,8 @@ const REASONS: { icon: IconSvgElement; tint: string; title: string; body: string
   {
     icon: Wrench01Icon,
     tint: 'bg-info/15 text-info',
-    title: 'Zero maintenance',
-    body: 'No generate step, no publishing job, no history or retention to manage. Send the results your CI already produces and Nijam takes it from there.',
+    title: 'Works out of the box',
+    body: 'Accounts, organizations, PR checks, Slack alerts, and the trace viewer are part of the instance from the first boot. There is no generate step, no publishing job, and no history folder to manage.',
   },
 ];
 
@@ -231,39 +240,39 @@ const FRAMEWORKS: { name: string; body: string }[] = [
   },
   {
     name: 'Vitest',
-    body: 'A first-class Vitest reporter turns unit and component runs into the same hosted history, flakiness scoring, and failure views as the rest.',
+    body: 'A first-class Vitest reporter turns unit and component runs into the same history, flakiness scoring, and failure views as the rest.',
   },
 ];
 
-const ALLURE_PRICE = [
+const ALLURE_COST = [
   'Allure Report is free and open source',
   'You host, publish, and retain reports yourself',
   'Hosted history means Allure TestOps (paid)',
   'The real cost is CI and ops time',
 ];
-const NIJAM_PRICE = [
-  'Hosting, history, and flaky tracking included',
-  '1 credit = one Playwright report',
-  'Free forever tier, then $20/mo Pro',
-  'No pipeline to build or maintain',
+const NIJAM_COST = [
+  'Open source under the MIT license, nothing to buy',
+  'You run two containers, a Postgres, and a bucket',
+  'History, flaky ranking, and accounts with no pipeline to build',
+  'Hosted sandbox to try it: free, 100 tests a month, one organization',
 ];
 
 const FAQS: { q: string; a: string }[] = [
   {
     q: 'Does Nijam replace Allure Report?',
-    a: 'For hosted reporting, yes. Allure Report is great at generating a per-run HTML report; Nijam adds hosting, cross-run history, and flaky ranking without the CI plumbing. You can also keep generating Allure locally and use Nijam as the hosted dashboard.',
+    a: 'For reporting across runs, yes. Allure Report is great at generating a per-run HTML report; a Nijam instance adds cross-run history, flaky ranking, and accounts without the CI plumbing. You can also keep generating Allure locally and use Nijam as the team dashboard.',
   },
   {
     q: 'Do I have to host anything?',
-    a: 'No. Allure produces a static site you publish and retain yourself; Nijam hosts every run for you at a URL, with history kept automatically and nothing to deploy.',
+    a: 'Yes, in both cases. Allure produces a static site you publish and retain yourself, from every pipeline. Nijam is one instance you deploy once: two containers, a Postgres database, and a storage bucket. After that each project only adds a reporter, and history is kept automatically.',
   },
   {
     q: 'How do history and trends compare?',
     a: 'Allure trends rely on a history folder persisted across CI runs, which is easy to get wrong. Nijam stores every run and attempt automatically, so history and flakiness just work.',
   },
   {
-    q: 'Is Allure not free?',
-    a: 'Allure Report is free and open source, and it is excellent for per-run reports. The hosted, team-oriented product is Allure TestOps, which is paid. Nijam is a hosted service with a free tier and simple per-report credits.',
+    q: 'Are both free?',
+    a: 'Yes. Allure Report is free and open source, and it is excellent for per-run reports; its hosted, team-oriented product is Allure TestOps, which is paid. Nijam is free and open source under the MIT license, with no paid product behind it. The hosted sandbox on nijam.dev is free too, capped at one organization and 100 tests a month.',
   },
   {
     q: 'Which frameworks are supported?',
@@ -271,7 +280,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Can I use both?',
-    a: 'Yes. Generate Allure locally when you want its report, and send your CI results to Nijam for hosted history, flaky ranking, and triage.',
+    a: 'Yes. Generate Allure locally when you want its report, and send your CI results to Nijam for history, flaky ranking, and triage.',
   },
 ];
 
@@ -289,23 +298,16 @@ function CompareAllurePage() {
           </Text>
           <Text className="mx-auto mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">
             Allure Report is a great open-source way to turn a test run into a rich HTML report.
-            Nijam is the hosted dashboard that adds cross-run history, flaky ranking, and team
-            triage for Playwright, pytest, and Vitest, with no report to generate, publish, or
-            retain yourself.
+            Nijam is open source too: one instance you deploy that adds cross-run history, flaky
+            ranking, and team triage for Playwright, pytest, and Vitest, with no report to generate,
+            publish, or retain in each pipeline.
           </Text>
-          <Flex justify="center" gap={3} wrap className="mt-7">
-            <Button asChild size="lg">
-              <Link to={SIGNUP_ROUTE}>Start free</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link to={PRICING_ROUTE}>See pricing</Link>
-            </Button>
-          </Flex>
+          <CompareActions />
         </Reveal>
 
         {/* product side-by-side */}
         <section className="mt-16 md:mt-24">
-          <SectionHead eyebrow="One run vs every run" title="A hosted dashboard, not a static file">
+          <SectionHead eyebrow="One run vs every run" title="A dashboard, not a static file">
             Same test results. One is a report you generate and publish per run; the other is a
             living dashboard that remembers every run for you.
           </SectionHead>
@@ -320,8 +322,8 @@ function CompareAllurePage() {
         {/* why Nijam */}
         <section className="mt-20 md:mt-28">
           <SectionHead eyebrow="Why Nijam" title="Why teams pick Nijam over Allure Report">
-            Everything Allure gives you per run, plus hosting, history, and flakiness, without owning
-            the pipeline.
+            Everything Allure gives you per run, plus history, flakiness, and accounts, without a
+            publish pipeline in every repository.
           </SectionHead>
           <Reveal>
             <Grid cols={[1, 2, 3]} gap={5}>
@@ -335,7 +337,8 @@ function CompareAllurePage() {
         {/* feature matrix */}
         <section className="mt-20 md:mt-28">
           <SectionHead eyebrow="Feature by feature" title="How they compare for test reporting">
-            Baseline is Allure Report, the open-source reporter, not the paid Allure TestOps product.
+            Baseline is Allure Report, the open-source reporter, not the paid Allure TestOps
+            product.
           </SectionHead>
           <Reveal>
             <CompareTable
@@ -353,8 +356,8 @@ function CompareAllurePage() {
             eyebrow="Playwright · pytest · Vitest"
             title="First-class for the frameworks you report"
           >
-            Deep, hosted support for the three we focus on, with the history and flakiness that a
-            per-run report can’t give you on its own.
+            Deep support for the three we focus on, with the history and flakiness that a per-run
+            report can’t give you on its own.
           </SectionHead>
           <Reveal>
             <Grid cols={[1, 1, 3]} gap={5}>
@@ -365,15 +368,16 @@ function CompareAllurePage() {
           </Reveal>
         </section>
 
-        {/* pricing contrast */}
+        {/* cost contrast */}
         <section className="mt-20 md:mt-28">
-          <SectionHead eyebrow="Pricing" title="Free to generate, or hosted for you">
-            Allure Report is free to run yourself; Nijam hosts everything, history and all, for a
-            simple per-report price.
+          <SectionHead eyebrow="Cost" title="Free either way: a pipeline, or an instance">
+            Allure Report and Nijam are both free and open source. With Allure the work is the CI
+            pipeline around the report. With Nijam it is one small instance, and history comes with
+            it.
           </SectionHead>
           <Reveal>
             <Grid cols={[1, 2]} gap={5} className="mx-auto max-w-4xl items-start">
-              <PricingCard
+              <CostCard
                 header={
                   <>
                     <AllureGlyph className="size-6 shrink-0" />
@@ -383,26 +387,9 @@ function CompareAllurePage() {
                   </>
                 }
                 kicker="Open source + TestOps"
-                rows={ALLURE_PRICE}
+                rows={ALLURE_COST}
               />
-              <PricingCard
-                highlight
-                header={
-                  <>
-                    <LogoMark className="size-6" />
-                    <Text as="span" className="text-base font-semibold tracking-tight">
-                      Nijam
-                    </Text>
-                  </>
-                }
-                kicker="Hosted, simple credits"
-                rows={NIJAM_PRICE}
-                footer={
-                  <Button asChild variant="outline" className="w-full">
-                    <Link to={PRICING_ROUTE}>See full pricing</Link>
-                  </Button>
-                }
-              />
+              <NijamCostCard kicker="Open source, one instance" rows={NIJAM_COST} />
             </Grid>
           </Reveal>
         </section>
@@ -428,8 +415,8 @@ function CompareAllurePage() {
       </main>
 
       <CTA
-        title="Give your Allure reports a home"
-        description="Keep the reports you love and let Nijam host them with cross-run history, flaky ranking, and triage for Playwright, pytest, and Vitest, with no pipeline to build."
+        title="Give every test run a home."
+        description="Deploy Nijam once and every pipeline reports into it, with cross-run history, flaky ranking, and triage for Playwright, pytest, and Vitest, and no publish step to build."
       />
     </>
   );

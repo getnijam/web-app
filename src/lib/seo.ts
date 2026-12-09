@@ -5,6 +5,8 @@
 // the single source of truth in the browser (avoids duplicate tags, HeadContent
 // only dedupes among route-provided meta, not against static index.html tags).
 
+import { IS_NIJAM_CLOUD } from '@/lib/cloud';
+
 const SITE_URL = 'https://www.nijam.dev';
 const SITE_NAME = 'Nijam';
 const OG_IMAGE = `${SITE_URL}/og.png`;
@@ -28,6 +30,20 @@ interface SeoInput {
 export function seo({ title, description, path = '', noindex = false }: SeoInput = {}) {
   const fullTitle = title ? `${title} · ${SITE_NAME}` : DEFAULT_TITLE;
   const desc = description ?? DEFAULT_DESCRIPTION;
+
+  // An instance someone else runs is not nijam.dev: no canonical or share tags that
+  // point there, and nothing to index (only the sign-in pages are public on it).
+  if (!IS_NIJAM_CLOUD) {
+    return {
+      meta: [
+        { title: fullTitle },
+        { name: 'description', content: desc },
+        { name: 'robots', content: 'noindex, nofollow' },
+      ],
+      links: [],
+    };
+  }
+
   const url = `${SITE_URL}${path}`;
 
   const meta = [

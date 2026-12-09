@@ -9,19 +9,28 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { CopyButton } from '@/components/ui/copy-button';
 import { ProjectIdChip } from './ProjectIdChip';
 import type { TestFramework } from '@/lib/test-framework';
+import { customApiUrl } from '@/lib/api-base';
 
 type FrameworkSetup = {
   pkg: string;
   configFile: string;
   /** Install command per package manager, the reporter is a dev dependency. */
   managers: { id: string; command: string }[];
-  /** The config snippet a user pastes into `configFile`. */
-  snippet: (projectId: string) => string;
+  /**
+   * The config snippet a user pastes into `configFile`. `apiUrl` is this instance's API
+   * address when the reporter would not find it on its own (see `customApiUrl`).
+   */
+  snippet: (projectId: string, apiUrl: string | null) => string;
 };
 
 const PW_PKG = '@nijam/pw-reporter';
 const PYTEST_PKG = 'pytest-nijam';
 const VITEST_PKG = '@nijam/vitest-reporter';
+
+/** The extra `apiUrl` option line for the JS reporters, or nothing when it is not needed. */
+function optionLine(apiUrl: string | null, indent: string): string {
+  return apiUrl ? `\n${indent}apiUrl: '${apiUrl}',` : '';
+}
 
 const SETUP: Record<TestFramework, FrameworkSetup> = {
   playwright: {
@@ -33,10 +42,10 @@ const SETUP: Record<TestFramework, FrameworkSetup> = {
       { id: 'yarn', command: `yarn add -D ${PW_PKG}` },
       { id: 'bun', command: `bun add -d ${PW_PKG}` },
     ],
-    snippet: (projectId) => `reporter: [
+    snippet: (projectId, apiUrl) => `reporter: [
   ['${PW_PKG}', {
     apiKey: process.env.NIJAM_API_KEY,
-    projectId: '${projectId}',
+    projectId: '${projectId}',${optionLine(apiUrl, '    ')}
   }],
 ]`,
   },
@@ -49,8 +58,8 @@ const SETUP: Record<TestFramework, FrameworkSetup> = {
       { id: 'uv', command: `uv add --dev ${PYTEST_PKG}` },
     ],
     // The API key is read from NIJAM_API_KEY (a CI secret), not the ini file.
-    snippet: (projectId) => `[pytest]
-nijam_project_id = ${projectId}
+    snippet: (projectId, apiUrl) => `[pytest]
+nijam_project_id = ${projectId}${apiUrl ? `\nnijam_api_url = ${apiUrl}` : ''}
 # Set NIJAM_API_KEY in your environment (e.g. a CI secret).`,
   },
   vitest: {
@@ -62,7 +71,7 @@ nijam_project_id = ${projectId}
       { id: 'yarn', command: `yarn add -D ${VITEST_PKG}` },
       { id: 'bun', command: `bun add -d ${VITEST_PKG}` },
     ],
-    snippet: (projectId) => `import NijamReporter from '${VITEST_PKG}';
+    snippet: (projectId, apiUrl) => `import NijamReporter from '${VITEST_PKG}';
 
 export default {
   test: {
@@ -70,7 +79,7 @@ export default {
       'default',
       new NijamReporter({
         apiKey: process.env.NIJAM_API_KEY,
-        projectId: '${projectId}',
+        projectId: '${projectId}',${optionLine(apiUrl, '        ')}
       }),
     ],
   },
@@ -94,7 +103,7 @@ export function ReporterSnippet({
   framework: TestFramework;
 }) {
   const setup = SETUP[framework];
-  const snippet = setup.snippet(projectId);
+  const snippet = setup.snippet(projectId, customApiUrl());
   return (
     <Flex direction="col" gap={5} className="rounded-2xl border border-dashed border-border p-6">
       <Flex direction="col" align="center" gap={1} className="text-center">

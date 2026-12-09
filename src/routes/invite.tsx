@@ -142,7 +142,9 @@ function InvitePage() {
 
   const currentEmail = me.data?.user.email ?? null;
 
-  // Not signed in → route to login (carry the token) or signup (prefill email).
+  // Not signed in → route to login or signup, both carrying the token so the
+  // invitation is still in hand afterwards (and so sign-up works on an instance
+  // that only accepts invited accounts).
   if (!currentEmail) {
     return (
       <InviteShell>
@@ -169,7 +171,7 @@ function InvitePage() {
             </Link>
           </Button>
           <Button asChild variant="outline" size="lg" className="w-full">
-            <Link to={SIGNUP_ROUTE} search={{ email }}>
+            <Link to={SIGNUP_ROUTE} search={{ invite: token }}>
               Create an account
             </Link>
           </Button>

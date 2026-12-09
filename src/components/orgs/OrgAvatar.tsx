@@ -1,6 +1,7 @@
 import { Flex } from '@/components/ui/flex';
 import { cn } from '@/lib/utils';
 import { initialsFrom } from '@/components/shell/use-shell-nav';
+import { apiBaseUrl } from '@/lib/api-base';
 
 export interface OrgGlyph {
   id: string;
@@ -26,7 +27,7 @@ export function OrgAvatar({
   className?: string;
 }) {
   const src = org.hasLogo
-    ? `${import.meta.env.VITE_API_URL}/v1/orgs/${org.id}/logo?v=${org.logoUpdatedAt ?? ''}`
+    ? `${apiBaseUrl()}/v1/orgs/${org.id}/logo?v=${org.logoUpdatedAt ?? ''}`
     : null;
 
   return (

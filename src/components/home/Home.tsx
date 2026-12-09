@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Hero } from './components/Hero';
+import { OpenSource } from './components/OpenSource';
 import { Install } from './components/Install';
 import { HomeFeatures } from './components/HomeFeatures';
 import { CTA } from './components/CTA';
@@ -19,6 +20,7 @@ export function Home() {
     <>
       <span id="top" />
       <Hero />
+      <OpenSource />
       <Install />
       <HomeFeatures />
       <CTA

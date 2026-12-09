@@ -1,19 +1,24 @@
 import type { ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
-import { SIGNUP_ROUTE } from '@/lib/routes';
+import { SELF_HOST_ROUTE, SIGNUP_ROUTE } from '@/lib/routes';
 import { Button } from '@/components/ui/button';
 import { Flex } from '@/components/ui/flex';
 import { Text } from '@/components/ui/text';
 import { useQuery } from '@tanstack/react-query';
 import { meQueryOptions } from '@/lib/me-query';
+import { cn } from '@/lib/utils';
 import { DashboardLink } from './DashboardLink';
 import { Reveal } from '../Reveal';
 import { DOCS_URL } from '../config';
 
+// Buttons that sit on the dark band: same shape as the defaults, recolored for it.
+const ON_BAND = 'text-background hover:bg-background/10 hover:text-background';
+
 /**
  * Closing call-to-action band. Sits right above the Footer on every public page;
  * the heading/blurb vary per page (defaults to the home copy) but the buttons +
- * note stay identical. Guest funnel matches Nav: primary CTA is "Start free".
+ * note stay identical. Same order as the Hero: "Deploy your own" is the primary
+ * action, the hosted sandbox is secondary (the dashboard, once signed in).
  */
 export function CTA({
   title = 'Stop guessing why your tests fail',
@@ -32,17 +37,25 @@ export function CTA({
         <Text className="mx-auto mt-4 max-w-xl text-lg text-background/75">{description}</Text>
         <Flex justify="center" gap={3} wrap className="mt-7">
           <Button asChild size="lg">
-            {user ? (
-              <DashboardLink>Go to dashboard</DashboardLink>
-            ) : (
-              <Link to={SIGNUP_ROUTE}>Start free</Link>
-            )}
+            <Link to={SELF_HOST_ROUTE}>Deploy your own</Link>
           </Button>
           <Button
             asChild
             size="lg"
             variant="outline"
-            className="border-background/25 bg-transparent text-background hover:bg-background/10 hover:text-background"
+            className={cn('border-background/25 bg-transparent', ON_BAND)}
+          >
+            {user ? (
+              <DashboardLink>Go to dashboard</DashboardLink>
+            ) : (
+              <Link to={SIGNUP_ROUTE}>Try the hosted sandbox</Link>
+            )}
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="ghost"
+            className={cn('dark:hover:bg-background/10', ON_BAND)}
           >
             <a href={DOCS_URL} target="_blank" rel="noopener noreferrer">
               Read the docs
@@ -50,8 +63,8 @@ export function CTA({
           </Button>
         </Flex>
         <Text className="mt-4.5 text-xs text-background/60">
-          Free while you connect your first project · works with GitHub Actions, Jenkins, GitLab CI
-          &amp; CircleCI
+          Open source · the hosted sandbox is free for one organization and 100 tests a month ·
+          works with GitHub Actions, Jenkins, GitLab CI and CircleCI
         </Text>
       </Reveal>
     </section>

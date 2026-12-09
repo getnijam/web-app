@@ -14,8 +14,7 @@ import { Button } from '@/components/ui/button';
 import { AccountSection } from '@/components/account/AccountSection';
 import { isApiError } from '@/lib/api-error';
 import { notify } from '@/lib/notify';
-
-const API_BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '');
+import { apiBaseUrl } from '@/lib/api-base';
 
 const PROVIDERS = [
   { id: 'google', label: 'Google', icon: GoogleIcon },
@@ -90,7 +89,7 @@ export function ConnectedAccounts({ user }: { user: UserPublic }) {
               ) : (
                 <Button asChild variant="outline" size="sm">
                   <a
-                    href={`${API_BASE}/v1/auth/oauth/${p.id}/link?next=${encodeURIComponent(next)}`}
+                    href={`${apiBaseUrl()}/v1/auth/oauth/${p.id}/link?next=${encodeURIComponent(next)}`}
                   >
                     Connect
                   </a>

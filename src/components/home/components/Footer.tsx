@@ -10,9 +10,9 @@ import {
   HOME_ROUTE,
   INTEGRATIONS_ROUTE,
   LOGIN_ROUTE,
-  PRICING_ROUTE,
   PRIVACY_ROUTE,
   SECURITY_ROUTE,
+  SELF_HOST_ROUTE,
   SIGNUP_ROUTE,
   SUPPORT_ROUTE,
   TERMS_ROUTE,
@@ -24,6 +24,7 @@ import { FooterStatus } from './FooterStatus';
 import { Flex } from '@/components/ui/flex';
 import { Grid } from '@/components/ui/grid';
 import { Text } from '@/components/ui/text';
+import { SOURCE_URL } from '@/lib/cloud';
 import { DOCS_URL } from '../config';
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -66,8 +67,8 @@ export function Footer() {
             {/* Live system status, sourced from the Better Stack status page JSON API. */}
             <FooterStatus />
             <Text className="mt-3.5 max-w-70 text-sm text-background/60">
-              The reporting layer for Playwright, pytest &amp; Vitest. Reads the results your CI
-              already produces, never runs your tests.
+              The open source reporting layer for Playwright, pytest and Vitest. Reads the results
+              your CI already produces, never runs your tests.
             </Text>
           </div>
 
@@ -82,8 +83,8 @@ export function Footer() {
               <Link to={INTEGRATIONS_ROUTE} className={COL}>
                 Integrations
               </Link>
-              <Link to={PRICING_ROUTE} className={COL}>
-                Pricing
+              <Link to={SELF_HOST_ROUTE} className={COL}>
+                Self-host
               </Link>
               <Link to={LOGIN_ROUTE} className={COL}>
                 Log in
@@ -137,6 +138,10 @@ export function Footer() {
                 Docs
                 <ExtIcon />
               </a>
+              <a href={SOURCE_URL} {...ext} className={COL_EXT}>
+                Source on GitHub
+                <ExtIcon />
+              </a>
               <Link to={SUPPORT_ROUTE} className={COL}>
                 Support
               </Link>
@@ -160,7 +165,7 @@ export function Footer() {
           gap={3}
           className="mt-11 border-t border-background/10 pt-6 text-xs text-background/60"
         >
-          <span>© 2026 Nijam.dev, a read-only test reporting dashboard.</span>
+          <span>© 2026 Nijam.dev. Open source under the MIT license.</span>
           <span className="font-mono">Playwright · pytest · Vitest</span>
         </Flex>
       </div>

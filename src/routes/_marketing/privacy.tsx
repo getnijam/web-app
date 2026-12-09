@@ -18,13 +18,15 @@ function PrivacyPage() {
   return (
     <LegalLayout
       title="Privacy Policy"
-      updated="June 22, 2026"
+      updated="December 9, 2026"
       intro={
         <>
           This Privacy Policy explains what information Nijam collects when you use the dashboard at
           nijam.dev, the Nijam API, and the <code className="font-mono">@nijam/pw-reporter</code>{' '}
           package, how we use it, and the choices you have. We aim to collect only what we need to
-          run a test-analytics service, and nothing more.
+          run a test-analytics service, and nothing more. This policy covers the hosted service. If
+          you run the open source Nijam software on your own infrastructure, you operate that
+          instance and control the data in it.
         </>
       }
       ctaTitle="Your tests, your data, your dashboard"
@@ -53,10 +55,9 @@ function PrivacyPage() {
           control which artifacts exist through your test configuration.
         </P>
         <P>
-          <strong className="font-semibold text-foreground">Usage &amp; billing data.</strong>{' '}
-          Counts of test results ingested (to apply plan limits and meter usage) and, for paid
-          plans, billing identifiers and subscription status from our payment processor. We never
-          receive or store your full card number.
+          <strong className="font-semibold text-foreground">Usage data.</strong> Counts of test
+          results ingested, to apply the monthly limit of the hosted service. Nijam is free: we
+          don’t take payments, and we don’t collect or store payment details.
         </P>
         <P>
           <strong className="font-semibold text-foreground">Technical data.</strong> A session
@@ -75,11 +76,10 @@ function PrivacyPage() {
           agent and its model provider.
         </P>
         <P>
-          <strong className="font-semibold text-foreground">Single sign-on (SSO).</strong> If your
-          organization enables SSO, we store the connection settings, your provider’s issuer URL,
-          client ID, an encrypted client secret, and the email domains you verify. When a member
-          signs in through SSO, your identity provider sends us a subject identifier, email address,
-          and name, which we use to sign them in and link the login to their Nijam account.
+          <strong className="font-semibold text-foreground">Single sign-on (SSO).</strong> SSO is
+          not offered on the hosted service, so we don’t receive data from your identity provider.
+          On an instance you run yourself, SSO is configured by you and that data stays in your
+          instance.
         </P>
       </Section>
 
@@ -87,8 +87,7 @@ function PrivacyPage() {
         <Bullets
           items={[
             'to provide the Service, store your runs and produce history, flakiness detection, and analytics;',
-            'to authenticate you, secure accounts, enforce plan limits, and prevent abuse;',
-            'to process payments and manage subscriptions for paid plans;',
+            'to authenticate you, secure accounts, enforce usage limits, and prevent abuse;',
             'to send transactional email (verification, password reset, organization invitations);',
             'to power the integrations you enable, posting run checks and comments to GitHub, notifications to Slack, and answering MCP queries made with read keys;',
             'to operate, debug, and improve the Service and keep it reliable.',
@@ -104,7 +103,6 @@ function PrivacyPage() {
         </P>
         <Bullets
           items={[
-            'Polar, payment processing and billing, as our Merchant of Record;',
             'Resend, sending transactional email;',
             'Neon, managed PostgreSQL database hosting;',
             'Cloudflare R2, storage for artifacts (traces, screenshots, videos) and uploaded images;',
@@ -115,11 +113,10 @@ function PrivacyPage() {
           ]}
         />
         <P>
-          When you sign in with Google or GitHub, connect Slack or the GitHub App, or sign in
-          through your organization’s SSO identity provider, you also share data with those
-          providers under their own terms. And if you connect an AI agent over MCP, the test data it
-          queries is sent to that agent and its model provider, both chosen and controlled by you,
-          not by Nijam.
+          When you sign in with Google or GitHub, or connect Slack or the GitHub App, you also share
+          data with those providers under their own terms. And if you connect an AI agent over MCP,
+          the test data it queries is sent to that agent and its model provider, both chosen and
+          controlled by you, not by Nijam.
         </P>
         <P>
           We may also disclose information if required by law or to protect the rights, safety, and
@@ -129,19 +126,11 @@ function PrivacyPage() {
 
       <Section title="4. Data retention">
         <P>
-          Run history and artifacts are retained for the window included in your plan, 7 days on
-          Free and 90 days on Pro, and are then deleted automatically, including the underlying
-          stored files. Account and organization data is kept while your account is active. If you
-          delete your account, we delete or anonymize your data, except where we must retain limited
-          records (for example, billing records) to meet legal obligations.
-        </P>
-        <P>
-          <b>Bring your own cloud (Pro).</b> If your organization enables bring your own cloud, your
-          projects, runs, and artifacts are stored in your own Postgres database and object storage,
-          not on our managed infrastructure. That test data lives in your cloud, under your control
-          and retention policies; we keep only your account, organization, and billing. We store the
-          connection string and cloud credentials you provide, encrypted, solely to route your data
-          to your cloud. Turning it off leaves the data already in your cloud untouched.
+          Run history and artifacts are kept until you delete the project or organization they
+          belong to; there is no fixed retention window, and we don’t delete them on a schedule.
+          Account and organization data is kept while your account is active. If you delete your
+          account, we delete or anonymize your data, except where we must retain limited records to
+          meet legal obligations.
         </P>
       </Section>
 

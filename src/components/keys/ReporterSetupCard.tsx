@@ -3,6 +3,7 @@ import { Text } from '@/components/ui/text';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { CopyButton } from '@/components/ui/copy-button';
 import { SettingsPanel } from '@/components/settings/SettingsPanel';
+import { customApiUrl } from '@/lib/api-base';
 
 const PKG = '@nijam/pw-reporter';
 const KEY_PLACEHOLDER = 'nij_sk_...';
@@ -15,12 +16,16 @@ const MANAGERS = [
   { id: 'bun', command: `bun add -d ${PKG}` },
 ];
 
-const CONFIG = `reporter: [
+/** `apiUrl` is this instance's API address when the reporter would not find it on its own. */
+function configSnippet(apiUrl: string | null): string {
+  const apiUrlLine = apiUrl ? `\n    apiUrl: '${apiUrl}',` : '';
+  return `reporter: [
   ['${PKG}', {
     apiKey: process.env.NIJAM_API_KEY,
-    projectId: '<your-project-id>',
+    projectId: '<your-project-id>',${apiUrlLine}
   }],
 ]`;
+}
 
 const RUN = `NIJAM_API_KEY=${KEY_PLACEHOLDER} npx playwright test`;
 
@@ -31,6 +36,7 @@ const RUN = `NIJAM_API_KEY=${KEY_PLACEHOLDER} npx playwright test`;
  * Playwright config, run with the key.
  */
 export function ReporterSetupCard() {
+  const config = configSnippet(customApiUrl());
   return (
     <SettingsPanel title="Use in your CI">
       <Flex direction="col" gap={4} className="px-5 py-4">
@@ -81,14 +87,14 @@ export function ReporterSetupCard() {
             <Text as="span" className="text-xs font-medium text-muted-foreground">
               Add it to playwright.config.ts
             </Text>
-            <CopyButton value={CONFIG} variant="ghost" size="xs" iconSize={13} label="Copy" />
+            <CopyButton value={config} variant="ghost" size="xs" iconSize={13} label="Copy" />
           </Flex>
           <Text
             as="pre"
             variant="code"
             className="overflow-x-auto rounded-md bg-muted p-3 text-foreground"
           >
-            {CONFIG}
+            {config}
           </Text>
         </Flex>
 

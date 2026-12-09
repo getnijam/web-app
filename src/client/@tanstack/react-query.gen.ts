@@ -3,8 +3,8 @@
 import { type DefaultError, type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { acceptInvitation, acceptMyInvitation, addOrgDomain, addProjectQuarantine, completeRun, createBillingCheckout, createBillingPortal, createExecutions, createFeedback, createOrg, createOrgInvitation, createProject, createRun, createSecretKey, deleteMe, deleteMyAvatar, deleteOrg, deleteOrgByoc, deleteOrgLogo, deleteOrgSso, deleteProject, deleteRun, deleteSecretKey, disableMyTotp, disconnectOrgGithub, disconnectOrgGitlab, disconnectOrgSlack, enableMyTotp, finalizeRun, forgotPassword, getArtifactUrl, getFailedTests, getMe, getMyDeletability, getOrg, getOrgBilling, getOrgByoc, getOrgGithubIntegration, getOrgGitlabIntegration, getOrgSlackIntegration, getOrgSso, getProject, getProjectFlakyTrend, getProjectGithubSettings, getProjectGitlabSettings, getProjectRunFilters, getProjectSlackSettings, getProjectTest, getRun, getRunFileTests, getRunLocation, getRunSource, getRunTimeline, installOrgGithub, installOrgGitlab, installOrgSlack, joinOrgByDomain, leaveOrg, listAccessibleProjects, listJoinableOrgs, listMyInvitations, listMyOAuthAccounts, listMyOrganizations, listOrgDomains, listOrgGithubRepos, listOrgGitlabProjects, listOrgInvitations, listOrgMembers, listOrgProjects, listOrgs, listOrgSlackChannels, listProjectFailingTests, listProjectFlakyTests, listProjectQuarantine, listProjectRuns, listProjectTests, listSecretKeys, login, logout, type Options, planRun, previewInvitation, regenerateMyBackupCodes, rejectMyInvitation, removeOrgDomain, removeOrgMember, removeProjectQuarantine, resendVerification, resetPassword, revokeOrgInvitation, setMyLastOrg, setupMyTotp, signup, ssoDiscovery, startImpersonation, stopImpersonation, testOrgByoc, testOrgSlack, unlinkMyOAuthAccount, updateBillingEmail, updateMe, updateMyPassword, updateOrg, updateOrgByoc, updateOrgDomain, updateOrgGithubIntegration, updateOrgGitlabIntegration, updateOrgMemberRole, updateOrgSlackIntegration, updateProject, updateProjectGithubSettings, updateProjectGitlabSettings, updateProjectSlackSettings, uploadArtifact, uploadMyAvatar, uploadOrgLogo, uploadRunSource, upsertOrgSso, verifyEmail, verifyLogin2Fa, verifyOrgDomain } from '../sdk.gen';
-import type { AcceptInvitationData, AcceptInvitationError, AcceptInvitationResponse, AcceptMyInvitationData, AcceptMyInvitationError, AcceptMyInvitationResponse2, AddOrgDomainData, AddOrgDomainError, AddOrgDomainResponse, AddProjectQuarantineData, AddProjectQuarantineError, AddProjectQuarantineResponse, CompleteRunData, CompleteRunError, CompleteRunResponse2, CreateBillingCheckoutData, CreateBillingCheckoutError, CreateBillingCheckoutResponse, CreateBillingPortalData, CreateBillingPortalError, CreateBillingPortalResponse, CreateExecutionsData, CreateExecutionsError, CreateExecutionsResponse, CreateFeedbackData, CreateFeedbackError, CreateFeedbackResponse, CreateOrgData, CreateOrgError, CreateOrgInvitationData, CreateOrgInvitationError, CreateOrgInvitationResponse, CreateOrgResponse, CreateProjectData, CreateProjectError, CreateProjectResponse, CreateRunData, CreateRunError, CreateRunResponse, CreateSecretKeyData, CreateSecretKeyError, CreateSecretKeyResponse, DeleteMeData, DeleteMeError, DeleteMeResponse, DeleteMyAvatarData, DeleteMyAvatarError, DeleteMyAvatarResponse, DeleteOrgByocData, DeleteOrgByocError, DeleteOrgByocResponse, DeleteOrgData, DeleteOrgError, DeleteOrgLogoData, DeleteOrgLogoError, DeleteOrgLogoResponse, DeleteOrgResponse, DeleteOrgSsoData, DeleteOrgSsoError, DeleteOrgSsoResponse, DeleteProjectData, DeleteProjectError, DeleteProjectResponse, DeleteRunData, DeleteRunError, DeleteRunResponse, DeleteSecretKeyData, DeleteSecretKeyError, DeleteSecretKeyResponse, DisableMyTotpData, DisableMyTotpError, DisableMyTotpResponse, DisconnectOrgGithubData, DisconnectOrgGithubError, DisconnectOrgGithubResponse, DisconnectOrgGitlabData, DisconnectOrgGitlabError, DisconnectOrgGitlabResponse, DisconnectOrgSlackData, DisconnectOrgSlackError, DisconnectOrgSlackResponse, EnableMyTotpData, EnableMyTotpError, EnableMyTotpResponse, FinalizeRunData, FinalizeRunError, FinalizeRunResponse, ForgotPasswordData, ForgotPasswordResponse, GetArtifactUrlData, GetArtifactUrlError, GetArtifactUrlResponse, GetFailedTestsData, GetFailedTestsError, GetFailedTestsResponse, GetMeData, GetMeError, GetMeResponse, GetMyDeletabilityData, GetMyDeletabilityError, GetMyDeletabilityResponse, GetOrgBillingData, GetOrgBillingError, GetOrgBillingResponse, GetOrgByocData, GetOrgByocError, GetOrgByocResponse, GetOrgData, GetOrgError, GetOrgGithubIntegrationData, GetOrgGithubIntegrationError, GetOrgGithubIntegrationResponse, GetOrgGitlabIntegrationData, GetOrgGitlabIntegrationError, GetOrgGitlabIntegrationResponse, GetOrgResponse, GetOrgSlackIntegrationData, GetOrgSlackIntegrationError, GetOrgSlackIntegrationResponse, GetOrgSsoData, GetOrgSsoError, GetOrgSsoResponse, GetProjectData, GetProjectError, GetProjectFlakyTrendData, GetProjectFlakyTrendError, GetProjectFlakyTrendResponse, GetProjectGithubSettingsData, GetProjectGithubSettingsError, GetProjectGithubSettingsResponse, GetProjectGitlabSettingsData, GetProjectGitlabSettingsError, GetProjectGitlabSettingsResponse, GetProjectResponse, GetProjectRunFiltersData, GetProjectRunFiltersError, GetProjectRunFiltersResponse, GetProjectSlackSettingsData, GetProjectSlackSettingsError, GetProjectSlackSettingsResponse, GetProjectTestData, GetProjectTestError, GetProjectTestResponse, GetRunData, GetRunError, GetRunFileTestsData, GetRunFileTestsError, GetRunFileTestsResponse, GetRunLocationData, GetRunLocationError, GetRunLocationResponse, GetRunResponse, GetRunSourceData, GetRunSourceError, GetRunSourceResponse, GetRunTimelineData, GetRunTimelineError, GetRunTimelineResponse, InstallOrgGithubData, InstallOrgGithubError, InstallOrgGithubResponse, InstallOrgGitlabData, InstallOrgGitlabError, InstallOrgGitlabResponse, InstallOrgSlackData, InstallOrgSlackError, InstallOrgSlackResponse, JoinOrgByDomainData, JoinOrgByDomainError, JoinOrgByDomainResponse, LeaveOrgData, LeaveOrgError, LeaveOrgResponse, ListAccessibleProjectsData, ListAccessibleProjectsError, ListAccessibleProjectsResponse, ListJoinableOrgsData, ListJoinableOrgsError, ListJoinableOrgsResponse, ListMyInvitationsData, ListMyInvitationsError, ListMyInvitationsResponse, ListMyOAuthAccountsData, ListMyOAuthAccountsError, ListMyOAuthAccountsResponse, ListMyOrganizationsData, ListMyOrganizationsError, ListMyOrganizationsResponse, ListOrgDomainsData, ListOrgDomainsError, ListOrgDomainsResponse, ListOrgGithubReposData, ListOrgGithubReposError, ListOrgGithubReposResponse, ListOrgGitlabProjectsData, ListOrgGitlabProjectsError, ListOrgGitlabProjectsResponse, ListOrgInvitationsData, ListOrgInvitationsError, ListOrgInvitationsResponse, ListOrgMembersData, ListOrgMembersError, ListOrgMembersResponse, ListOrgProjectsData, ListOrgProjectsError, ListOrgProjectsResponse, ListOrgsData, ListOrgsError, ListOrgSlackChannelsData, ListOrgSlackChannelsError, ListOrgSlackChannelsResponse, ListOrgsResponse, ListProjectFailingTestsData, ListProjectFailingTestsError, ListProjectFailingTestsResponse, ListProjectFlakyTestsData, ListProjectFlakyTestsError, ListProjectFlakyTestsResponse, ListProjectQuarantineData, ListProjectQuarantineError, ListProjectQuarantineResponse, ListProjectRunsData, ListProjectRunsError, ListProjectRunsResponse, ListProjectTestsData, ListProjectTestsError, ListProjectTestsResponse, ListSecretKeysData, ListSecretKeysError, ListSecretKeysResponse, LoginData, LoginError, LoginResponse, LogoutData, LogoutError, LogoutResponse, PlanRunData, PlanRunError, PlanRunResponse, PreviewInvitationData, PreviewInvitationError, PreviewInvitationResponse, RegenerateMyBackupCodesData, RegenerateMyBackupCodesError, RegenerateMyBackupCodesResponse, RejectMyInvitationData, RejectMyInvitationError, RejectMyInvitationResponse, RemoveOrgDomainData, RemoveOrgDomainError, RemoveOrgDomainResponse, RemoveOrgMemberData, RemoveOrgMemberError, RemoveOrgMemberResponse, RemoveProjectQuarantineData, RemoveProjectQuarantineError, RemoveProjectQuarantineResponse, ResendVerificationData, ResendVerificationResponse, ResetPasswordData, ResetPasswordError, ResetPasswordResponse, RevokeOrgInvitationData, RevokeOrgInvitationError, RevokeOrgInvitationResponse, SetMyLastOrgData, SetMyLastOrgError, SetMyLastOrgResponse, SetupMyTotpData, SetupMyTotpError, SetupMyTotpResponse, SignupData, SignupError, SignupResponse2, SsoDiscoveryData, SsoDiscoveryResponse2, StartImpersonationData, StartImpersonationError, StartImpersonationResponse, StopImpersonationData, StopImpersonationError, StopImpersonationResponse, TestOrgByocData, TestOrgByocError, TestOrgByocResponse, TestOrgSlackData, TestOrgSlackError, TestOrgSlackResponse, UnlinkMyOAuthAccountData, UnlinkMyOAuthAccountError, UnlinkMyOAuthAccountResponse, UpdateBillingEmailData, UpdateBillingEmailError, UpdateBillingEmailResponse, UpdateMeData, UpdateMeError, UpdateMeResponse, UpdateMyPasswordData, UpdateMyPasswordError, UpdateMyPasswordResponse, UpdateOrgByocData, UpdateOrgByocError, UpdateOrgByocResponse, UpdateOrgData, UpdateOrgDomainData, UpdateOrgDomainError, UpdateOrgDomainResponse, UpdateOrgError, UpdateOrgGithubIntegrationData, UpdateOrgGithubIntegrationError, UpdateOrgGithubIntegrationResponse, UpdateOrgGitlabIntegrationData, UpdateOrgGitlabIntegrationError, UpdateOrgGitlabIntegrationResponse, UpdateOrgMemberRoleData, UpdateOrgMemberRoleError, UpdateOrgMemberRoleResponse, UpdateOrgResponse, UpdateOrgSlackIntegrationData, UpdateOrgSlackIntegrationError, UpdateOrgSlackIntegrationResponse, UpdateProjectData, UpdateProjectError, UpdateProjectGithubSettingsData, UpdateProjectGithubSettingsError, UpdateProjectGithubSettingsResponse, UpdateProjectGitlabSettingsData, UpdateProjectGitlabSettingsError, UpdateProjectGitlabSettingsResponse, UpdateProjectResponse, UpdateProjectSlackSettingsData, UpdateProjectSlackSettingsError, UpdateProjectSlackSettingsResponse, UploadArtifactData, UploadArtifactError, UploadArtifactResponse, UploadMyAvatarData, UploadMyAvatarError, UploadMyAvatarResponse, UploadOrgLogoData, UploadOrgLogoError, UploadOrgLogoResponse, UploadRunSourceData, UploadRunSourceError, UploadRunSourceResponse, UpsertOrgSsoData, UpsertOrgSsoError, UpsertOrgSsoResponse, VerifyEmailData, VerifyEmailError, VerifyEmailResponse, VerifyLogin2FaData, VerifyLogin2FaError, VerifyLogin2FaResponse, VerifyOrgDomainData, VerifyOrgDomainError, VerifyOrgDomainResponse } from '../types.gen';
+import { acceptInvitation, acceptMyInvitation, addProjectQuarantine, completeRun, createExecutions, createFeedback, createOrg, createOrgInvitation, createProject, createRun, createSecretKey, deleteMe, deleteMyAvatar, deleteOrg, deleteOrgLogo, deleteProject, deleteRun, deleteSecretKey, disableMyTotp, disconnectOrgGithub, disconnectOrgGitlab, disconnectOrgSlack, enableMyTotp, finalizeRun, forgotPassword, getArtifactUrl, getFailedTests, getInstance, getMe, getMyDeletability, getOrg, getOrgGithubIntegration, getOrgGitlabIntegration, getOrgSlackIntegration, getOrgUsage, getProject, getProjectFlakyTrend, getProjectGithubSettings, getProjectGitlabSettings, getProjectRunFilters, getProjectSlackSettings, getProjectTest, getRun, getRunFileTests, getRunLocation, getRunSource, getRunTimeline, installOrgGithub, installOrgGitlab, installOrgSlack, leaveOrg, listAccessibleProjects, listMyInvitations, listMyOAuthAccounts, listMyOrganizations, listOrgGithubRepos, listOrgGitlabProjects, listOrgInvitations, listOrgMembers, listOrgProjects, listOrgs, listOrgSlackChannels, listProjectFailingTests, listProjectFlakyTests, listProjectQuarantine, listProjectRuns, listProjectTests, listSecretKeys, login, logout, type Options, planRun, previewInvitation, regenerateMyBackupCodes, rejectMyInvitation, removeOrgMember, removeProjectQuarantine, resendVerification, resetPassword, revokeOrgInvitation, setMyLastOrg, setupMyTotp, signup, startImpersonation, stopImpersonation, testOrgSlack, unlinkMyOAuthAccount, updateMe, updateMyPassword, updateOrg, updateOrgGithubIntegration, updateOrgGitlabIntegration, updateOrgMemberRole, updateOrgSlackIntegration, updateProject, updateProjectGithubSettings, updateProjectGitlabSettings, updateProjectSlackSettings, uploadArtifact, uploadMyAvatar, uploadOrgLogo, uploadRunSource, verifyEmail, verifyLogin2Fa } from '../sdk.gen';
+import type { AcceptInvitationData, AcceptInvitationError, AcceptInvitationResponse, AcceptMyInvitationData, AcceptMyInvitationError, AcceptMyInvitationResponse2, AddProjectQuarantineData, AddProjectQuarantineError, AddProjectQuarantineResponse, CompleteRunData, CompleteRunError, CompleteRunResponse2, CreateExecutionsData, CreateExecutionsError, CreateExecutionsResponse, CreateFeedbackData, CreateFeedbackError, CreateFeedbackResponse, CreateOrgData, CreateOrgError, CreateOrgInvitationData, CreateOrgInvitationError, CreateOrgInvitationResponse, CreateOrgResponse, CreateProjectData, CreateProjectError, CreateProjectResponse, CreateRunData, CreateRunError, CreateRunResponse, CreateSecretKeyData, CreateSecretKeyError, CreateSecretKeyResponse, DeleteMeData, DeleteMeError, DeleteMeResponse, DeleteMyAvatarData, DeleteMyAvatarError, DeleteMyAvatarResponse, DeleteOrgData, DeleteOrgError, DeleteOrgLogoData, DeleteOrgLogoError, DeleteOrgLogoResponse, DeleteOrgResponse, DeleteProjectData, DeleteProjectError, DeleteProjectResponse, DeleteRunData, DeleteRunError, DeleteRunResponse, DeleteSecretKeyData, DeleteSecretKeyError, DeleteSecretKeyResponse, DisableMyTotpData, DisableMyTotpError, DisableMyTotpResponse, DisconnectOrgGithubData, DisconnectOrgGithubError, DisconnectOrgGithubResponse, DisconnectOrgGitlabData, DisconnectOrgGitlabError, DisconnectOrgGitlabResponse, DisconnectOrgSlackData, DisconnectOrgSlackError, DisconnectOrgSlackResponse, EnableMyTotpData, EnableMyTotpError, EnableMyTotpResponse, FinalizeRunData, FinalizeRunError, FinalizeRunResponse, ForgotPasswordData, ForgotPasswordResponse, GetArtifactUrlData, GetArtifactUrlError, GetArtifactUrlResponse, GetFailedTestsData, GetFailedTestsError, GetFailedTestsResponse, GetInstanceData, GetInstanceResponse, GetMeData, GetMeError, GetMeResponse, GetMyDeletabilityData, GetMyDeletabilityError, GetMyDeletabilityResponse, GetOrgData, GetOrgError, GetOrgGithubIntegrationData, GetOrgGithubIntegrationError, GetOrgGithubIntegrationResponse, GetOrgGitlabIntegrationData, GetOrgGitlabIntegrationError, GetOrgGitlabIntegrationResponse, GetOrgResponse, GetOrgSlackIntegrationData, GetOrgSlackIntegrationError, GetOrgSlackIntegrationResponse, GetOrgUsageData, GetOrgUsageError, GetOrgUsageResponse, GetProjectData, GetProjectError, GetProjectFlakyTrendData, GetProjectFlakyTrendError, GetProjectFlakyTrendResponse, GetProjectGithubSettingsData, GetProjectGithubSettingsError, GetProjectGithubSettingsResponse, GetProjectGitlabSettingsData, GetProjectGitlabSettingsError, GetProjectGitlabSettingsResponse, GetProjectResponse, GetProjectRunFiltersData, GetProjectRunFiltersError, GetProjectRunFiltersResponse, GetProjectSlackSettingsData, GetProjectSlackSettingsError, GetProjectSlackSettingsResponse, GetProjectTestData, GetProjectTestError, GetProjectTestResponse, GetRunData, GetRunError, GetRunFileTestsData, GetRunFileTestsError, GetRunFileTestsResponse, GetRunLocationData, GetRunLocationError, GetRunLocationResponse, GetRunResponse, GetRunSourceData, GetRunSourceError, GetRunSourceResponse, GetRunTimelineData, GetRunTimelineError, GetRunTimelineResponse, InstallOrgGithubData, InstallOrgGithubError, InstallOrgGithubResponse, InstallOrgGitlabData, InstallOrgGitlabError, InstallOrgGitlabResponse, InstallOrgSlackData, InstallOrgSlackError, InstallOrgSlackResponse, LeaveOrgData, LeaveOrgError, LeaveOrgResponse, ListAccessibleProjectsData, ListAccessibleProjectsError, ListAccessibleProjectsResponse, ListMyInvitationsData, ListMyInvitationsError, ListMyInvitationsResponse, ListMyOAuthAccountsData, ListMyOAuthAccountsError, ListMyOAuthAccountsResponse, ListMyOrganizationsData, ListMyOrganizationsError, ListMyOrganizationsResponse, ListOrgGithubReposData, ListOrgGithubReposError, ListOrgGithubReposResponse, ListOrgGitlabProjectsData, ListOrgGitlabProjectsError, ListOrgGitlabProjectsResponse, ListOrgInvitationsData, ListOrgInvitationsError, ListOrgInvitationsResponse, ListOrgMembersData, ListOrgMembersError, ListOrgMembersResponse, ListOrgProjectsData, ListOrgProjectsError, ListOrgProjectsResponse, ListOrgsData, ListOrgsError, ListOrgSlackChannelsData, ListOrgSlackChannelsError, ListOrgSlackChannelsResponse, ListOrgsResponse, ListProjectFailingTestsData, ListProjectFailingTestsError, ListProjectFailingTestsResponse, ListProjectFlakyTestsData, ListProjectFlakyTestsError, ListProjectFlakyTestsResponse, ListProjectQuarantineData, ListProjectQuarantineError, ListProjectQuarantineResponse, ListProjectRunsData, ListProjectRunsError, ListProjectRunsResponse, ListProjectTestsData, ListProjectTestsError, ListProjectTestsResponse, ListSecretKeysData, ListSecretKeysError, ListSecretKeysResponse, LoginData, LoginError, LoginResponse, LogoutData, LogoutError, LogoutResponse, PlanRunData, PlanRunError, PlanRunResponse, PreviewInvitationData, PreviewInvitationError, PreviewInvitationResponse, RegenerateMyBackupCodesData, RegenerateMyBackupCodesError, RegenerateMyBackupCodesResponse, RejectMyInvitationData, RejectMyInvitationError, RejectMyInvitationResponse, RemoveOrgMemberData, RemoveOrgMemberError, RemoveOrgMemberResponse, RemoveProjectQuarantineData, RemoveProjectQuarantineError, RemoveProjectQuarantineResponse, ResendVerificationData, ResendVerificationResponse, ResetPasswordData, ResetPasswordError, ResetPasswordResponse, RevokeOrgInvitationData, RevokeOrgInvitationError, RevokeOrgInvitationResponse, SetMyLastOrgData, SetMyLastOrgError, SetMyLastOrgResponse, SetupMyTotpData, SetupMyTotpError, SetupMyTotpResponse, SignupData, SignupError, SignupResponse2, StartImpersonationData, StartImpersonationError, StartImpersonationResponse, StopImpersonationData, StopImpersonationError, StopImpersonationResponse, TestOrgSlackData, TestOrgSlackError, TestOrgSlackResponse, UnlinkMyOAuthAccountData, UnlinkMyOAuthAccountError, UnlinkMyOAuthAccountResponse, UpdateMeData, UpdateMeError, UpdateMeResponse, UpdateMyPasswordData, UpdateMyPasswordError, UpdateMyPasswordResponse, UpdateOrgData, UpdateOrgError, UpdateOrgGithubIntegrationData, UpdateOrgGithubIntegrationError, UpdateOrgGithubIntegrationResponse, UpdateOrgGitlabIntegrationData, UpdateOrgGitlabIntegrationError, UpdateOrgGitlabIntegrationResponse, UpdateOrgMemberRoleData, UpdateOrgMemberRoleError, UpdateOrgMemberRoleResponse, UpdateOrgResponse, UpdateOrgSlackIntegrationData, UpdateOrgSlackIntegrationError, UpdateOrgSlackIntegrationResponse, UpdateProjectData, UpdateProjectError, UpdateProjectGithubSettingsData, UpdateProjectGithubSettingsError, UpdateProjectGithubSettingsResponse, UpdateProjectGitlabSettingsData, UpdateProjectGitlabSettingsError, UpdateProjectGitlabSettingsResponse, UpdateProjectResponse, UpdateProjectSlackSettingsData, UpdateProjectSlackSettingsError, UpdateProjectSlackSettingsResponse, UploadArtifactData, UploadArtifactError, UploadArtifactResponse, UploadMyAvatarData, UploadMyAvatarError, UploadMyAvatarResponse, UploadOrgLogoData, UploadOrgLogoError, UploadOrgLogoResponse, UploadRunSourceData, UploadRunSourceError, UploadRunSourceResponse, VerifyEmailData, VerifyEmailError, VerifyEmailResponse, VerifyLogin2FaData, VerifyLogin2FaError, VerifyLogin2FaResponse } from '../types.gen';
 
 /**
  * Create an account and send a verification email
@@ -157,24 +157,6 @@ const createQueryKey = <TOptions extends Options>(id: string, options?: TOptions
     }
     return [params];
 };
-
-export const ssoDiscoveryQueryKey = (options: Options<SsoDiscoveryData>) => createQueryKey('ssoDiscovery', options);
-
-/**
- * Check whether SSO is available for an email address
- */
-export const ssoDiscoveryOptions = (options: Options<SsoDiscoveryData>) => queryOptions<SsoDiscoveryResponse2, DefaultError, SsoDiscoveryResponse2, ReturnType<typeof ssoDiscoveryQueryKey>>({
-    queryFn: async ({ queryKey, signal }) => {
-        const { data } = await ssoDiscovery({
-            ...options,
-            ...queryKey[0],
-            signal,
-            throwOnError: true
-        });
-        return data;
-    },
-    queryKey: ssoDiscoveryQueryKey(options)
-});
 
 export const listMyOAuthAccountsQueryKey = (options?: Options<ListMyOAuthAccountsData>) => createQueryKey('listMyOAuthAccounts', options);
 
@@ -504,41 +486,6 @@ export const rejectMyInvitationMutation = (options?: Partial<Options<RejectMyInv
     return mutationOptions;
 };
 
-export const listJoinableOrgsQueryKey = (options?: Options<ListJoinableOrgsData>) => createQueryKey('listJoinableOrgs', options);
-
-/**
- * List orgs the current user can join by their verified email domain
- */
-export const listJoinableOrgsOptions = (options?: Options<ListJoinableOrgsData>) => queryOptions<ListJoinableOrgsResponse, ListJoinableOrgsError, ListJoinableOrgsResponse, ReturnType<typeof listJoinableOrgsQueryKey>>({
-    queryFn: async ({ queryKey, signal }) => {
-        const { data } = await listJoinableOrgs({
-            ...options,
-            ...queryKey[0],
-            signal,
-            throwOnError: true
-        });
-        return data;
-    },
-    queryKey: listJoinableOrgsQueryKey(options)
-});
-
-/**
- * Join an org via its verified auto-join domain
- */
-export const joinOrgByDomainMutation = (options?: Partial<Options<JoinOrgByDomainData>>): UseMutationOptions<JoinOrgByDomainResponse, JoinOrgByDomainError, Options<JoinOrgByDomainData>> => {
-    const mutationOptions: UseMutationOptions<JoinOrgByDomainResponse, JoinOrgByDomainError, Options<JoinOrgByDomainData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await joinOrgByDomain({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
 export const listOrgsQueryKey = (options?: Options<ListOrgsData>) => createQueryKey('listOrgs', options);
 
 /**
@@ -558,7 +505,7 @@ export const listOrgsOptions = (options?: Options<ListOrgsData>) => queryOptions
 });
 
 /**
- * Create an organization (the creator becomes its owner)
+ * Create an organization (the creator becomes its first admin)
  */
 export const createOrgMutation = (options?: Partial<Options<CreateOrgData>>): UseMutationOptions<CreateOrgResponse, CreateOrgError, Options<CreateOrgData>> => {
     const mutationOptions: UseMutationOptions<CreateOrgResponse, CreateOrgError, Options<CreateOrgData>> = {
@@ -816,14 +763,14 @@ export const acceptInvitationMutation = (options?: Partial<Options<AcceptInvitat
     return mutationOptions;
 };
 
-export const getOrgBillingQueryKey = (options: Options<GetOrgBillingData>) => createQueryKey('getOrgBilling', options);
+export const getOrgUsageQueryKey = (options: Options<GetOrgUsageData>) => createQueryKey('getOrgUsage', options);
 
 /**
- * Current plan, usage, and limits for an organization
+ * This cycle's test usage and the instance limit for an organization
  */
-export const getOrgBillingOptions = (options: Options<GetOrgBillingData>) => queryOptions<GetOrgBillingResponse, GetOrgBillingError, GetOrgBillingResponse, ReturnType<typeof getOrgBillingQueryKey>>({
+export const getOrgUsageOptions = (options: Options<GetOrgUsageData>) => queryOptions<GetOrgUsageResponse, GetOrgUsageError, GetOrgUsageResponse, ReturnType<typeof getOrgUsageQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await getOrgBilling({
+        const { data } = await getOrgUsage({
             ...options,
             ...queryKey[0],
             signal,
@@ -831,266 +778,8 @@ export const getOrgBillingOptions = (options: Options<GetOrgBillingData>) => que
         });
         return data;
     },
-    queryKey: getOrgBillingQueryKey(options)
+    queryKey: getOrgUsageQueryKey(options)
 });
-
-/**
- * Start a Pro checkout for an organization
- */
-export const createBillingCheckoutMutation = (options?: Partial<Options<CreateBillingCheckoutData>>): UseMutationOptions<CreateBillingCheckoutResponse, CreateBillingCheckoutError, Options<CreateBillingCheckoutData>> => {
-    const mutationOptions: UseMutationOptions<CreateBillingCheckoutResponse, CreateBillingCheckoutError, Options<CreateBillingCheckoutData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await createBillingCheckout({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Open the Polar customer portal for an organization
- */
-export const createBillingPortalMutation = (options?: Partial<Options<CreateBillingPortalData>>): UseMutationOptions<CreateBillingPortalResponse, CreateBillingPortalError, Options<CreateBillingPortalData>> => {
-    const mutationOptions: UseMutationOptions<CreateBillingPortalResponse, CreateBillingPortalError, Options<CreateBillingPortalData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await createBillingPortal({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Set the organization's Pro billing contact email
- */
-export const updateBillingEmailMutation = (options?: Partial<Options<UpdateBillingEmailData>>): UseMutationOptions<UpdateBillingEmailResponse, UpdateBillingEmailError, Options<UpdateBillingEmailData>> => {
-    const mutationOptions: UseMutationOptions<UpdateBillingEmailResponse, UpdateBillingEmailError, Options<UpdateBillingEmailData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await updateBillingEmail({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Delete the org SSO connection
- */
-export const deleteOrgSsoMutation = (options?: Partial<Options<DeleteOrgSsoData>>): UseMutationOptions<DeleteOrgSsoResponse, DeleteOrgSsoError, Options<DeleteOrgSsoData>> => {
-    const mutationOptions: UseMutationOptions<DeleteOrgSsoResponse, DeleteOrgSsoError, Options<DeleteOrgSsoData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await deleteOrgSso({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-export const getOrgSsoQueryKey = (options: Options<GetOrgSsoData>) => createQueryKey('getOrgSso', options);
-
-/**
- * Get the org SSO connection
- */
-export const getOrgSsoOptions = (options: Options<GetOrgSsoData>) => queryOptions<GetOrgSsoResponse, GetOrgSsoError, GetOrgSsoResponse, ReturnType<typeof getOrgSsoQueryKey>>({
-    queryFn: async ({ queryKey, signal }) => {
-        const { data } = await getOrgSso({
-            ...options,
-            ...queryKey[0],
-            signal,
-            throwOnError: true
-        });
-        return data;
-    },
-    queryKey: getOrgSsoQueryKey(options)
-});
-
-/**
- * Create or update the org SSO connection
- */
-export const upsertOrgSsoMutation = (options?: Partial<Options<UpsertOrgSsoData>>): UseMutationOptions<UpsertOrgSsoResponse, UpsertOrgSsoError, Options<UpsertOrgSsoData>> => {
-    const mutationOptions: UseMutationOptions<UpsertOrgSsoResponse, UpsertOrgSsoError, Options<UpsertOrgSsoData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await upsertOrgSso({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-export const listOrgDomainsQueryKey = (options: Options<ListOrgDomainsData>) => createQueryKey('listOrgDomains', options);
-
-/**
- * List the org verified email domains
- */
-export const listOrgDomainsOptions = (options: Options<ListOrgDomainsData>) => queryOptions<ListOrgDomainsResponse, ListOrgDomainsError, ListOrgDomainsResponse, ReturnType<typeof listOrgDomainsQueryKey>>({
-    queryFn: async ({ queryKey, signal }) => {
-        const { data } = await listOrgDomains({
-            ...options,
-            ...queryKey[0],
-            signal,
-            throwOnError: true
-        });
-        return data;
-    },
-    queryKey: listOrgDomainsQueryKey(options)
-});
-
-/**
- * Add an email domain to verify for auto-join
- */
-export const addOrgDomainMutation = (options?: Partial<Options<AddOrgDomainData>>): UseMutationOptions<AddOrgDomainResponse, AddOrgDomainError, Options<AddOrgDomainData>> => {
-    const mutationOptions: UseMutationOptions<AddOrgDomainResponse, AddOrgDomainError, Options<AddOrgDomainData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await addOrgDomain({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Verify email domain ownership
- */
-export const verifyOrgDomainMutation = (options?: Partial<Options<VerifyOrgDomainData>>): UseMutationOptions<VerifyOrgDomainResponse, VerifyOrgDomainError, Options<VerifyOrgDomainData>> => {
-    const mutationOptions: UseMutationOptions<VerifyOrgDomainResponse, VerifyOrgDomainError, Options<VerifyOrgDomainData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await verifyOrgDomain({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Remove an email domain
- */
-export const removeOrgDomainMutation = (options?: Partial<Options<RemoveOrgDomainData>>): UseMutationOptions<RemoveOrgDomainResponse, RemoveOrgDomainError, Options<RemoveOrgDomainData>> => {
-    const mutationOptions: UseMutationOptions<RemoveOrgDomainResponse, RemoveOrgDomainError, Options<RemoveOrgDomainData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await removeOrgDomain({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Enable or disable auto-join for a domain
- */
-export const updateOrgDomainMutation = (options?: Partial<Options<UpdateOrgDomainData>>): UseMutationOptions<UpdateOrgDomainResponse, UpdateOrgDomainError, Options<UpdateOrgDomainData>> => {
-    const mutationOptions: UseMutationOptions<UpdateOrgDomainResponse, UpdateOrgDomainError, Options<UpdateOrgDomainData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await updateOrgDomain({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Disable bring-your-own-cloud and revert the org to managed storage/DB
- */
-export const deleteOrgByocMutation = (options?: Partial<Options<DeleteOrgByocData>>): UseMutationOptions<DeleteOrgByocResponse, DeleteOrgByocError, Options<DeleteOrgByocData>> => {
-    const mutationOptions: UseMutationOptions<DeleteOrgByocResponse, DeleteOrgByocError, Options<DeleteOrgByocData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await deleteOrgByoc({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-export const getOrgByocQueryKey = (options: Options<GetOrgByocData>) => createQueryKey('getOrgByoc', options);
-
-/**
- * Get the org bring-your-own-cloud config (secrets omitted)
- */
-export const getOrgByocOptions = (options: Options<GetOrgByocData>) => queryOptions<GetOrgByocResponse, GetOrgByocError, GetOrgByocResponse, ReturnType<typeof getOrgByocQueryKey>>({
-    queryFn: async ({ queryKey, signal }) => {
-        const { data } = await getOrgByoc({
-            ...options,
-            ...queryKey[0],
-            signal,
-            throwOnError: true
-        });
-        return data;
-    },
-    queryKey: getOrgByocQueryKey(options)
-});
-
-/**
- * Configure bring-your-own-cloud database and/or storage for the org
- */
-export const updateOrgByocMutation = (options?: Partial<Options<UpdateOrgByocData>>): UseMutationOptions<UpdateOrgByocResponse, UpdateOrgByocError, Options<UpdateOrgByocData>> => {
-    const mutationOptions: UseMutationOptions<UpdateOrgByocResponse, UpdateOrgByocError, Options<UpdateOrgByocData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await updateOrgByoc({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Test the provided BYOC database and/or storage connection
- */
-export const testOrgByocMutation = (options?: Partial<Options<TestOrgByocData>>): UseMutationOptions<TestOrgByocResponse, TestOrgByocError, Options<TestOrgByocData>> => {
-    const mutationOptions: UseMutationOptions<TestOrgByocResponse, TestOrgByocError, Options<TestOrgByocData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await testOrgByoc({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
 
 export const listOrgProjectsQueryKey = (options: Options<ListOrgProjectsData>) => createQueryKey('listOrgProjects', options);
 
@@ -1744,6 +1433,24 @@ export const deleteSecretKeyMutation = (options?: Partial<Options<DeleteSecretKe
     };
     return mutationOptions;
 };
+
+export const getInstanceQueryKey = (options?: Options<GetInstanceData>) => createQueryKey('getInstance', options);
+
+/**
+ * Limits, single sign-on and sign-up settings of this instance
+ */
+export const getInstanceOptions = (options?: Options<GetInstanceData>) => queryOptions<GetInstanceResponse, DefaultError, GetInstanceResponse, ReturnType<typeof getInstanceQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getInstance({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getInstanceQueryKey(options)
+});
 
 /**
  * Disconnect Slack (revokes the token and removes the connection)

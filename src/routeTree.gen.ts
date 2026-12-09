@@ -24,6 +24,7 @@ import { Route as MarketingIntegrationsRouteImport } from './routes/_marketing/i
 import { Route as MarketingPricingRouteImport } from './routes/_marketing/pricing'
 import { Route as MarketingPrivacyRouteImport } from './routes/_marketing/privacy'
 import { Route as MarketingSecurityRouteImport } from './routes/_marketing/security'
+import { Route as MarketingSelfHostRouteImport } from './routes/_marketing/self-host'
 import { Route as MarketingSupportRouteImport } from './routes/_marketing/support'
 import { Route as MarketingTermsRouteImport } from './routes/_marketing/terms'
 import { Route as AuthedOrgsIndexRouteImport } from './routes/_authed/orgs.index'
@@ -39,9 +40,9 @@ import { Route as MarketingCompareReportportalRouteImport } from './routes/_mark
 import { Route as MarketingCompareTestdinoRouteImport } from './routes/_marketing/compare.testdino'
 import { Route as MarketingCompareTestrailRouteImport } from './routes/_marketing/compare.testrail'
 import { Route as AuthedOrgsOrgIdIndexRouteImport } from './routes/_authed/orgs.$orgId.index'
-import { Route as AuthedOrgsOrgIdBillingRouteImport } from './routes/_authed/orgs.$orgId.billing'
 import { Route as AuthedOrgsOrgIdKeysRouteImport } from './routes/_authed/orgs.$orgId.keys'
 import { Route as AuthedOrgsOrgIdSettingsRouteImport } from './routes/_authed/orgs.$orgId.settings'
+import { Route as AuthedOrgsOrgIdUsageRouteImport } from './routes/_authed/orgs.$orgId.usage'
 import { Route as AuthedOrgsOrgIdIntegrationsIndexRouteImport } from './routes/_authed/orgs.$orgId.integrations.index'
 import { Route as AuthedOrgsOrgIdIntegrationsGithubRouteImport } from './routes/_authed/orgs.$orgId.integrations.github'
 import { Route as AuthedOrgsOrgIdIntegrationsGitlabRouteImport } from './routes/_authed/orgs.$orgId.integrations.gitlab'
@@ -141,6 +142,11 @@ const MarketingSecurityRoute = MarketingSecurityRouteImport.update({
   path: '/security',
   getParentRoute: () => MarketingRouteRoute,
 } as any)
+const MarketingSelfHostRoute = MarketingSelfHostRouteImport.update({
+  id: '/self-host',
+  path: '/self-host',
+  getParentRoute: () => MarketingRouteRoute,
+} as any)
 const MarketingSupportRoute = MarketingSupportRouteImport.update({
   id: '/support',
   path: '/support',
@@ -220,11 +226,6 @@ const AuthedOrgsOrgIdIndexRoute = AuthedOrgsOrgIdIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthedOrgsOrgIdRoute,
 } as any)
-const AuthedOrgsOrgIdBillingRoute = AuthedOrgsOrgIdBillingRouteImport.update({
-  id: '/billing',
-  path: '/billing',
-  getParentRoute: () => AuthedOrgsOrgIdRoute,
-} as any)
 const AuthedOrgsOrgIdKeysRoute = AuthedOrgsOrgIdKeysRouteImport.update({
   id: '/keys',
   path: '/keys',
@@ -233,6 +234,11 @@ const AuthedOrgsOrgIdKeysRoute = AuthedOrgsOrgIdKeysRouteImport.update({
 const AuthedOrgsOrgIdSettingsRoute = AuthedOrgsOrgIdSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => AuthedOrgsOrgIdRoute,
+} as any)
+const AuthedOrgsOrgIdUsageRoute = AuthedOrgsOrgIdUsageRouteImport.update({
+  id: '/usage',
+  path: '/usage',
   getParentRoute: () => AuthedOrgsOrgIdRoute,
 } as any)
 const AuthedOrgsOrgIdIntegrationsIndexRoute =
@@ -399,6 +405,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof MarketingPricingRoute
   '/privacy': typeof MarketingPrivacyRoute
   '/security': typeof MarketingSecurityRoute
+  '/self-host': typeof MarketingSelfHostRoute
   '/support': typeof MarketingSupportRoute
   '/terms': typeof MarketingTermsRoute
   '/orgs/$orgId': typeof AuthedOrgsOrgIdRouteWithChildren
@@ -413,9 +420,9 @@ export interface FileRoutesByFullPath {
   '/compare/testrail': typeof MarketingCompareTestrailRoute
   '/orgs/': typeof AuthedOrgsIndexRoute
   '/profile/': typeof AuthedProfileIndexRoute
-  '/orgs/$orgId/billing': typeof AuthedOrgsOrgIdBillingRoute
   '/orgs/$orgId/keys': typeof AuthedOrgsOrgIdKeysRouteWithChildren
   '/orgs/$orgId/settings': typeof AuthedOrgsOrgIdSettingsRouteWithChildren
+  '/orgs/$orgId/usage': typeof AuthedOrgsOrgIdUsageRoute
   '/orgs/$orgId/': typeof AuthedOrgsOrgIdIndexRoute
   '/orgs/$orgId/integrations/github': typeof AuthedOrgsOrgIdIntegrationsGithubRoute
   '/orgs/$orgId/integrations/gitlab': typeof AuthedOrgsOrgIdIntegrationsGitlabRoute
@@ -456,6 +463,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof MarketingPricingRoute
   '/privacy': typeof MarketingPrivacyRoute
   '/security': typeof MarketingSecurityRoute
+  '/self-host': typeof MarketingSelfHostRoute
   '/support': typeof MarketingSupportRoute
   '/terms': typeof MarketingTermsRoute
   '/profile/danger': typeof AuthedProfileDangerRoute
@@ -469,7 +477,7 @@ export interface FileRoutesByTo {
   '/compare/testrail': typeof MarketingCompareTestrailRoute
   '/orgs': typeof AuthedOrgsIndexRoute
   '/profile': typeof AuthedProfileIndexRoute
-  '/orgs/$orgId/billing': typeof AuthedOrgsOrgIdBillingRoute
+  '/orgs/$orgId/usage': typeof AuthedOrgsOrgIdUsageRoute
   '/orgs/$orgId': typeof AuthedOrgsOrgIdIndexRoute
   '/orgs/$orgId/integrations/github': typeof AuthedOrgsOrgIdIntegrationsGithubRoute
   '/orgs/$orgId/integrations/gitlab': typeof AuthedOrgsOrgIdIntegrationsGitlabRoute
@@ -511,6 +519,7 @@ export interface FileRoutesById {
   '/_marketing/pricing': typeof MarketingPricingRoute
   '/_marketing/privacy': typeof MarketingPrivacyRoute
   '/_marketing/security': typeof MarketingSecurityRoute
+  '/_marketing/self-host': typeof MarketingSelfHostRoute
   '/_marketing/support': typeof MarketingSupportRoute
   '/_marketing/terms': typeof MarketingTermsRoute
   '/_marketing/': typeof MarketingIndexRoute
@@ -526,9 +535,9 @@ export interface FileRoutesById {
   '/_marketing/compare/testrail': typeof MarketingCompareTestrailRoute
   '/_authed/orgs/': typeof AuthedOrgsIndexRoute
   '/_authed/profile/': typeof AuthedProfileIndexRoute
-  '/_authed/orgs/$orgId/billing': typeof AuthedOrgsOrgIdBillingRoute
   '/_authed/orgs/$orgId/keys': typeof AuthedOrgsOrgIdKeysRouteWithChildren
   '/_authed/orgs/$orgId/settings': typeof AuthedOrgsOrgIdSettingsRouteWithChildren
+  '/_authed/orgs/$orgId/usage': typeof AuthedOrgsOrgIdUsageRoute
   '/_authed/orgs/$orgId/': typeof AuthedOrgsOrgIdIndexRoute
   '/_authed/orgs/$orgId/integrations/github': typeof AuthedOrgsOrgIdIntegrationsGithubRoute
   '/_authed/orgs/$orgId/integrations/gitlab': typeof AuthedOrgsOrgIdIntegrationsGitlabRoute
@@ -572,6 +581,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/security'
+    | '/self-host'
     | '/support'
     | '/terms'
     | '/orgs/$orgId'
@@ -586,9 +596,9 @@ export interface FileRouteTypes {
     | '/compare/testrail'
     | '/orgs/'
     | '/profile/'
-    | '/orgs/$orgId/billing'
     | '/orgs/$orgId/keys'
     | '/orgs/$orgId/settings'
+    | '/orgs/$orgId/usage'
     | '/orgs/$orgId/'
     | '/orgs/$orgId/integrations/github'
     | '/orgs/$orgId/integrations/gitlab'
@@ -629,6 +639,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/security'
+    | '/self-host'
     | '/support'
     | '/terms'
     | '/profile/danger'
@@ -642,7 +653,7 @@ export interface FileRouteTypes {
     | '/compare/testrail'
     | '/orgs'
     | '/profile'
-    | '/orgs/$orgId/billing'
+    | '/orgs/$orgId/usage'
     | '/orgs/$orgId'
     | '/orgs/$orgId/integrations/github'
     | '/orgs/$orgId/integrations/gitlab'
@@ -683,6 +694,7 @@ export interface FileRouteTypes {
     | '/_marketing/pricing'
     | '/_marketing/privacy'
     | '/_marketing/security'
+    | '/_marketing/self-host'
     | '/_marketing/support'
     | '/_marketing/terms'
     | '/_marketing/'
@@ -698,9 +710,9 @@ export interface FileRouteTypes {
     | '/_marketing/compare/testrail'
     | '/_authed/orgs/'
     | '/_authed/profile/'
-    | '/_authed/orgs/$orgId/billing'
     | '/_authed/orgs/$orgId/keys'
     | '/_authed/orgs/$orgId/settings'
+    | '/_authed/orgs/$orgId/usage'
     | '/_authed/orgs/$orgId/'
     | '/_authed/orgs/$orgId/integrations/github'
     | '/_authed/orgs/$orgId/integrations/gitlab'
@@ -847,6 +859,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketingSecurityRouteImport
       parentRoute: typeof MarketingRouteRoute
     }
+    '/_marketing/self-host': {
+      id: '/_marketing/self-host'
+      path: '/self-host'
+      fullPath: '/self-host'
+      preLoaderRoute: typeof MarketingSelfHostRouteImport
+      parentRoute: typeof MarketingRouteRoute
+    }
     '/_marketing/support': {
       id: '/_marketing/support'
       path: '/support'
@@ -952,13 +971,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedOrgsOrgIdIndexRouteImport
       parentRoute: typeof AuthedOrgsOrgIdRoute
     }
-    '/_authed/orgs/$orgId/billing': {
-      id: '/_authed/orgs/$orgId/billing'
-      path: '/billing'
-      fullPath: '/orgs/$orgId/billing'
-      preLoaderRoute: typeof AuthedOrgsOrgIdBillingRouteImport
-      parentRoute: typeof AuthedOrgsOrgIdRoute
-    }
     '/_authed/orgs/$orgId/keys': {
       id: '/_authed/orgs/$orgId/keys'
       path: '/keys'
@@ -971,6 +983,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/orgs/$orgId/settings'
       preLoaderRoute: typeof AuthedOrgsOrgIdSettingsRouteImport
+      parentRoute: typeof AuthedOrgsOrgIdRoute
+    }
+    '/_authed/orgs/$orgId/usage': {
+      id: '/_authed/orgs/$orgId/usage'
+      path: '/usage'
+      fullPath: '/orgs/$orgId/usage'
+      preLoaderRoute: typeof AuthedOrgsOrgIdUsageRouteImport
       parentRoute: typeof AuthedOrgsOrgIdRoute
     }
     '/_authed/orgs/$orgId/integrations/': {
@@ -1262,9 +1281,9 @@ const AuthedOrgsOrgIdProjectsProjectIdRouteWithChildren =
   )
 
 interface AuthedOrgsOrgIdRouteChildren {
-  AuthedOrgsOrgIdBillingRoute: typeof AuthedOrgsOrgIdBillingRoute
   AuthedOrgsOrgIdKeysRoute: typeof AuthedOrgsOrgIdKeysRouteWithChildren
   AuthedOrgsOrgIdSettingsRoute: typeof AuthedOrgsOrgIdSettingsRouteWithChildren
+  AuthedOrgsOrgIdUsageRoute: typeof AuthedOrgsOrgIdUsageRoute
   AuthedOrgsOrgIdIndexRoute: typeof AuthedOrgsOrgIdIndexRoute
   AuthedOrgsOrgIdIntegrationsGithubRoute: typeof AuthedOrgsOrgIdIntegrationsGithubRoute
   AuthedOrgsOrgIdIntegrationsGitlabRoute: typeof AuthedOrgsOrgIdIntegrationsGitlabRoute
@@ -1275,9 +1294,9 @@ interface AuthedOrgsOrgIdRouteChildren {
 }
 
 const AuthedOrgsOrgIdRouteChildren: AuthedOrgsOrgIdRouteChildren = {
-  AuthedOrgsOrgIdBillingRoute: AuthedOrgsOrgIdBillingRoute,
   AuthedOrgsOrgIdKeysRoute: AuthedOrgsOrgIdKeysRouteWithChildren,
   AuthedOrgsOrgIdSettingsRoute: AuthedOrgsOrgIdSettingsRouteWithChildren,
+  AuthedOrgsOrgIdUsageRoute: AuthedOrgsOrgIdUsageRoute,
   AuthedOrgsOrgIdIndexRoute: AuthedOrgsOrgIdIndexRoute,
   AuthedOrgsOrgIdIntegrationsGithubRoute:
     AuthedOrgsOrgIdIntegrationsGithubRoute,
@@ -1318,6 +1337,7 @@ interface MarketingRouteRouteChildren {
   MarketingPricingRoute: typeof MarketingPricingRoute
   MarketingPrivacyRoute: typeof MarketingPrivacyRoute
   MarketingSecurityRoute: typeof MarketingSecurityRoute
+  MarketingSelfHostRoute: typeof MarketingSelfHostRoute
   MarketingSupportRoute: typeof MarketingSupportRoute
   MarketingTermsRoute: typeof MarketingTermsRoute
   MarketingIndexRoute: typeof MarketingIndexRoute
@@ -1335,6 +1355,7 @@ const MarketingRouteRouteChildren: MarketingRouteRouteChildren = {
   MarketingPricingRoute: MarketingPricingRoute,
   MarketingPrivacyRoute: MarketingPrivacyRoute,
   MarketingSecurityRoute: MarketingSecurityRoute,
+  MarketingSelfHostRoute: MarketingSelfHostRoute,
   MarketingSupportRoute: MarketingSupportRoute,
   MarketingTermsRoute: MarketingTermsRoute,
   MarketingIndexRoute: MarketingIndexRoute,

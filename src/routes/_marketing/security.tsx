@@ -32,7 +32,7 @@ export const Route = createFileRoute('/_marketing/security')({
   component: SecurityPage,
 });
 
-const UPDATED = 'June 22, 2026';
+const UPDATED = 'December 9, 2026';
 
 type Pillar = { icon: ReactNode; tint: string; title: string; body: string };
 
@@ -47,7 +47,7 @@ const PILLARS: Pillar[] = [
     icon: <HugeiconsIcon icon={FingerPrintIcon} size={22} />,
     tint: 'bg-info/15 text-info',
     title: 'Authentication & sessions',
-    body: 'Email + password (argon2id), optional Google and GitHub sign-in, optional two-factor authentication (TOTP), and enterprise single sign-on (OIDC) for Pro organizations. Sessions live in HttpOnly, Secure, SameSite cookies and are revoked on logout, password change, and reset.',
+    body: 'Email + password (argon2id), optional Google and GitHub sign-in, and optional two-factor authentication (TOTP). Single sign-on (OIDC) is available on an instance you run yourself. Sessions live in HttpOnly, Secure, SameSite cookies and are revoked on logout, password change, and reset.',
   },
   {
     icon: <HugeiconsIcon icon={Key01Icon} size={22} />,
@@ -76,8 +76,8 @@ const PILLARS: Pillar[] = [
   {
     icon: <HugeiconsIcon icon={CloudServerIcon} size={22} />,
     tint: 'bg-info/15 text-info',
-    title: 'Bring your own cloud',
-    body: 'Pro organizations can store their runs and artifacts in their own Postgres and their own S3, Google Cloud Storage, or Azure bucket. Your test data stays in your infrastructure; we keep only your account, organization, and billing.',
+    title: 'Open source, yours to run',
+    body: 'Nijam is open source under the MIT license. Read the code, or run the whole product on your own infrastructure, with your runs and artifacts in your own Postgres and your own S3, Google Cloud Storage, or Azure bucket.',
   },
 ];
 
@@ -144,10 +144,8 @@ function SecurityPage() {
                     or the one-time key you copy.
                   </>,
                   <>
-                    <b>Slack bot tokens</b>, <b>SSO client secrets</b>, and{' '}
-                    <b>bring-your-own-cloud connection strings and credentials</b> are encrypted at
-                    rest with <b>AES-256-GCM</b> and are never returned to clients or written to
-                    logs.
+                    <b>Slack bot tokens</b> are encrypted at rest with <b>AES-256-GCM</b> and are
+                    never returned to clients or written to logs.
                   </>,
                   <>
                     Our managed database (Neon Postgres) and object storage (Cloudflare R2) encrypt
@@ -169,13 +167,11 @@ function SecurityPage() {
                   'Google and GitHub sign-in use an HMAC-signed, short-lived state parameter to prevent CSRF, and only match accounts on a verified email address.',
                   'Optional two-factor authentication (TOTP) adds an authenticator-app code to sign-in; the shared secret is encrypted at rest (AES-256-GCM) and one-time backup codes are stored only as SHA-256 hashes.',
                   <>
-                    Pro organizations can require <b>enterprise single sign-on (OIDC)</b> through
-                    their own identity provider (Okta, Entra ID, Auth0, and others). Each connection
-                    is per-organization and uses the Authorization Code flow with <b>PKCE</b>; the
-                    client secret is encrypted at rest (AES-256-GCM); and SSO only routes a login
-                    once the organization has proven ownership of the email domain with a{' '}
-                    <b>DNS TXT record</b>. Admins can <b>enforce</b> SSO so password and social
-                    sign-in are blocked for their domains.
+                    <b>Single sign-on (OIDC)</b> is not offered on nijam.dev. On an instance you run
+                    yourself, the operator connects one identity provider (Okta, Entra ID, Auth0,
+                    and others) in the API’s environment. It uses the Authorization Code flow with{' '}
+                    <b>PKCE</b>, and the operator can <b>enforce</b> it so password and social
+                    sign-in are turned off.
                   </>,
                   'Sessions are stored server-side, expire after 30 days, and are revoked on logout and on any password change.',
                 ]}
@@ -190,9 +186,9 @@ function SecurityPage() {
                 so the key most exposed to leaks (the one in CI config) unlocks nothing.{' '}
                 <b>Read keys</b> (<code className="font-mono">nij_rk_…</code>) power the Nijam MCP
                 server and other read integrations, they can read test data within their scope but
-                can never write. Neither kind can change settings, manage members, or touch billing.
-                Each key is scoped to a single organization or project, shown in full exactly once
-                at creation, stored only as a SHA-256 hash, and can be revoked at any time.
+                can never write. Neither kind can change settings or manage members. Each key is
+                scoped to a single organization or project, shown in full exactly once at creation,
+                stored only as a SHA-256 hash, and can be revoked at any time.
               </P>
             </Section>
 
@@ -232,7 +228,7 @@ function SecurityPage() {
                 Projects belong to organizations, and every read is scoped to your membership in
                 that organization. If you request something you’re not a member of, you get a plain{' '}
                 <code className="font-mono">404</code> rather than a “forbidden”, so the API never
-                reveals whether a resource exists. Sensitive organization actions (members, billing,
+                reveals whether a resource exists. Sensitive organization actions (members,
                 settings) are additionally gated to organization admins.
               </P>
             </Section>
@@ -259,30 +255,18 @@ function SecurityPage() {
               </P>
             </Section>
 
-            <Section title="Bring your own cloud (Pro)">
+            <Section title="Running Nijam yourself">
               <P>
-                Pro organizations can keep their test data entirely in their own infrastructure.
-                With bring your own cloud enabled, your projects, runs, and artifacts are stored in{' '}
-                <b>your</b> Postgres database and <b>your</b> object storage (AWS S3 or any
-                S3-compatible store, Google Cloud Storage, or Azure Blob Storage). We keep only your
-                account, organization, membership, and billing.
+                Nijam is open source under the MIT license, and you can run the whole product on
+                your own infrastructure. On your own instance, accounts, projects, runs, and
+                artifacts are stored in <b>your</b> Postgres database and <b>your</b> object storage
+                (AWS S3 or any S3-compatible store, Google Cloud Storage, or Azure Blob Storage).
               </P>
-              <Bullets
-                items={[
-                  <>
-                    The connection string and cloud credentials you provide are{' '}
-                    <b>encrypted at rest with AES-256-GCM</b> and are never returned to clients or
-                    written to logs.
-                  </>,
-                  <>
-                    We only accept a database or storage endpoint reachable at a <b>public</b>{' '}
-                    address, requests to private, loopback, and link-local targets (including cloud
-                    metadata endpoints) are rejected.
-                  </>,
-                  'You grant the least privilege that works: a database role scoped to its own schema, and storage credentials scoped to a single bucket.',
-                  'Disabling it reverts new data to our managed cloud and leaves the data already in your cloud untouched, it is yours.',
-                ]}
-              />
+              <P>
+                The rest of this page describes the hosted service at nijam.dev. On your own
+                instance, you are responsible for securing the host, the database, the bucket, and
+                the secrets in the env file.
+              </P>
             </Section>
 
             <Section title="Infrastructure & sub-processors">
@@ -305,13 +289,11 @@ function SecurityPage() {
                     <b>Resend</b>, transactional email (verification and password-reset messages).
                   </>,
                   <>
-                    <b>Better Stack</b>, error monitoring (PII disabled); <b>Polar</b>, billing and
-                    payments.
+                    <b>Better Stack</b>, error monitoring (PII disabled).
                   </>,
                   <>
                     <b>Slack</b> and the <b>Nijam GitHub App</b>, only for the integrations you
-                    connect; <b>Google</b>/<b>GitHub</b> for the sign-in methods you use; and your
-                    own <b>identity provider</b> (e.g. Okta) for SSO, if you configure it.
+                    connect; and <b>Google</b>/<b>GitHub</b> for the sign-in methods you use.
                   </>,
                 ]}
               />

@@ -1,23 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { Text } from '@/components/ui/text';
-import { OrgDomainVerification } from '@/components/orgs/OrgDomainVerification';
-import { useIsOrgAdmin } from '@/hooks/use-org-role';
-import { privateSeo } from '@/lib/seo';
+import { createFileRoute, redirect } from '@tanstack/react-router';
+import { ORG_SETTINGS_ROUTE } from '@/lib/routes';
 
+// This settings tab was removed. Old links and bookmarks land on General.
 export const Route = createFileRoute('/_authed/orgs/$orgId/settings/domains')({
-  head: () => privateSeo('Domains'),
-  component: DomainsTab,
+  beforeLoad: ({ params }) => {
+    throw redirect({ to: ORG_SETTINGS_ROUTE, params: { orgId: params.orgId }, replace: true });
+  },
 });
-
-function DomainsTab() {
-  const { orgId } = Route.useParams();
-  const isAdmin = useIsOrgAdmin(orgId);
-  if (!isAdmin) {
-    return (
-      <Text color="muted" className="text-sm">
-        Only admins can manage domains.
-      </Text>
-    );
-  }
-  return <OrgDomainVerification orgId={orgId} />;
-}

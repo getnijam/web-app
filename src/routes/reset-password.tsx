@@ -14,6 +14,7 @@ import { Label } from '@/components/ui/label';
 import { Flex } from '@/components/ui/flex';
 import { ErrorBanner } from '@/components/states/ErrorState';
 import { isApiError } from '@/lib/api-error';
+import { tooLongMessage } from '@/lib/form-messages';
 import { redirectAuthedToDashboard } from '@/lib/auth-redirect';
 import { seo } from '@/lib/seo';
 
@@ -31,7 +32,10 @@ export const Route = createFileRoute('/reset-password')({
 
 const ResetSchema = z
   .object({
-    password: z.string().min(8, 'Password must be at least 8 characters.').max(128),
+    password: z
+      .string()
+      .min(8, 'Password must be at least 8 characters.')
+      .max(128, tooLongMessage(128)),
     confirm: z.string().min(1, 'Confirm your password.'),
   })
   .refine((data) => data.password === data.confirm, {

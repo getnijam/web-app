@@ -1,12 +1,17 @@
 // Maps an `?oauthError=<reason>` query param (set by the API's OAuth callback when
 // it bounces back to /login) to user-facing copy.
 
+/** Shown wherever an instance that only takes invited accounts turns someone away. */
+export const INVITE_ONLY_MESSAGE =
+  'Accounts here are by invitation. Ask an admin of your organization to invite you.';
+
 const OAUTH_ERROR_MESSAGES: Record<string, string> = {
   denied: 'Sign-in was cancelled.',
   unverified_email:
     "Your email isn't verified with that provider. Verify it there, then try again.",
+  signup_disabled: INVITE_ONLY_MESSAGE,
   sso_enforced:
-    'Your organization requires single sign-on. Enter your work email above to continue with SSO.',
+    'Password and social sign-in are turned off on this instance. Continue with single sign-on.',
   in_use: 'That account is already linked to a different Nijam user.',
   email_mismatch:
     'That account uses a different email than your Nijam account. Connect one that uses the same email.',

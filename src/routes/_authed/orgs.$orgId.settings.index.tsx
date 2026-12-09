@@ -20,6 +20,7 @@ import { Text } from '@/components/ui/text';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { CopyField } from '@/components/ui/copy-field';
 import { LoadingState } from '@/components/states/LoadingState';
 import { ErrorState, ErrorBanner } from '@/components/states/ErrorState';
 import { FieldError } from '@/components/auth/AuthLayout';
@@ -31,6 +32,7 @@ import { OrgAvatar } from '@/components/orgs/OrgAvatar';
 import { TransferAdminControl } from '@/components/orgs/TransferAdminControl';
 import { ConfirmDeleteDialog } from '@/components/settings/ConfirmDeleteDialog';
 import { isApiError } from '@/lib/api-error';
+import { tooLongMessage } from '@/lib/form-messages';
 import { notify } from '@/lib/notify';
 import { privateSeo } from '@/lib/seo';
 
@@ -40,10 +42,10 @@ export const Route = createFileRoute('/_authed/orgs/$orgId/settings/')({
 });
 
 const Schema = z.object({
-  name: z.string().min(1, 'Enter an organization name.').max(120),
-  description: z.string().max(2000).optional(),
-  website: z.string().max(500).optional(),
-  contactEmail: z.string().max(320).optional(),
+  name: z.string().min(1, 'Enter an organization name.').max(120, tooLongMessage(120)),
+  description: z.string().max(2000, tooLongMessage(2000)).optional(),
+  website: z.string().max(500, tooLongMessage(500)).optional(),
+  contactEmail: z.string().max(320, tooLongMessage(320)).optional(),
 });
 type FormValues = z.infer<typeof Schema>;
 
@@ -258,6 +260,13 @@ function OrgSettingsForm({ orgId, org }: { orgId: string; org: OrgResponse }) {
               <Input placeholder="team@company.com" {...form.register('contactEmail')} />
             </SettingsRow>
           </LockedFields>
+
+          <SettingsRow
+            label="Organization ID"
+            hint="Identifies this organization in the API and in instance settings. It never changes."
+          >
+            <CopyField value={org.id} />
+          </SettingsRow>
         </SettingsPanel>
       </form>
 

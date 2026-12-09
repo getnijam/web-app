@@ -5,11 +5,17 @@ import {
   HOME_ROUTE,
   INTEGRATIONS_ROUTE,
   LOGIN_ROUTE,
-  SIGNUP_ROUTE,
+  SELF_HOST_ROUTE,
 } from '@/lib/routes';
+import { SOURCE_URL } from '@/lib/cloud';
 import { motion, type Transition } from 'motion/react';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowUpRight01Icon, Cancel01Icon, Menu01Icon } from '@hugeicons/core-free-icons';
+import {
+  ArrowUpRight01Icon,
+  Cancel01Icon,
+  Menu01Icon,
+  SourceCodeIcon,
+} from '@hugeicons/core-free-icons';
 import { useQuery } from '@tanstack/react-query';
 import { meQueryOptions } from '@/lib/me-query';
 import { DashboardLink } from './DashboardLink';
@@ -57,6 +63,9 @@ function NavLinks({ onNavigate, withPill }: { onNavigate?: () => void; withPill?
       </Link>
       <Link to={INTEGRATIONS_ROUTE} onClick={onNavigate} {...linkProps}>
         Integrations
+      </Link>
+      <Link to={SELF_HOST_ROUTE} onClick={onNavigate} {...linkProps}>
+        Self-host
       </Link>
       {/* External: no active state; the new-tab arrow appears on hover. */}
       <a
@@ -117,7 +126,7 @@ function DesktopNavLinks() {
   }, [measure, pathname]);
 
   return (
-    <div ref={ref} className="relative ml-4 hidden items-center gap-1 md:flex">
+    <div ref={ref} className="relative ml-4 hidden items-center gap-1 lg:flex">
       {rect && (
         <motion.span
           aria-hidden
@@ -136,8 +145,10 @@ function DesktopNavLinks() {
  * Home/marketing nav: one floating bordered card under the top edge, modeled on
  * reframe.shadcn.io, the SAME shell for everyone. Only the right-side cluster
  * changes with the session: a skeleton while /me loads, signed-in (dashboard +
- * account menu) or guest (log in + start free). On mobile the links collapse
- * into a hamburger menu that expands inside the card.
+ * account menu) or guest (log in + self-host). The source link sits beside it in
+ * every state. Below `lg` the links (and the source link) collapse into a
+ * hamburger menu that expands inside the card: five links plus the cluster do
+ * not fit a tablet-width card.
  */
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -187,7 +198,7 @@ export function Nav() {
           <Link to={LOGIN_ROUTE}>Log in</Link>
         </Button>
         <Button asChild size="sm" className="rounded-full px-4">
-          <Link to={SIGNUP_ROUTE}>Start free</Link>
+          <Link to={SELF_HOST_ROUTE}>Self-host</Link>
         </Button>
       </>
     );
@@ -222,6 +233,12 @@ export function Nav() {
             <DesktopNavLinks />
             <Flex align="center" gap={2} className="ml-auto shrink-0">
               <ThemeSegmentedControl minified />
+              <Button asChild variant="ghost" size="sm" className="hidden lg:inline-flex">
+                <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
+                  <HugeiconsIcon icon={SourceCodeIcon} size={14} strokeWidth={2} />
+                  Source
+                </a>
+              </Button>
               {actions}
               <Button
                 variant="ghost"
@@ -231,7 +248,7 @@ export function Nav() {
                 aria-expanded={menuOpen}
                 aria-controls="nav-mobile-menu"
                 onClick={() => setMenuOpen((open) => !open)}
-                className="size-9 text-muted-foreground md:hidden"
+                className="size-9 text-muted-foreground lg:hidden"
               >
                 <HugeiconsIcon icon={menuOpen ? Cancel01Icon : Menu01Icon} size={18} />
               </Button>
@@ -242,9 +259,18 @@ export function Nav() {
               id="nav-mobile-menu"
               direction="col"
               gap={1}
-              className="w-full pt-2 pb-1 md:hidden"
+              className="w-full pt-2 pb-1 lg:hidden"
             >
               <NavLinks onNavigate={closeMenu} />
+              <a
+                href={SOURCE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(LINK, LINK_INACTIVE)}
+                onClick={closeMenu}
+              >
+                Source
+              </a>
               {menuExtras}
             </Flex>
           )}
