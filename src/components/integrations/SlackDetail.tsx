@@ -45,8 +45,10 @@ import { IntegrationHeader } from './IntegrationHeader';
 import { SlackPreview, type PreviewState } from './SlackPreview';
 import { Segmented } from './Segmented';
 import { NotConfigured } from './NotConfigured';
+import { SlackAppRegistration } from './SlackAppRegistration';
 import { openExternal } from '@/lib/navigation';
 import { notConfiguredHint } from '@/lib/integration-setup';
+import { IS_NIJAM_CLOUD } from '@/lib/cloud';
 
 type TriggerMode = SlackStatusResponse['triggerMode'];
 type DetailLevel = SlackStatusResponse['detailLevel'];
@@ -267,28 +269,31 @@ function SlackDetailInner({
       />
 
       {!data.connected ? (
-        <SettingsPanel title="Slack">
-          <SettingsRow
-            label="Not connected"
-            hint={
-              data.configured
-                ? 'Connect a Slack workspace to start posting run results.'
-                : notConfiguredHint('Slack')
-            }
-          >
-            {data.configured ? (
-              <Flex>
-                <Button asChild variant="outline">
-                  <Link to={ORG_INTEGRATIONS_ROUTE} params={{ orgId }}>
-                    Back to integrations
-                  </Link>
-                </Button>
-              </Flex>
-            ) : (
-              <NotConfigured provider="slack" showGuide={isAdmin} />
-            )}
-          </SettingsRow>
-        </SettingsPanel>
+        <>
+          <SettingsPanel title="Slack">
+            <SettingsRow
+              label="Not connected"
+              hint={
+                data.configured
+                  ? 'Connect a Slack workspace to start posting run results.'
+                  : notConfiguredHint('Slack')
+              }
+            >
+              {data.configured ? (
+                <Flex>
+                  <Button asChild variant="outline">
+                    <Link to={ORG_INTEGRATIONS_ROUTE} params={{ orgId }}>
+                      Back to integrations
+                    </Link>
+                  </Button>
+                </Flex>
+              ) : (
+                <NotConfigured provider="slack" showGuide={isAdmin} />
+              )}
+            </SettingsRow>
+          </SettingsPanel>
+          {!data.configured && isAdmin && !IS_NIJAM_CLOUD && <SlackAppRegistration />}
+        </>
       ) : (
         <>
           {!isAdmin && (

@@ -37,8 +37,10 @@ import { cn } from '@/lib/utils';
 import { GitHubLogo } from './GitHubLogo';
 import { IntegrationHeader } from './IntegrationHeader';
 import { NotConfigured } from './NotConfigured';
+import { GitHubAppRegistration } from './GitHubAppRegistration';
 import { openExternal } from '@/lib/navigation';
 import { notConfiguredHint } from '@/lib/integration-setup';
+import { IS_NIJAM_CLOUD } from '@/lib/cloud';
 
 const errMsg = (err: unknown, fallback = 'Something went wrong. Please try again.') =>
   isApiError(err) ? err.error.message : fallback;
@@ -153,6 +155,7 @@ function GitHubDetailInner({ orgId, data }: { orgId: string; data: GitHubStatusR
             {connectAction}
           </SettingsRow>
         </SettingsPanel>
+        {!data.configured && isAdmin && !IS_NIJAM_CLOUD && <GitHubAppRegistration />}
       </Flex>
     );
   }
