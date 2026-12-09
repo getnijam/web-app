@@ -62,6 +62,50 @@ export function githubAppRegistrationUrl({
 }
 
 /**
+ * The bot scopes Nijam asks for when a workspace connects. Keep in step with `SCOPES`
+ * in the API's `services/slack.ts`: a scope missing from the app fails the install.
+ */
+const SLACK_BOT_SCOPES = [
+  'chat:write',
+  'chat:write.public',
+  'channels:read',
+  'groups:read',
+  'team:read',
+];
+
+/**
+ * Slack's "Create an app" dialog, filled in from an app manifest passed in the URL
+ * (`new_app=1&manifest_json=...`, see Slack's "Configuring apps with app manifests"):
+ * the app's name and description, a bot user, this API's OAuth callback as the
+ * redirect URL and the bot scopes Nijam uses. The operator picks the workspace that
+ * owns the app, creates it and copies its client ID and secret into `.env`; nothing
+ * reaches the API.
+ *
+ * Slack accepts only HTTPS redirect URLs, so the link is no use while `apiUrl` is
+ * plain HTTP.
+ */
+export function slackAppRegistrationUrl(apiUrl: string): string {
+  const manifest = {
+    display_information: {
+      name: 'Nijam',
+      description: 'Posts test run summaries from Nijam to your Slack channels.',
+    },
+    features: { bot_user: { display_name: 'Nijam', always_online: false } },
+    oauth_config: {
+      redirect_urls: [`${apiUrl}/v1/integrations/slack/callback`],
+      scopes: { bot: SLACK_BOT_SCOPES },
+    },
+    settings: {
+      org_deploy_enabled: false,
+      socket_mode_enabled: false,
+      token_rotation_enabled: false,
+    },
+  };
+  const params = new URLSearchParams({ new_app: '1', manifest_json: JSON.stringify(manifest) });
+  return `https://api.slack.com/apps?${params.toString()}`;
+}
+
+/**
  * The line a "not connected" panel shows while the API reports `configured: false`.
  * On an instance someone runs, that means its operator has not registered the app
  * yet, so say so. nijam.dev users cannot act on that, so the hosted build keeps the

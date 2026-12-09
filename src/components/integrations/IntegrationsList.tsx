@@ -80,11 +80,18 @@ interface Entry {
   installing: boolean;
 }
 
-/** Takes an admin to the GitHub page, which builds this instance's registration link. */
-function RegisterGitHubAppLink({ orgId }: { orgId: string }) {
+/** The providers whose page builds a link to their pre-filled app registration form. */
+const HAS_REGISTRATION_LINK: Record<IntegrationProvider, boolean> = {
+  slack: true,
+  github: true,
+  gitlab: false,
+};
+
+/** Takes an admin to an integration's page, which builds this instance's registration link. */
+function RegisterAppLink({ to, orgId }: { to: string; orgId: string }) {
   return (
     <Button asChild size="sm">
-      <Link to={ORG_INTEGRATIONS_GITHUB_ROUTE} params={{ orgId } as never}>
+      <Link to={to} params={{ orgId } as never}>
         Register app
       </Link>
     </Button>
@@ -252,14 +259,14 @@ export function IntegrationsList({ orgId }: { orgId: string }) {
   const connectButton = (e: Entry) => {
     // An unconfigured integration is a state of the instance, so it comes before the
     // role check: "ask an admin" would send a member to someone who cannot connect it
-    // either. Admins also get the link to the operator guide, and for GitHub the way to
-    // the page that opens GitHub's registration form already filled in.
+    // either. Admins also get the link to the operator guide, and for Slack and GitHub
+    // the way to the page that opens the provider's registration form already filled in.
     if (!e.configured) {
       return (
         <NotConfigured
           provider={e.key}
           showGuide={isAdmin}
-          action={e.key === 'github' && <RegisterGitHubAppLink orgId={orgId} />}
+          action={HAS_REGISTRATION_LINK[e.key] && <RegisterAppLink to={e.to} orgId={orgId} />}
         />
       );
     }
