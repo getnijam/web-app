@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { GitLabStatusResponse } from '@/client';
 import {
@@ -36,7 +36,9 @@ import { notify } from '@/lib/notify';
 import { cn } from '@/lib/utils';
 import { GitLabLogo } from './GitLabLogo';
 import { IntegrationHeader } from './IntegrationHeader';
+import { NotConfigured } from './NotConfigured';
 import { openExternal } from '@/lib/navigation';
+import { notConfiguredHint } from '@/lib/integration-setup';
 
 const errMsg = (err: unknown, fallback = 'Something went wrong. Please try again.') =>
   isApiError(err) ? err.error.message : fallback;
@@ -117,6 +119,27 @@ function GitLabDetailInner({ orgId, data }: { orgId: string; data: GitLabStatusR
   );
 
   if (!data.connected) {
+    // What sits in the "Not connected" row. An instance with no app registered for
+    // GitLab comes first: neither an admin nor a member can connect it from here.
+    let connectAction: ReactNode;
+    if (!data.configured) {
+      connectAction = <NotConfigured provider="gitlab" showGuide={isAdmin} />;
+    } else if (isAdmin) {
+      connectAction = (
+        <Flex>
+          <Button loading={install.isPending} onClick={() => install.mutate({ path: { orgId } })}>
+            <GitLabLogo size={16} />
+            Connect GitLab
+          </Button>
+        </Flex>
+      );
+    } else {
+      connectAction = (
+        <Text className="text-sm text-muted-foreground">
+          Ask an organization admin to connect GitLab.
+        </Text>
+      );
+    }
     return (
       <Flex direction="col" gap={6}>
         {header}
@@ -126,25 +149,10 @@ function GitLabDetailInner({ orgId, data }: { orgId: string; data: GitLabStatusR
             hint={
               data.configured
                 ? 'Sign in with GitLab to let Nijam post on the merge requests your pipelines run for.'
-                : "GitLab isn't available yet."
+                : notConfiguredHint('GitLab')
             }
           >
-            {isAdmin ? (
-              <Flex>
-                <Button
-                  loading={install.isPending}
-                  disabled={!data.configured}
-                  onClick={() => install.mutate({ path: { orgId } })}
-                >
-                  <GitLabLogo size={16} />
-                  Connect GitLab
-                </Button>
-              </Flex>
-            ) : (
-              <Text className="text-sm text-muted-foreground">
-                Ask an organization admin to connect GitLab.
-              </Text>
-            )}
+            {connectAction}
           </SettingsRow>
           {/* GitLab has no narrow write scope, so the grant is broader than the
               GitHub App's. Say it here rather than only in the docs. */}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { GitHubStatusResponse } from '@/client';
 import {
@@ -36,7 +36,9 @@ import { notify } from '@/lib/notify';
 import { cn } from '@/lib/utils';
 import { GitHubLogo } from './GitHubLogo';
 import { IntegrationHeader } from './IntegrationHeader';
+import { NotConfigured } from './NotConfigured';
 import { openExternal } from '@/lib/navigation';
+import { notConfiguredHint } from '@/lib/integration-setup';
 
 const errMsg = (err: unknown, fallback = 'Something went wrong. Please try again.') =>
   isApiError(err) ? err.error.message : fallback;
@@ -115,6 +117,27 @@ function GitHubDetailInner({ orgId, data }: { orgId: string; data: GitHubStatusR
   );
 
   if (!data.connected) {
+    // What sits in the "Not connected" row. An instance with no app registered for
+    // GitHub comes first: neither an admin nor a member can connect it from here.
+    let connectAction: ReactNode;
+    if (!data.configured) {
+      connectAction = <NotConfigured provider="github" showGuide={isAdmin} />;
+    } else if (isAdmin) {
+      connectAction = (
+        <Flex>
+          <Button loading={install.isPending} onClick={() => install.mutate({ path: { orgId } })}>
+            <GitHubLogo size={16} />
+            Install GitHub App
+          </Button>
+        </Flex>
+      );
+    } else {
+      connectAction = (
+        <Text className="text-sm text-muted-foreground">
+          Ask an organization admin to install the GitHub App.
+        </Text>
+      );
+    }
     return (
       <Flex direction="col" gap={6}>
         {header}
@@ -124,25 +147,10 @@ function GitHubDetailInner({ orgId, data }: { orgId: string; data: GitHubStatusR
             hint={
               data.configured
                 ? 'Install the Nijam GitHub App on the repositories you want checks and PR comments for.'
-                : "GitHub isn't available yet."
+                : notConfiguredHint('GitHub')
             }
           >
-            {isAdmin ? (
-              <Flex>
-                <Button
-                  loading={install.isPending}
-                  disabled={!data.configured}
-                  onClick={() => install.mutate({ path: { orgId } })}
-                >
-                  <GitHubLogo size={16} />
-                  Install GitHub App
-                </Button>
-              </Flex>
-            ) : (
-              <Text className="text-sm text-muted-foreground">
-                Ask an organization admin to install the GitHub App.
-              </Text>
-            )}
+            {connectAction}
           </SettingsRow>
         </SettingsPanel>
       </Flex>
