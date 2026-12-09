@@ -133,9 +133,9 @@ const GROUPS: CompareGroup[] = [
         nijam: { state: 'yes', text: 'Orgs, members, roles' },
       },
       {
-        feature: 'Slack / GitHub',
+        feature: 'Slack / GitHub / GitLab',
         competitor: { state: 'partial', text: 'Via plugins / config' },
-        nijam: { state: 'yes', text: 'PR checks and Slack alerts built in' },
+        nijam: { state: 'yes', text: 'PR/MR verdicts and Slack alerts built in' },
       },
       {
         feature: 'AI / MCP access',
