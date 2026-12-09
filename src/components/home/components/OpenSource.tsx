@@ -40,7 +40,7 @@ const REQUIREMENTS: { name: string; body: string }[] = [
  */
 export function OpenSource() {
   return (
-    <section id="open-source" className="scroll-mt-24 border-t border-border bg-background">
+    <section id="open-source" className="scroll-mt-24 bg-background">
       <Reveal className="mx-auto max-w-6xl px-6 py-24">
         <Grid cols={[1, 1, 2]} className="items-center gap-14">
           <Flex direction="col" gap={5} className="min-w-0">
