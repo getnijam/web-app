@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 import type { IconSvgElement } from '@hugeicons/react';
 import {
   Target01Icon,
@@ -8,9 +8,6 @@ import {
   Coins01Icon,
   AiChat02Icon,
 } from '@hugeicons/core-free-icons';
-import { PRICING_ROUTE, SIGNUP_ROUTE } from '@/lib/routes';
-import { Button } from '@/components/ui/button';
-import { Flex } from '@/components/ui/flex';
 import { Grid } from '@/components/ui/grid';
 import { Text } from '@/components/ui/text';
 import {
@@ -21,15 +18,16 @@ import {
 } from '@/components/ui/accordion';
 import { CTA } from '@/components/home/components/CTA';
 import { Reveal } from '@/components/home/Reveal';
-import { LogoMark } from '@/components/auth/Logo';
 import { MockPair, DatadogMock } from '@/components/compare/ProductMockups';
 import { CompareTable, type CompareGroup } from '@/components/compare/CompareTable';
 import { DatadogGlyph } from '@/components/compare/DatadogGlyph';
 import {
+  CompareActions,
   SectionHead,
   ReasonCard,
   FrameworkCard,
-  PricingCard,
+  CostCard,
+  NijamCostCard,
   FeatureLegend,
 } from '@/components/compare/sections';
 import { seo } from '@/lib/seo';
@@ -39,7 +37,7 @@ export const Route = createFileRoute('/_marketing/compare/datadog')({
     seo({
       title: 'Nijam vs Datadog',
       description:
-        'Nijam vs Datadog for test reporting. See why teams pick Nijam to turn Playwright, pytest, and Vitest reports into flakiness, history, and root cause, without the observability-platform setup, span metering, or enterprise pricing.',
+        'Nijam vs Datadog for test reporting. See why teams pick Nijam, an open source dashboard you run yourself, to turn Playwright, pytest, and Vitest reports into flakiness, history, and root cause, without the observability-platform setup, span metering, or enterprise contract.',
       path: '/compare/datadog',
     }),
   component: CompareDatadogPage,
@@ -54,12 +52,18 @@ const GROUPS: CompareGroup[] = [
       {
         feature: 'What it is',
         competitor: { state: 'partial', text: 'A test module inside a full observability suite' },
-        nijam: { state: 'yes', text: 'A dashboard built only for test reporting' },
+        nijam: { state: 'yes', text: 'An open source dashboard built only for test reporting' },
       },
       {
         feature: 'Onboarding',
-        competitor: { state: 'partial', text: 'Instrument dd-trace per framework, configure the agent/CI' },
-        nijam: { state: 'yes', text: 'Drop-in reporter reads the results your CI already produces' },
+        competitor: {
+          state: 'partial',
+          text: 'Instrument dd-trace per framework, configure the agent/CI',
+        },
+        nijam: {
+          state: 'yes',
+          text: 'Drop-in reporter reads the results your CI already produces',
+        },
       },
       {
         feature: 'Runs your tests?',
@@ -69,7 +73,7 @@ const GROUPS: CompareGroup[] = [
       {
         feature: 'Time to first dashboard',
         competitor: { state: 'partial', text: 'Hours to days' },
-        nijam: { state: 'yes', text: 'Minutes' },
+        nijam: { state: 'yes', text: 'Minutes on the sandbox, an afternoon on your own instance' },
       },
     ],
   },
@@ -104,7 +108,7 @@ const GROUPS: CompareGroup[] = [
       {
         feature: 'Flaky detection',
         competitor: { state: 'partial', text: 'Available on higher tiers' },
-        nijam: { state: 'yes', text: 'Ranked and tracked per test, on every plan' },
+        nijam: { state: 'yes', text: 'Ranked and tracked per test, built in' },
       },
       {
         feature: 'Full run history',
@@ -124,27 +128,27 @@ const GROUPS: CompareGroup[] = [
     ],
   },
   {
-    title: 'Pricing',
+    title: 'Cost',
     rows: [
       {
         feature: 'Model',
         competitor: { state: 'no', text: 'Usage-based across hosts, committers, and spans' },
-        nijam: { state: 'yes', text: 'Simple credits, priced per test report' },
+        nijam: { state: 'yes', text: 'Open source, no paid tier' },
       },
       {
-        feature: 'Free tier',
+        feature: 'Free hosted tier',
         competitor: { state: 'partial', text: 'Trial' },
-        nijam: { state: 'yes', text: 'Free forever tier' },
+        nijam: { state: 'partial', text: 'Sandbox only: 100 tests a month, one organization' },
       },
       {
         feature: 'Predictability',
         competitor: { state: 'no', text: 'Complex, easy to overspend' },
-        nijam: { state: 'yes', text: 'Transparent, pay for what you report' },
+        nijam: { state: 'yes', text: 'Your own infrastructure, nothing billed by us' },
       },
       {
         feature: 'Team members',
         competitor: { state: 'partial', text: 'Effectively per committer / host' },
-        nijam: { state: 'yes', text: 'Unlimited members on Pro' },
+        nijam: { state: 'yes', text: 'Unlimited' },
       },
     ],
   },
@@ -160,6 +164,11 @@ const GROUPS: CompareGroup[] = [
         feature: 'Data footprint',
         competitor: { state: 'partial', text: 'Ingests traces and spans' },
         nijam: { state: 'yes', text: 'Test results only, minimal data' },
+      },
+      {
+        feature: 'Where the data lives',
+        competitor: { state: 'partial', text: 'Datadog’s cloud' },
+        nijam: { state: 'yes', text: 'Your own Postgres and bucket' },
       },
       {
         feature: 'Focus',
@@ -187,14 +196,14 @@ const REASONS: { icon: IconSvgElement; tint: string; title: string; body: string
   {
     icon: RocketIcon,
     tint: 'bg-info/15 text-info',
-    title: 'Live in minutes',
-    body: 'Add the reporter and push a run. It reads the output your CI already produces. No dd-trace, no agent, no instrumentation, and it never touches your test code.',
+    title: 'Nothing to instrument',
+    body: 'One compose file brings the instance up. Then add the reporter and push a run: it reads the output your CI already produces. No dd-trace, no agent, and it never touches your test code.',
   },
   {
     icon: ChartBarStackedIcon,
     tint: 'bg-warning/15 text-warning',
     title: 'Flakiness, ranked',
-    body: 'Every flaky test is scored and tracked across runs, on every plan, not gated behind an enterprise tier or a separate product SKU.',
+    body: 'Every flaky test is scored and tracked across runs, built in, not gated behind an enterprise tier or a separate product SKU.',
   },
   {
     icon: Bug01Icon,
@@ -205,8 +214,8 @@ const REASONS: { icon: IconSvgElement; tint: string; title: string; body: string
   {
     icon: Coins01Icon,
     tint: 'bg-success/15 text-success',
-    title: 'Pricing you can predict',
-    body: 'Simple credits: one Playwright report, or a hundred pytest / Vitest reports. Free tier, $20/mo Pro, no per-seat pricing and no span metering.',
+    title: 'No meter, no contract',
+    body: 'Nijam is open source with no paid tier. Run it on your own infrastructure with unlimited tests and members: no seats to count, no span metering, and no annual contract.',
   },
   {
     icon: AiChat02Icon,
@@ -231,17 +240,11 @@ const FRAMEWORKS: { name: string; body: string }[] = [
   },
 ];
 
-const DD_PRICE = [
+const DD_COST = [
   'Metered across hosts, committers, and spans',
   'Annual contracts and sales calls',
   'Retention tiers and sampling',
   'Easy to overspend as your suite grows',
-];
-const NJ_PRICE = [
-  '1 credit = one Playwright report',
-  '1 credit = 100 pytest / Vitest reports',
-  'Free forever tier, then $20/mo Pro',
-  'Unlimited members, no per-seat pricing',
 ];
 
 const FAQS: { q: string; a: string }[] = [
@@ -254,12 +257,12 @@ const FAQS: { q: string; a: string }[] = [
     a: 'No. Nijam reads the reports Playwright, pytest, and Vitest already emit in CI. There is no dd-trace, no agent, and no changes to your test code, so you cannot accidentally slow down or alter a run.',
   },
   {
-    q: 'How is the pricing different?',
-    a: 'Datadog meters usage across hosts, committers, and spans, usually on an annual contract. Nijam is simple credits: one credit is one Playwright report or a hundred pytest / Vitest reports, with a free forever tier, $20/mo Pro, and unlimited members.',
+    q: 'How does the cost compare?',
+    a: 'Datadog meters usage across hosts, committers, and spans, usually on an annual contract. Nijam is free and open source: there is nothing to buy, your own instance has no test or member limit, and the only cost is the Postgres, the bucket, and the compute you run it on.',
   },
   {
     q: 'Is my data safe?',
-    a: 'Nijam is read-only and stores only your test results and their artifacts (traces, screenshots, video), never application spans or production traffic. It never runs your tests.',
+    a: 'Nijam is read-only and stores only your test results and their artifacts (traces, screenshots, video), never application spans or production traffic. It never runs your tests. On your own instance, all of it stays in your Postgres and your bucket.',
   },
   {
     q: 'Can I use Nijam and Datadog together?',
@@ -282,32 +285,25 @@ function CompareDatadogPage() {
           <Text className="text-xs font-semibold tracking-wide text-primary uppercase">
             Comparison
           </Text>
-          <Text
-            as="h1"
-            className="mt-3 text-4xl font-bold tracking-tight text-balance sm:text-5xl"
-          >
+          <Text as="h1" className="mt-3 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
             Nijam vs Datadog
           </Text>
           <Text className="mx-auto mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">
-            Datadog is a whole observability platform with test reporting bolted on. Nijam is built
-            for one job: turning your Playwright, pytest, and Vitest reports into flakiness, history,
-            and root cause you can actually act on.
+            Datadog is a whole observability platform with test reporting bolted on. Nijam is open
+            source and built for one job: turning your Playwright, pytest, and Vitest reports into
+            flakiness, history, and root cause you can actually act on.
           </Text>
-          <Flex justify="center" gap={3} wrap className="mt-7">
-            <Button asChild size="lg">
-              <Link to={SIGNUP_ROUTE}>Start free</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link to={PRICING_ROUTE}>See pricing</Link>
-            </Button>
-          </Flex>
+          <CompareActions />
         </Reveal>
 
         {/* product side-by-side */}
         <section className="mt-16 md:mt-24">
-          <SectionHead eyebrow="Same runs, different screen" title="One focused view, not a whole platform">
-            The exact same test runs, read from the reports your pipeline already produces. One reads
-            like an observability console; the other reads like a test report.
+          <SectionHead
+            eyebrow="Same runs, different screen"
+            title="One focused view, not a whole platform"
+          >
+            The exact same test runs, read from the reports your pipeline already produces. One
+            reads like an observability console; the other reads like a test report.
           </SectionHead>
           <Reveal>
             <MockPair
@@ -365,15 +361,15 @@ function CompareDatadogPage() {
           </Reveal>
         </section>
 
-        {/* pricing contrast */}
+        {/* cost contrast */}
         <section className="mt-20 md:mt-28">
-          <SectionHead eyebrow="Pricing" title="Pay for reports, not for a platform">
-            Datadog meters your whole footprint. Nijam charges for the test reports you send, and
-            nothing else.
+          <SectionHead eyebrow="Cost" title="A metered platform, or open source and yours">
+            Datadog meters your whole footprint. Nijam has no bill: it is open source, and your own
+            instance runs on infrastructure you already pay for.
           </SectionHead>
           <Reveal>
             <Grid cols={[1, 2]} gap={5} className="mx-auto max-w-4xl items-start">
-              <PricingCard
+              <CostCard
                 header={
                   <>
                     <DatadogGlyph className="size-6 shrink-0 text-datadog" />
@@ -383,26 +379,9 @@ function CompareDatadogPage() {
                   </>
                 }
                 kicker="Usage-based, enterprise"
-                rows={DD_PRICE}
+                rows={DD_COST}
               />
-              <PricingCard
-                highlight
-                header={
-                  <>
-                    <LogoMark className="size-6" />
-                    <Text as="span" className="text-base font-semibold tracking-tight">
-                      Nijam
-                    </Text>
-                  </>
-                }
-                kicker="Simple credits"
-                rows={NJ_PRICE}
-                footer={
-                  <Button asChild variant="outline" className="w-full">
-                    <Link to={PRICING_ROUTE}>See full pricing</Link>
-                  </Button>
-                }
-              />
+              <NijamCostCard />
             </Grid>
           </Reveal>
         </section>
@@ -428,8 +407,8 @@ function CompareDatadogPage() {
       </main>
 
       <CTA
-        title="Give your tests a home of their own"
-        description="Point your CI at Nijam and get flakiness, history, and root cause for Playwright, pytest, and Vitest, without the observability-platform setup or the enterprise bill."
+        title="Give your tests a home of their own."
+        description="Run Nijam next to your CI and get flakiness, history, and root cause for Playwright, pytest, and Vitest, without the observability-platform setup or the enterprise bill."
       />
     </>
   );

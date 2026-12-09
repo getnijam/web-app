@@ -1,8 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
-import { SIGNUP_ROUTE } from '@/lib/routes';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { Tick02Icon } from '@hugeicons/core-free-icons';
+import { SELF_HOST_ROUTE, SIGNUP_ROUTE } from '@/lib/routes';
 import { Button } from '@/components/ui/button';
 import { Flex } from '@/components/ui/flex';
 import { Grid } from '@/components/ui/grid';
@@ -72,7 +70,7 @@ export function Hero() {
               className="rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-primary"
             >
               <span className="size-1.5 rounded-full bg-primary ring-4 ring-primary/20" />
-              Playwright · pytest · Vitest
+              Open source · Playwright · pytest · Vitest
             </Flex>
 
             <Text
@@ -88,27 +86,25 @@ export function Hero() {
               are flaky, and <em>since when</em>. No agents, no reruns.
             </Text>
 
+            {/* Running your own instance is the primary path; the hosted sandbox is the
+                way to look first. Signed-in visitors get their dashboard instead. */}
             <Flex gap={3} wrap className="pointer-events-auto mt-7">
               <Button asChild size="lg">
+                <Link to={SELF_HOST_ROUTE}>Deploy your own</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
                 {user ? (
                   <DashboardLink>Go to dashboard</DashboardLink>
                 ) : (
-                  <Link to={SIGNUP_ROUTE}>Start free</Link>
+                  <Link to={SIGNUP_ROUTE}>Try the hosted sandbox</Link>
                 )}
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <a href="#features">See how it works</a>
               </Button>
             </Flex>
 
-            <Flex align="center" wrap gap={4} className="mt-5 text-sm text-muted-foreground">
-              {['Works with your existing CI', 'No browser agents', 'No reruns'].map((point) => (
-                <Flex key={point} align="center" gap={1.5}>
-                  <HugeiconsIcon icon={Tick02Icon} size={17} className="text-success" />
-                  {point}
-                </Flex>
-              ))}
-            </Flex>
+            <Text className="mt-4 max-w-lg text-sm text-pretty text-muted-foreground">
+              Your own instance has no limits. The hosted sandbox is free for one organization and
+              100 tests a month, enough to see your own suite in it.
+            </Text>
           </div>
 
           <ProductMock />

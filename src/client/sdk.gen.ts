@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { AcceptInvitationData, AcceptInvitationErrors, AcceptInvitationResponses, AcceptMyInvitationData, AcceptMyInvitationErrors, AcceptMyInvitationResponses, AddOrgDomainData, AddOrgDomainErrors, AddOrgDomainResponses, AddProjectQuarantineData, AddProjectQuarantineErrors, AddProjectQuarantineResponses, CompleteRunData, CompleteRunErrors, CompleteRunResponses, CreateBillingCheckoutData, CreateBillingCheckoutErrors, CreateBillingCheckoutResponses, CreateBillingPortalData, CreateBillingPortalErrors, CreateBillingPortalResponses, CreateExecutionsData, CreateExecutionsErrors, CreateExecutionsResponses, CreateFeedbackData, CreateFeedbackErrors, CreateFeedbackResponses, CreateOrgData, CreateOrgErrors, CreateOrgInvitationData, CreateOrgInvitationErrors, CreateOrgInvitationResponses, CreateOrgResponses, CreateProjectData, CreateProjectErrors, CreateProjectResponses, CreateRunData, CreateRunErrors, CreateRunResponses, CreateSecretKeyData, CreateSecretKeyErrors, CreateSecretKeyResponses, DeleteMeData, DeleteMeErrors, DeleteMeResponses, DeleteMyAvatarData, DeleteMyAvatarErrors, DeleteMyAvatarResponses, DeleteOrgByocData, DeleteOrgByocErrors, DeleteOrgByocResponses, DeleteOrgData, DeleteOrgErrors, DeleteOrgLogoData, DeleteOrgLogoErrors, DeleteOrgLogoResponses, DeleteOrgResponses, DeleteOrgSsoData, DeleteOrgSsoErrors, DeleteOrgSsoResponses, DeleteProjectData, DeleteProjectErrors, DeleteProjectResponses, DeleteRunData, DeleteRunErrors, DeleteRunResponses, DeleteSecretKeyData, DeleteSecretKeyErrors, DeleteSecretKeyResponses, DisableMyTotpData, DisableMyTotpErrors, DisableMyTotpResponses, DisconnectOrgGithubData, DisconnectOrgGithubErrors, DisconnectOrgGithubResponses, DisconnectOrgGitlabData, DisconnectOrgGitlabErrors, DisconnectOrgGitlabResponses, DisconnectOrgSlackData, DisconnectOrgSlackErrors, DisconnectOrgSlackResponses, EnableMyTotpData, EnableMyTotpErrors, EnableMyTotpResponses, FinalizeRunData, FinalizeRunErrors, FinalizeRunResponses, ForgotPasswordData, ForgotPasswordResponses, GetArtifactUrlData, GetArtifactUrlErrors, GetArtifactUrlResponses, GetFailedTestsData, GetFailedTestsErrors, GetFailedTestsResponses, GetMeData, GetMeErrors, GetMeResponses, GetMyDeletabilityData, GetMyDeletabilityErrors, GetMyDeletabilityResponses, GetOrgBillingData, GetOrgBillingErrors, GetOrgBillingResponses, GetOrgByocData, GetOrgByocErrors, GetOrgByocResponses, GetOrgData, GetOrgErrors, GetOrgGithubIntegrationData, GetOrgGithubIntegrationErrors, GetOrgGithubIntegrationResponses, GetOrgGitlabIntegrationData, GetOrgGitlabIntegrationErrors, GetOrgGitlabIntegrationResponses, GetOrgResponses, GetOrgSlackIntegrationData, GetOrgSlackIntegrationErrors, GetOrgSlackIntegrationResponses, GetOrgSsoData, GetOrgSsoErrors, GetOrgSsoResponses, GetProjectData, GetProjectErrors, GetProjectFlakyTrendData, GetProjectFlakyTrendErrors, GetProjectFlakyTrendResponses, GetProjectGithubSettingsData, GetProjectGithubSettingsErrors, GetProjectGithubSettingsResponses, GetProjectGitlabSettingsData, GetProjectGitlabSettingsErrors, GetProjectGitlabSettingsResponses, GetProjectResponses, GetProjectRunFiltersData, GetProjectRunFiltersErrors, GetProjectRunFiltersResponses, GetProjectSlackSettingsData, GetProjectSlackSettingsErrors, GetProjectSlackSettingsResponses, GetProjectTestData, GetProjectTestErrors, GetProjectTestResponses, GetRunData, GetRunErrors, GetRunFileTestsData, GetRunFileTestsErrors, GetRunFileTestsResponses, GetRunLocationData, GetRunLocationErrors, GetRunLocationResponses, GetRunResponses, GetRunSourceData, GetRunSourceErrors, GetRunSourceResponses, GetRunTimelineData, GetRunTimelineErrors, GetRunTimelineResponses, InstallOrgGithubData, InstallOrgGithubErrors, InstallOrgGithubResponses, InstallOrgGitlabData, InstallOrgGitlabErrors, InstallOrgGitlabResponses, InstallOrgSlackData, InstallOrgSlackErrors, InstallOrgSlackResponses, JoinOrgByDomainData, JoinOrgByDomainErrors, JoinOrgByDomainResponses, LeaveOrgData, LeaveOrgErrors, LeaveOrgResponses, ListAccessibleProjectsData, ListAccessibleProjectsErrors, ListAccessibleProjectsResponses, ListJoinableOrgsData, ListJoinableOrgsErrors, ListJoinableOrgsResponses, ListMyInvitationsData, ListMyInvitationsErrors, ListMyInvitationsResponses, ListMyOAuthAccountsData, ListMyOAuthAccountsErrors, ListMyOAuthAccountsResponses, ListMyOrganizationsData, ListMyOrganizationsErrors, ListMyOrganizationsResponses, ListOrgDomainsData, ListOrgDomainsErrors, ListOrgDomainsResponses, ListOrgGithubReposData, ListOrgGithubReposErrors, ListOrgGithubReposResponses, ListOrgGitlabProjectsData, ListOrgGitlabProjectsErrors, ListOrgGitlabProjectsResponses, ListOrgInvitationsData, ListOrgInvitationsErrors, ListOrgInvitationsResponses, ListOrgMembersData, ListOrgMembersErrors, ListOrgMembersResponses, ListOrgProjectsData, ListOrgProjectsErrors, ListOrgProjectsResponses, ListOrgsData, ListOrgsErrors, ListOrgSlackChannelsData, ListOrgSlackChannelsErrors, ListOrgSlackChannelsResponses, ListOrgsResponses, ListProjectFailingTestsData, ListProjectFailingTestsErrors, ListProjectFailingTestsResponses, ListProjectFlakyTestsData, ListProjectFlakyTestsErrors, ListProjectFlakyTestsResponses, ListProjectQuarantineData, ListProjectQuarantineErrors, ListProjectQuarantineResponses, ListProjectRunsData, ListProjectRunsErrors, ListProjectRunsResponses, ListProjectTestsData, ListProjectTestsErrors, ListProjectTestsResponses, ListSecretKeysData, ListSecretKeysErrors, ListSecretKeysResponses, LoginData, LoginErrors, LoginResponses, LogoutData, LogoutErrors, LogoutResponses, PlanRunData, PlanRunErrors, PlanRunResponses, PreviewInvitationData, PreviewInvitationErrors, PreviewInvitationResponses, RegenerateMyBackupCodesData, RegenerateMyBackupCodesErrors, RegenerateMyBackupCodesResponses, RejectMyInvitationData, RejectMyInvitationErrors, RejectMyInvitationResponses, RemoveOrgDomainData, RemoveOrgDomainErrors, RemoveOrgDomainResponses, RemoveOrgMemberData, RemoveOrgMemberErrors, RemoveOrgMemberResponses, RemoveProjectQuarantineData, RemoveProjectQuarantineErrors, RemoveProjectQuarantineResponses, ResendVerificationData, ResendVerificationResponses, ResetPasswordData, ResetPasswordErrors, ResetPasswordResponses, RevokeOrgInvitationData, RevokeOrgInvitationErrors, RevokeOrgInvitationResponses, SetMyLastOrgData, SetMyLastOrgErrors, SetMyLastOrgResponses, SetupMyTotpData, SetupMyTotpErrors, SetupMyTotpResponses, SignupData, SignupErrors, SignupResponses, SsoDiscoveryData, SsoDiscoveryResponses, StartImpersonationData, StartImpersonationErrors, StartImpersonationResponses, StopImpersonationData, StopImpersonationErrors, StopImpersonationResponses, TestOrgByocData, TestOrgByocErrors, TestOrgByocResponses, TestOrgSlackData, TestOrgSlackErrors, TestOrgSlackResponses, UnlinkMyOAuthAccountData, UnlinkMyOAuthAccountErrors, UnlinkMyOAuthAccountResponses, UpdateBillingEmailData, UpdateBillingEmailErrors, UpdateBillingEmailResponses, UpdateMeData, UpdateMeErrors, UpdateMeResponses, UpdateMyPasswordData, UpdateMyPasswordErrors, UpdateMyPasswordResponses, UpdateOrgByocData, UpdateOrgByocErrors, UpdateOrgByocResponses, UpdateOrgData, UpdateOrgDomainData, UpdateOrgDomainErrors, UpdateOrgDomainResponses, UpdateOrgErrors, UpdateOrgGithubIntegrationData, UpdateOrgGithubIntegrationErrors, UpdateOrgGithubIntegrationResponses, UpdateOrgGitlabIntegrationData, UpdateOrgGitlabIntegrationErrors, UpdateOrgGitlabIntegrationResponses, UpdateOrgMemberRoleData, UpdateOrgMemberRoleErrors, UpdateOrgMemberRoleResponses, UpdateOrgResponses, UpdateOrgSlackIntegrationData, UpdateOrgSlackIntegrationErrors, UpdateOrgSlackIntegrationResponses, UpdateProjectData, UpdateProjectErrors, UpdateProjectGithubSettingsData, UpdateProjectGithubSettingsErrors, UpdateProjectGithubSettingsResponses, UpdateProjectGitlabSettingsData, UpdateProjectGitlabSettingsErrors, UpdateProjectGitlabSettingsResponses, UpdateProjectResponses, UpdateProjectSlackSettingsData, UpdateProjectSlackSettingsErrors, UpdateProjectSlackSettingsResponses, UploadArtifactData, UploadArtifactErrors, UploadArtifactResponses, UploadMyAvatarData, UploadMyAvatarErrors, UploadMyAvatarResponses, UploadOrgLogoData, UploadOrgLogoErrors, UploadOrgLogoResponses, UploadRunSourceData, UploadRunSourceErrors, UploadRunSourceResponses, UpsertOrgSsoData, UpsertOrgSsoErrors, UpsertOrgSsoResponses, VerifyEmailData, VerifyEmailErrors, VerifyEmailResponses, VerifyLogin2FaData, VerifyLogin2FaErrors, VerifyLogin2FaResponses, VerifyOrgDomainData, VerifyOrgDomainErrors, VerifyOrgDomainResponses } from './types.gen';
+import type { AcceptInvitationData, AcceptInvitationErrors, AcceptInvitationResponses, AcceptMyInvitationData, AcceptMyInvitationErrors, AcceptMyInvitationResponses, AddProjectQuarantineData, AddProjectQuarantineErrors, AddProjectQuarantineResponses, CompleteRunData, CompleteRunErrors, CompleteRunResponses, CreateExecutionsData, CreateExecutionsErrors, CreateExecutionsResponses, CreateFeedbackData, CreateFeedbackErrors, CreateFeedbackResponses, CreateOrgData, CreateOrgErrors, CreateOrgInvitationData, CreateOrgInvitationErrors, CreateOrgInvitationResponses, CreateOrgResponses, CreateProjectData, CreateProjectErrors, CreateProjectResponses, CreateRunData, CreateRunErrors, CreateRunResponses, CreateSecretKeyData, CreateSecretKeyErrors, CreateSecretKeyResponses, DeleteMeData, DeleteMeErrors, DeleteMeResponses, DeleteMyAvatarData, DeleteMyAvatarErrors, DeleteMyAvatarResponses, DeleteOrgData, DeleteOrgErrors, DeleteOrgLogoData, DeleteOrgLogoErrors, DeleteOrgLogoResponses, DeleteOrgResponses, DeleteProjectData, DeleteProjectErrors, DeleteProjectResponses, DeleteRunData, DeleteRunErrors, DeleteRunResponses, DeleteSecretKeyData, DeleteSecretKeyErrors, DeleteSecretKeyResponses, DisableMyTotpData, DisableMyTotpErrors, DisableMyTotpResponses, DisconnectOrgGithubData, DisconnectOrgGithubErrors, DisconnectOrgGithubResponses, DisconnectOrgGitlabData, DisconnectOrgGitlabErrors, DisconnectOrgGitlabResponses, DisconnectOrgSlackData, DisconnectOrgSlackErrors, DisconnectOrgSlackResponses, EnableMyTotpData, EnableMyTotpErrors, EnableMyTotpResponses, FinalizeRunData, FinalizeRunErrors, FinalizeRunResponses, ForgotPasswordData, ForgotPasswordResponses, GetArtifactUrlData, GetArtifactUrlErrors, GetArtifactUrlResponses, GetFailedTestsData, GetFailedTestsErrors, GetFailedTestsResponses, GetInstanceData, GetInstanceResponses, GetMeData, GetMeErrors, GetMeResponses, GetMyDeletabilityData, GetMyDeletabilityErrors, GetMyDeletabilityResponses, GetOrgData, GetOrgErrors, GetOrgGithubIntegrationData, GetOrgGithubIntegrationErrors, GetOrgGithubIntegrationResponses, GetOrgGitlabIntegrationData, GetOrgGitlabIntegrationErrors, GetOrgGitlabIntegrationResponses, GetOrgResponses, GetOrgSlackIntegrationData, GetOrgSlackIntegrationErrors, GetOrgSlackIntegrationResponses, GetOrgUsageData, GetOrgUsageErrors, GetOrgUsageResponses, GetProjectData, GetProjectErrors, GetProjectFlakyTrendData, GetProjectFlakyTrendErrors, GetProjectFlakyTrendResponses, GetProjectGithubSettingsData, GetProjectGithubSettingsErrors, GetProjectGithubSettingsResponses, GetProjectGitlabSettingsData, GetProjectGitlabSettingsErrors, GetProjectGitlabSettingsResponses, GetProjectResponses, GetProjectRunFiltersData, GetProjectRunFiltersErrors, GetProjectRunFiltersResponses, GetProjectSlackSettingsData, GetProjectSlackSettingsErrors, GetProjectSlackSettingsResponses, GetProjectTestData, GetProjectTestErrors, GetProjectTestResponses, GetRunData, GetRunErrors, GetRunFileTestsData, GetRunFileTestsErrors, GetRunFileTestsResponses, GetRunLocationData, GetRunLocationErrors, GetRunLocationResponses, GetRunResponses, GetRunSourceData, GetRunSourceErrors, GetRunSourceResponses, GetRunTimelineData, GetRunTimelineErrors, GetRunTimelineResponses, InstallOrgGithubData, InstallOrgGithubErrors, InstallOrgGithubResponses, InstallOrgGitlabData, InstallOrgGitlabErrors, InstallOrgGitlabResponses, InstallOrgSlackData, InstallOrgSlackErrors, InstallOrgSlackResponses, LeaveOrgData, LeaveOrgErrors, LeaveOrgResponses, ListAccessibleProjectsData, ListAccessibleProjectsErrors, ListAccessibleProjectsResponses, ListMyInvitationsData, ListMyInvitationsErrors, ListMyInvitationsResponses, ListMyOAuthAccountsData, ListMyOAuthAccountsErrors, ListMyOAuthAccountsResponses, ListMyOrganizationsData, ListMyOrganizationsErrors, ListMyOrganizationsResponses, ListOrgGithubReposData, ListOrgGithubReposErrors, ListOrgGithubReposResponses, ListOrgGitlabProjectsData, ListOrgGitlabProjectsErrors, ListOrgGitlabProjectsResponses, ListOrgInvitationsData, ListOrgInvitationsErrors, ListOrgInvitationsResponses, ListOrgMembersData, ListOrgMembersErrors, ListOrgMembersResponses, ListOrgProjectsData, ListOrgProjectsErrors, ListOrgProjectsResponses, ListOrgsData, ListOrgsErrors, ListOrgSlackChannelsData, ListOrgSlackChannelsErrors, ListOrgSlackChannelsResponses, ListOrgsResponses, ListProjectFailingTestsData, ListProjectFailingTestsErrors, ListProjectFailingTestsResponses, ListProjectFlakyTestsData, ListProjectFlakyTestsErrors, ListProjectFlakyTestsResponses, ListProjectQuarantineData, ListProjectQuarantineErrors, ListProjectQuarantineResponses, ListProjectRunsData, ListProjectRunsErrors, ListProjectRunsResponses, ListProjectTestsData, ListProjectTestsErrors, ListProjectTestsResponses, ListSecretKeysData, ListSecretKeysErrors, ListSecretKeysResponses, LoginData, LoginErrors, LoginResponses, LogoutData, LogoutErrors, LogoutResponses, PlanRunData, PlanRunErrors, PlanRunResponses, PreviewInvitationData, PreviewInvitationErrors, PreviewInvitationResponses, RegenerateMyBackupCodesData, RegenerateMyBackupCodesErrors, RegenerateMyBackupCodesResponses, RejectMyInvitationData, RejectMyInvitationErrors, RejectMyInvitationResponses, RemoveOrgMemberData, RemoveOrgMemberErrors, RemoveOrgMemberResponses, RemoveProjectQuarantineData, RemoveProjectQuarantineErrors, RemoveProjectQuarantineResponses, ResendVerificationData, ResendVerificationResponses, ResetPasswordData, ResetPasswordErrors, ResetPasswordResponses, RevokeOrgInvitationData, RevokeOrgInvitationErrors, RevokeOrgInvitationResponses, SetMyLastOrgData, SetMyLastOrgErrors, SetMyLastOrgResponses, SetupMyTotpData, SetupMyTotpErrors, SetupMyTotpResponses, SignupData, SignupErrors, SignupResponses, StartImpersonationData, StartImpersonationErrors, StartImpersonationResponses, StopImpersonationData, StopImpersonationErrors, StopImpersonationResponses, TestOrgSlackData, TestOrgSlackErrors, TestOrgSlackResponses, UnlinkMyOAuthAccountData, UnlinkMyOAuthAccountErrors, UnlinkMyOAuthAccountResponses, UpdateMeData, UpdateMeErrors, UpdateMeResponses, UpdateMyPasswordData, UpdateMyPasswordErrors, UpdateMyPasswordResponses, UpdateOrgData, UpdateOrgErrors, UpdateOrgGithubIntegrationData, UpdateOrgGithubIntegrationErrors, UpdateOrgGithubIntegrationResponses, UpdateOrgGitlabIntegrationData, UpdateOrgGitlabIntegrationErrors, UpdateOrgGitlabIntegrationResponses, UpdateOrgMemberRoleData, UpdateOrgMemberRoleErrors, UpdateOrgMemberRoleResponses, UpdateOrgResponses, UpdateOrgSlackIntegrationData, UpdateOrgSlackIntegrationErrors, UpdateOrgSlackIntegrationResponses, UpdateProjectData, UpdateProjectErrors, UpdateProjectGithubSettingsData, UpdateProjectGithubSettingsErrors, UpdateProjectGithubSettingsResponses, UpdateProjectGitlabSettingsData, UpdateProjectGitlabSettingsErrors, UpdateProjectGitlabSettingsResponses, UpdateProjectResponses, UpdateProjectSlackSettingsData, UpdateProjectSlackSettingsErrors, UpdateProjectSlackSettingsResponses, UploadArtifactData, UploadArtifactErrors, UploadArtifactResponses, UploadMyAvatarData, UploadMyAvatarErrors, UploadMyAvatarResponses, UploadOrgLogoData, UploadOrgLogoErrors, UploadOrgLogoResponses, UploadRunSourceData, UploadRunSourceErrors, UploadRunSourceResponses, VerifyEmailData, VerifyEmailErrors, VerifyEmailResponses, VerifyLogin2FaData, VerifyLogin2FaErrors, VerifyLogin2FaResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -94,11 +94,6 @@ export const resetPassword = <ThrowOnError extends boolean = false>(options?: Op
         ...options?.headers
     }
 });
-
-/**
- * Check whether SSO is available for an email address
- */
-export const ssoDiscovery = <ThrowOnError extends boolean = false>(options: Options<SsoDiscoveryData, ThrowOnError>): RequestResult<SsoDiscoveryResponses, unknown, ThrowOnError> => (options.client ?? client).get<SsoDiscoveryResponses, unknown, ThrowOnError>({ url: '/v1/auth/sso/discovery', ...options });
 
 /**
  * List the signed-in user's linked social logins
@@ -260,16 +255,6 @@ export const acceptMyInvitation = <ThrowOnError extends boolean = false>(options
 export const rejectMyInvitation = <ThrowOnError extends boolean = false>(options: Options<RejectMyInvitationData, ThrowOnError>): RequestResult<RejectMyInvitationResponses, RejectMyInvitationErrors, ThrowOnError> => (options.client ?? client).post<RejectMyInvitationResponses, RejectMyInvitationErrors, ThrowOnError>({ url: '/v1/auth/me/invitations/{invitationId}/reject', ...options });
 
 /**
- * List orgs the current user can join by their verified email domain
- */
-export const listJoinableOrgs = <ThrowOnError extends boolean = false>(options?: Options<ListJoinableOrgsData, ThrowOnError>): RequestResult<ListJoinableOrgsResponses, ListJoinableOrgsErrors, ThrowOnError> => (options?.client ?? client).get<ListJoinableOrgsResponses, ListJoinableOrgsErrors, ThrowOnError>({ url: '/v1/auth/me/joinable-orgs', ...options });
-
-/**
- * Join an org via its verified auto-join domain
- */
-export const joinOrgByDomain = <ThrowOnError extends boolean = false>(options: Options<JoinOrgByDomainData, ThrowOnError>): RequestResult<JoinOrgByDomainResponses, JoinOrgByDomainErrors, ThrowOnError> => (options.client ?? client).post<JoinOrgByDomainResponses, JoinOrgByDomainErrors, ThrowOnError>({ url: '/v1/auth/me/joinable-orgs/{orgId}/join', ...options });
-
-/**
  * List organizations the current user belongs to
  */
 export const listOrgs = <ThrowOnError extends boolean = false>(options?: Options<ListOrgsData, ThrowOnError>): RequestResult<ListOrgsResponses, ListOrgsErrors, ThrowOnError> => (options?.client ?? client).get<ListOrgsResponses, ListOrgsErrors, ThrowOnError>({ url: '/v1/orgs', ...options });
@@ -386,126 +371,9 @@ export const previewInvitation = <ThrowOnError extends boolean = false>(options:
 export const acceptInvitation = <ThrowOnError extends boolean = false>(options: Options<AcceptInvitationData, ThrowOnError>): RequestResult<AcceptInvitationResponses, AcceptInvitationErrors, ThrowOnError> => (options.client ?? client).post<AcceptInvitationResponses, AcceptInvitationErrors, ThrowOnError>({ url: '/v1/invitations/{token}/accept', ...options });
 
 /**
- * Current plan, usage, and limits for an organization
+ * This cycle's test usage and the instance limit for an organization
  */
-export const getOrgBilling = <ThrowOnError extends boolean = false>(options: Options<GetOrgBillingData, ThrowOnError>): RequestResult<GetOrgBillingResponses, GetOrgBillingErrors, ThrowOnError> => (options.client ?? client).get<GetOrgBillingResponses, GetOrgBillingErrors, ThrowOnError>({ url: '/v1/orgs/{orgId}/billing', ...options });
-
-/**
- * Start a Pro checkout for an organization
- */
-export const createBillingCheckout = <ThrowOnError extends boolean = false>(options: Options<CreateBillingCheckoutData, ThrowOnError>): RequestResult<CreateBillingCheckoutResponses, CreateBillingCheckoutErrors, ThrowOnError> => (options.client ?? client).post<CreateBillingCheckoutResponses, CreateBillingCheckoutErrors, ThrowOnError>({ url: '/v1/orgs/{orgId}/billing/checkout', ...options });
-
-/**
- * Open the Polar customer portal for an organization
- */
-export const createBillingPortal = <ThrowOnError extends boolean = false>(options: Options<CreateBillingPortalData, ThrowOnError>): RequestResult<CreateBillingPortalResponses, CreateBillingPortalErrors, ThrowOnError> => (options.client ?? client).post<CreateBillingPortalResponses, CreateBillingPortalErrors, ThrowOnError>({ url: '/v1/orgs/{orgId}/billing/portal', ...options });
-
-/**
- * Set the organization's Pro billing contact email
- */
-export const updateBillingEmail = <ThrowOnError extends boolean = false>(options: Options<UpdateBillingEmailData, ThrowOnError>): RequestResult<UpdateBillingEmailResponses, UpdateBillingEmailErrors, ThrowOnError> => (options.client ?? client).patch<UpdateBillingEmailResponses, UpdateBillingEmailErrors, ThrowOnError>({
-    url: '/v1/orgs/{orgId}/billing/email',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Delete the org SSO connection
- */
-export const deleteOrgSso = <ThrowOnError extends boolean = false>(options: Options<DeleteOrgSsoData, ThrowOnError>): RequestResult<DeleteOrgSsoResponses, DeleteOrgSsoErrors, ThrowOnError> => (options.client ?? client).delete<DeleteOrgSsoResponses, DeleteOrgSsoErrors, ThrowOnError>({ url: '/v1/orgs/{orgId}/sso', ...options });
-
-/**
- * Get the org SSO connection
- */
-export const getOrgSso = <ThrowOnError extends boolean = false>(options: Options<GetOrgSsoData, ThrowOnError>): RequestResult<GetOrgSsoResponses, GetOrgSsoErrors, ThrowOnError> => (options.client ?? client).get<GetOrgSsoResponses, GetOrgSsoErrors, ThrowOnError>({ url: '/v1/orgs/{orgId}/sso', ...options });
-
-/**
- * Create or update the org SSO connection
- */
-export const upsertOrgSso = <ThrowOnError extends boolean = false>(options: Options<UpsertOrgSsoData, ThrowOnError>): RequestResult<UpsertOrgSsoResponses, UpsertOrgSsoErrors, ThrowOnError> => (options.client ?? client).put<UpsertOrgSsoResponses, UpsertOrgSsoErrors, ThrowOnError>({
-    url: '/v1/orgs/{orgId}/sso',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * List the org verified email domains
- */
-export const listOrgDomains = <ThrowOnError extends boolean = false>(options: Options<ListOrgDomainsData, ThrowOnError>): RequestResult<ListOrgDomainsResponses, ListOrgDomainsErrors, ThrowOnError> => (options.client ?? client).get<ListOrgDomainsResponses, ListOrgDomainsErrors, ThrowOnError>({ url: '/v1/orgs/{orgId}/domains', ...options });
-
-/**
- * Add an email domain to verify for auto-join
- */
-export const addOrgDomain = <ThrowOnError extends boolean = false>(options: Options<AddOrgDomainData, ThrowOnError>): RequestResult<AddOrgDomainResponses, AddOrgDomainErrors, ThrowOnError> => (options.client ?? client).post<AddOrgDomainResponses, AddOrgDomainErrors, ThrowOnError>({
-    url: '/v1/orgs/{orgId}/domains',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Verify email domain ownership
- */
-export const verifyOrgDomain = <ThrowOnError extends boolean = false>(options: Options<VerifyOrgDomainData, ThrowOnError>): RequestResult<VerifyOrgDomainResponses, VerifyOrgDomainErrors, ThrowOnError> => (options.client ?? client).post<VerifyOrgDomainResponses, VerifyOrgDomainErrors, ThrowOnError>({ url: '/v1/orgs/{orgId}/domains/{domainId}/verify', ...options });
-
-/**
- * Remove an email domain
- */
-export const removeOrgDomain = <ThrowOnError extends boolean = false>(options: Options<RemoveOrgDomainData, ThrowOnError>): RequestResult<RemoveOrgDomainResponses, RemoveOrgDomainErrors, ThrowOnError> => (options.client ?? client).delete<RemoveOrgDomainResponses, RemoveOrgDomainErrors, ThrowOnError>({ url: '/v1/orgs/{orgId}/domains/{domainId}', ...options });
-
-/**
- * Enable or disable auto-join for a domain
- */
-export const updateOrgDomain = <ThrowOnError extends boolean = false>(options: Options<UpdateOrgDomainData, ThrowOnError>): RequestResult<UpdateOrgDomainResponses, UpdateOrgDomainErrors, ThrowOnError> => (options.client ?? client).patch<UpdateOrgDomainResponses, UpdateOrgDomainErrors, ThrowOnError>({
-    url: '/v1/orgs/{orgId}/domains/{domainId}',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Disable bring-your-own-cloud and revert the org to managed storage/DB
- */
-export const deleteOrgByoc = <ThrowOnError extends boolean = false>(options: Options<DeleteOrgByocData, ThrowOnError>): RequestResult<DeleteOrgByocResponses, DeleteOrgByocErrors, ThrowOnError> => (options.client ?? client).delete<DeleteOrgByocResponses, DeleteOrgByocErrors, ThrowOnError>({ url: '/v1/orgs/{orgId}/byoc', ...options });
-
-/**
- * Get the org bring-your-own-cloud config (secrets omitted)
- */
-export const getOrgByoc = <ThrowOnError extends boolean = false>(options: Options<GetOrgByocData, ThrowOnError>): RequestResult<GetOrgByocResponses, GetOrgByocErrors, ThrowOnError> => (options.client ?? client).get<GetOrgByocResponses, GetOrgByocErrors, ThrowOnError>({ url: '/v1/orgs/{orgId}/byoc', ...options });
-
-/**
- * Configure bring-your-own-cloud database and/or storage for the org
- */
-export const updateOrgByoc = <ThrowOnError extends boolean = false>(options: Options<UpdateOrgByocData, ThrowOnError>): RequestResult<UpdateOrgByocResponses, UpdateOrgByocErrors, ThrowOnError> => (options.client ?? client).put<UpdateOrgByocResponses, UpdateOrgByocErrors, ThrowOnError>({
-    url: '/v1/orgs/{orgId}/byoc',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Test the provided BYOC database and/or storage connection
- */
-export const testOrgByoc = <ThrowOnError extends boolean = false>(options: Options<TestOrgByocData, ThrowOnError>): RequestResult<TestOrgByocResponses, TestOrgByocErrors, ThrowOnError> => (options.client ?? client).post<TestOrgByocResponses, TestOrgByocErrors, ThrowOnError>({
-    url: '/v1/orgs/{orgId}/byoc/test',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
+export const getOrgUsage = <ThrowOnError extends boolean = false>(options: Options<GetOrgUsageData, ThrowOnError>): RequestResult<GetOrgUsageResponses, GetOrgUsageErrors, ThrowOnError> => (options.client ?? client).get<GetOrgUsageResponses, GetOrgUsageErrors, ThrowOnError>({ url: '/v1/orgs/{orgId}/usage', ...options });
 
 /**
  * List projects in an organization the current user belongs to
@@ -746,6 +614,11 @@ export const createSecretKey = <ThrowOnError extends boolean = false>(options: O
  * Revoke (delete) a secret key, read (MCP) keys can be revoked only by their creator
  */
 export const deleteSecretKey = <ThrowOnError extends boolean = false>(options: Options<DeleteSecretKeyData, ThrowOnError>): RequestResult<DeleteSecretKeyResponses, DeleteSecretKeyErrors, ThrowOnError> => (options.client ?? client).delete<DeleteSecretKeyResponses, DeleteSecretKeyErrors, ThrowOnError>({ url: '/v1/orgs/{orgId}/secret-keys/{keyId}', ...options });
+
+/**
+ * Limits, single sign-on and sign-up settings of this instance
+ */
+export const getInstance = <ThrowOnError extends boolean = false>(options?: Options<GetInstanceData, ThrowOnError>): RequestResult<GetInstanceResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetInstanceResponses, unknown, ThrowOnError>({ url: '/v1/instance', ...options });
 
 /**
  * Disconnect Slack (revokes the token and removes the connection)

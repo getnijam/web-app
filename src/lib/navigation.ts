@@ -9,8 +9,8 @@
  */
 
 /**
- * Full-page navigation to an external or computed URL, e.g. an OAuth install / Polar
- * checkout / SSO redirect whose URL the API returns on click.
+ * Full-page navigation to an external or computed URL, e.g. an OAuth install or SSO
+ * redirect whose URL the API returns on click.
  */
 export function openExternal(url: string): void {
   if (typeof window === 'undefined') return;

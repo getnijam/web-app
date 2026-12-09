@@ -20,6 +20,7 @@ import { Text } from '@/components/ui/text';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { CopyField } from '@/components/ui/copy-field';
 import { LoadingState } from '@/components/states/LoadingState';
 import { ErrorState, ErrorBanner } from '@/components/states/ErrorState';
 import { FieldError } from '@/components/auth/AuthLayout';
@@ -258,6 +259,13 @@ function OrgSettingsForm({ orgId, org }: { orgId: string; org: OrgResponse }) {
               <Input placeholder="team@company.com" {...form.register('contactEmail')} />
             </SettingsRow>
           </LockedFields>
+
+          <SettingsRow
+            label="Organization ID"
+            hint="Identifies this organization in the API and in instance settings. It never changes."
+          >
+            <CopyField value={org.id} />
+          </SettingsRow>
         </SettingsPanel>
       </form>
 

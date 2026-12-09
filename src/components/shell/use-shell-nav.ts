@@ -5,7 +5,7 @@ export type SubRoute =
   | 'home'
   | 'org'
   | 'keys'
-  | 'billing'
+  | 'usage'
   | 'integrations'
   | 'runs'
   | 'explorer'
@@ -18,7 +18,7 @@ export const ROUTE_TITLES: Record<SubRoute, string> = {
   home: 'Projects',
   org: 'Organization settings',
   keys: 'Secret keys',
-  billing: 'Billing & usage',
+  usage: 'Usage',
   integrations: 'Integrations',
   runs: 'Runs',
   explorer: 'Test explorer',
@@ -36,9 +36,9 @@ const PROJECT_SUB: Record<string, SubRoute> = {
 };
 
 const ORG_SUB: Record<string, SubRoute> = {
-  settings: 'org', // also covers /settings/users and /settings/sso (Org settings tabs)
+  settings: 'org', // also covers /settings/users (Org settings tabs)
   keys: 'keys',
-  billing: 'billing',
+  usage: 'usage',
   integrations: 'integrations',
 };
 

@@ -8,7 +8,8 @@ export const Route = createFileRoute('/_marketing/terms')({
   head: () =>
     seo({
       title: 'Terms of Service',
-      description: 'The terms governing your use of Nijam, the Nijam API, and @nijam/pw-reporter.',
+      description:
+        'The terms governing your use of the hosted Nijam service at nijam.dev. The Nijam software itself is open source under the MIT license.',
       path: '/terms',
     }),
   component: TermsPage,
@@ -18,14 +19,15 @@ function TermsPage() {
   return (
     <LegalLayout
       title="Terms of Service"
-      updated="June 22, 2026"
+      updated="December 9, 2026"
       intro={
         <>
-          These Terms of Service (“Terms”) govern your access to and use of Nijam, the
-          test-analytics dashboard at nijam.dev, the Nijam API, and the{' '}
-          <code className="font-mono">@nijam/pw-reporter</code> package (together, the “Service”).
-          By creating an account or using the Service, you agree to these Terms. If you’re using
-          Nijam on behalf of an organization, you’re agreeing on its behalf.
+          These Terms of Service (“Terms”) govern your access to and use of the hosted Nijam
+          service: the test-analytics dashboard at nijam.dev and the Nijam API behind it (together,
+          the “Service”). The Nijam software itself is open source under the MIT license; if you run
+          it on your own infrastructure, that license applies and these Terms do not. By creating an
+          account or using the Service, you agree to these Terms. If you’re using Nijam on behalf of
+          an organization, you’re agreeing on its behalf.
         </>
       }
       ctaTitle="Ready to put your test results to work?"
@@ -37,6 +39,11 @@ function TermsPage() {
           test results your CI already produces (runs, test outcomes, timings, and optional
           artifacts) and turns them into history, flakiness detection, and failure analytics. Nijam
           never executes or re-runs your tests.
+        </P>
+        <P>
+          The Service is a hosted sandbox: the same open source software, run by us and offered free
+          of charge within the limits in section 7, so you can try Nijam on your own test suite. You
+          can also run the software yourself, without those limits, under its license.
         </P>
       </Section>
 
@@ -54,8 +61,8 @@ function TermsPage() {
         <P>
           Projects, runs, and data belong to an organization. Every member of an organization can
           access and act on that organization’s data; there are no per-member roles. The person who
-          creates an organization is responsible for who they invite. To limit abuse, an account may
-          create a limited number of organizations.
+          creates an organization is responsible for who they invite. On the Service, an account can
+          create one organization.
         </P>
       </Section>
 
@@ -101,58 +108,46 @@ function TermsPage() {
           revoke a key at any time.
         </P>
         <P>
-          If your organization configures{' '}
-          <strong className="font-semibold text-foreground">single sign-on (SSO)</strong>, an admin
-          authorizes Nijam to authenticate members through your chosen identity provider over OIDC.
-          You’re responsible for your provider configuration and the email domains you verify, and,
-          if you turn on enforcement (which blocks password and social sign-in for your domains),
-          for confirming SSO works before relying on it, since enforced users can’t fall back to a
-          password.
+          <strong className="font-semibold text-foreground">Single sign-on (SSO)</strong> is not
+          offered on the Service. It is part of the open source software and is configured by
+          whoever operates an instance.
         </P>
         <P>
-          If your organization enables{' '}
-          <strong className="font-semibold text-foreground">bring your own cloud (BYOC)</strong>,
-          you provide your own Postgres database and object storage, and your projects, runs, and
-          artifacts are stored there instead of on our managed infrastructure. You’re responsible
-          for provisioning, securing, backing up, and paying for those resources and for keeping
-          them reachable; Nijam isn’t responsible for outages, data loss, or costs in your own
-          cloud. You authorize Nijam to connect to the database and storage you configure, solely to
-          store and serve your data. We store the connection string and credentials you provide
-          encrypted and access them with least privilege; disabling BYOC leaves the data already in
-          your cloud untouched.
-        </P>
-        <P>
-          The reporter, <code className="font-mono">@nijam/pw-reporter</code>, is open source under
-          the MIT license; your use of it is governed by that license.
+          The Nijam software, meaning the API, the dashboard, and the reporters (including{' '}
+          <code className="font-mono">@nijam/pw-reporter</code>), is open source under the MIT
+          license; your use of the software, including running it on your own infrastructure, is
+          governed by that license.
         </P>
       </Section>
 
-      <Section title="6. Plans, billing & payments">
+      <Section title="6. No fees">
         <Bullets
           items={[
-            'Free includes up to 1,000 credits per month, 3 members, and 7-day history retention. 1 credit = 1 Playwright test = 100 pytest/Vitest tests.',
-            'Pro is $20/month and includes 10,000 credits per month, unlimited members, single sign-on (OIDC), and 90-day retention. Usage beyond the included amount is billed at $0.001 per additional credit (an early-bird rate, half the standard $0.002), calculated and invoiced in arrears at the end of each billing period.',
-            'Bring your own cloud is a Pro feature: when enabled, metered usage is waived and you pay the flat Pro base, since your test data is stored in your own cloud. It can be set up on a new organization that has no projects yet.',
-            'Payments are processed by Polar, our Merchant of Record. Polar handles checkout, billing, applicable taxes, and invoices; your card details are handled by Polar, not stored by Nijam.',
-            'Paid subscriptions renew automatically each period until cancelled. You can cancel anytime from the billing portal; cancellation takes effect at the end of the current period and your plan reverts to Free.',
-            'Except where required by law or stated otherwise, payments are non-refundable. We may change prices or plan limits with reasonable notice; changes apply to the following billing period.',
+            'The Service is free. There are no plans, no subscriptions, and no paid features.',
+            'We don’t take payments, and we don’t ask for or store payment details. No payment processor is involved.',
+            'The open source software is also free to use under the MIT license. If you run it yourself, you’re responsible for your own infrastructure and its costs.',
+            'We may change the limits of the Service with reasonable notice.',
           ]}
         />
       </Section>
 
       <Section title="7. Usage limits & fair use">
         <P>
-          We may enforce plan limits (test volume, members, and organizations per account) and apply
-          reasonable rate limits to keep the Service stable. On the Free plan, ingestion pauses once
-          a monthly limit is reached; reporting resumes when the period resets or you upgrade.
-          Hitting a limit never fails your CI, the reporter logs a warning and continues.
+          The Service is limited to 100 test results per organization in each monthly cycle and to
+          one organization per account. A test result is one reported attempt, so retries and shards
+          count, and Playwright, pytest, and Vitest count the same. When an organization reaches the
+          limit, ingestion pauses until its next cycle starts; a cycle starts each month on the day
+          the organization was created, at midnight UTC. Hitting the limit never fails your CI, the
+          reporter logs a warning and continues. We may also apply reasonable rate limits to keep
+          the Service stable.
         </P>
       </Section>
 
       <Section title="8. Data retention">
         <P>
-          Run history and artifacts are retained for the window included in your plan (7 days on
-          Free, 90 days on Pro) and are then deleted automatically. See our{' '}
+          Run history and artifacts on the Service are kept until you delete the project or
+          organization they belong to; there is no fixed retention window, and we don’t delete them
+          on a schedule. See our{' '}
           <Link to={PRIVACY_ROUTE} className="text-primary underline-offset-4 hover:underline">
             Privacy Policy
           </Link>{' '}
@@ -170,9 +165,10 @@ function TermsPage() {
 
       <Section title="10. Intellectual property">
         <P>
-          The Service, including its software, design, and trademarks (other than the MIT-licensed
-          reporter and your own data), is owned by Nijam and its licensors. These Terms don’t grant
-          you any rights in our intellectual property except the limited right to use the Service.
+          The Service, including its design and trademarks (other than the MIT-licensed Nijam
+          software and your own data), is owned by Nijam and its licensors. These Terms don’t grant
+          you any rights in our intellectual property except the limited right to use the Service;
+          your rights in the software come from its MIT license.
         </P>
       </Section>
 

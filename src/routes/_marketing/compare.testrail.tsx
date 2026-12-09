@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 import type { IconSvgElement } from '@hugeicons/react';
 import {
   Target01Icon,
@@ -8,9 +8,6 @@ import {
   Coins01Icon,
   AiChat02Icon,
 } from '@hugeicons/core-free-icons';
-import { PRICING_ROUTE, SIGNUP_ROUTE } from '@/lib/routes';
-import { Button } from '@/components/ui/button';
-import { Flex } from '@/components/ui/flex';
 import { Grid } from '@/components/ui/grid';
 import { Text } from '@/components/ui/text';
 import {
@@ -21,16 +18,17 @@ import {
 } from '@/components/ui/accordion';
 import { CTA } from '@/components/home/components/CTA';
 import { Reveal } from '@/components/home/Reveal';
-import { LogoMark } from '@/components/auth/Logo';
 import { MockPair } from '@/components/compare/ProductMockups';
 import { TestRailMock } from '@/components/compare/TestRailMock';
 import { CompareTable, type CompareGroup } from '@/components/compare/CompareTable';
 import { TestRailGlyph } from '@/components/compare/TestRailGlyph';
 import {
+  CompareActions,
   SectionHead,
   ReasonCard,
   FrameworkCard,
-  PricingCard,
+  CostCard,
+  NijamCostCard,
   FeatureLegend,
 } from '@/components/compare/sections';
 import { seo } from '@/lib/seo';
@@ -150,17 +148,17 @@ const GROUPS: CompareGroup[] = [
     ],
   },
   {
-    title: 'Pricing',
+    title: 'Cost',
     rows: [
       {
         feature: 'Model',
         competitor: { state: 'no', text: 'Per user, per month' },
-        nijam: { state: 'yes', text: 'Per report, unlimited members' },
+        nijam: { state: 'yes', text: 'Open source, no paid tier, unlimited members' },
       },
       {
-        feature: 'Free tier',
+        feature: 'Free hosted tier',
         competitor: { state: 'partial', text: 'Trial' },
-        nijam: { state: 'yes', text: 'Free forever tier' },
+        nijam: { state: 'partial', text: 'Sandbox only: 100 tests a month, one organization' },
       },
       {
         feature: 'Automated-first',
@@ -205,7 +203,7 @@ const REASONS: { icon: IconSvgElement; tint: string; title: string; body: string
     icon: Coins01Icon,
     tint: 'bg-success/15 text-success',
     title: 'No per-user licensing',
-    body: 'TestRail is priced per user. Nijam has unlimited members on Pro and charges per report, so the whole team can see results without buying more seats.',
+    body: 'TestRail is priced per user. Nijam is open source with no paid tier, and members are unlimited, so the whole team can see results without buying a seat.',
   },
   {
     icon: AiChat02Icon,
@@ -226,21 +224,21 @@ const FRAMEWORKS: { name: string; body: string }[] = [
   },
   {
     name: 'Vitest',
-    body: 'A first-class Vitest reporter turns unit and component runs into the same hosted history, flakiness scoring, and failure views as the rest.',
+    body: 'A first-class Vitest reporter turns unit and component runs into the same history, flakiness scoring, and failure views as the rest.',
   },
 ];
 
-const TR_PRICE = [
+const TR_COST = [
   'Priced per user, per month',
   'Automated results arrive via API integration',
   'Built around manual test management',
   'Great for QA planning, not CI reporting',
 ];
-const NIJAM_PRICE = [
+const NIJAM_COST = [
+  'Open source under the MIT license, nothing to buy',
+  'Unlimited members on your own instance, no seats to count',
   'Reads your CI reports directly, no mapping',
-  '1 credit = one Playwright report',
-  'Unlimited members, no per-seat pricing',
-  'Flakiness, retries, and traces built in',
+  'Hosted sandbox to try it: free, 100 tests a month, one organization',
 ];
 
 const FAQS: { q: string; a: string }[] = [
@@ -257,8 +255,8 @@ const FAQS: { q: string; a: string }[] = [
     a: 'It records a pass or fail result per test; it is not designed to detect or rank flaky tests or keep every retry. Nijam does both natively.',
   },
   {
-    q: 'How is pricing different?',
-    a: 'TestRail is priced per user. Nijam charges per report with unlimited members on Pro, so viewing results never costs another seat.',
+    q: 'How does the cost compare?',
+    a: 'TestRail is priced per user. Nijam is free and open source: you run it on your own infrastructure, members are unlimited, and viewing results never costs a seat. The only cost is the Postgres, the bucket, and the compute you run it on.',
   },
   {
     q: 'Which frameworks are supported?',
@@ -282,25 +280,15 @@ function CompareTestRailPage() {
             Nijam vs TestRail
           </Text>
           <Text className="mx-auto mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">
-            TestRail is a test case management tool for planning and manual QA. Nijam is purpose-built
-            for reporting automated Playwright, pytest, and Vitest runs straight from CI, with the
-            flakiness, retries, and traces TestRail was never meant to track.
+            TestRail is a test case management tool for planning and manual QA. Nijam is open source
+            and purpose-built for reporting automated Playwright, pytest, and Vitest runs straight
+            from CI, with the flakiness, retries, and traces TestRail was never meant to track.
           </Text>
-          <Flex justify="center" gap={3} wrap className="mt-7">
-            <Button asChild size="lg">
-              <Link to={SIGNUP_ROUTE}>Start free</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link to={PRICING_ROUTE}>See pricing</Link>
-            </Button>
-          </Flex>
+          <CompareActions />
         </Reveal>
 
         <section className="mt-16 md:mt-24">
-          <SectionHead
-            eyebrow="Different jobs"
-            title="Test case management vs automated reporting"
-          >
+          <SectionHead eyebrow="Different jobs" title="Test case management vs automated reporting">
             TestRail organizes what to test and records manual results. Nijam reads what your CI
             actually ran and makes the automated results obvious.
           </SectionHead>
@@ -328,8 +316,8 @@ function CompareTestRailPage() {
 
         <section className="mt-20 md:mt-28">
           <SectionHead eyebrow="Feature by feature" title="How they compare for test reporting">
-            TestRail is genuinely good at case authoring and planning, which is why those rows go its
-            way. For reporting automated runs, the story flips.
+            TestRail is genuinely good at case authoring and planning, which is why those rows go
+            its way. For reporting automated runs, the story flips.
           </SectionHead>
           <Reveal>
             <CompareTable
@@ -359,13 +347,13 @@ function CompareTestRailPage() {
         </section>
 
         <section className="mt-20 md:mt-28">
-          <SectionHead eyebrow="Pricing" title="Per user, or per report">
-            TestRail charges for every seat that needs access. Nijam charges for the reports you send
-            and lets the whole team watch.
+          <SectionHead eyebrow="Cost" title="Per user, or open source and yours">
+            TestRail charges for every seat that needs access. Nijam has no seats and no bill: it is
+            open source, and the whole team can watch.
           </SectionHead>
           <Reveal>
             <Grid cols={[1, 2]} gap={5} className="mx-auto max-w-4xl items-start">
-              <PricingCard
+              <CostCard
                 header={
                   <>
                     <TestRailGlyph className="size-6 shrink-0 text-testrail" />
@@ -375,26 +363,9 @@ function CompareTestRailPage() {
                   </>
                 }
                 kicker="Per-user licensing"
-                rows={TR_PRICE}
+                rows={TR_COST}
               />
-              <PricingCard
-                highlight
-                header={
-                  <>
-                    <LogoMark className="size-6" />
-                    <Text as="span" className="text-base font-semibold tracking-tight">
-                      Nijam
-                    </Text>
-                  </>
-                }
-                kicker="Per report, unlimited seats"
-                rows={NIJAM_PRICE}
-                footer={
-                  <Button asChild variant="outline" className="w-full">
-                    <Link to={PRICING_ROUTE}>See full pricing</Link>
-                  </Button>
-                }
-              />
+              <NijamCostCard kicker="Open source, unlimited seats" rows={NIJAM_COST} />
             </Grid>
           </Reveal>
         </section>
@@ -419,7 +390,7 @@ function CompareTestRailPage() {
       </main>
 
       <CTA
-        title="Report your automated runs the right way"
+        title="Report your automated runs the right way."
         description="Keep TestRail for planning if you like it, and let Nijam handle automated Playwright, pytest, and Vitest results, with flakiness, retries, and traces, from your CI."
       />
     </>

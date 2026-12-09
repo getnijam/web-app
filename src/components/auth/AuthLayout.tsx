@@ -17,7 +17,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
           <Flex
             as={Link}
             to={HOME_ROUTE}
-            aria-label="Nijam.dev home"
+            aria-label="Nijam home"
             inline
             className="w-fit rounded-md transition-opacity hover:opacity-80"
           >

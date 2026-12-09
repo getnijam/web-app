@@ -1,6 +1,7 @@
 import { Flex } from '@/components/ui/flex';
 import { cn } from '@/lib/utils';
 import { initialsFrom } from '@/components/shell/use-shell-nav';
+import { apiBaseUrl } from '@/lib/api-base';
 
 const SIZES = {
   sm: 'size-7 text-xs rounded-lg',
@@ -32,7 +33,7 @@ export function UserAvatar({
 }) {
   const src =
     hasAvatar && userId
-      ? `${import.meta.env.VITE_API_URL}/v1/users/${userId}/avatar?v=${avatarUpdatedAt ?? ''}`
+      ? `${apiBaseUrl()}/v1/users/${userId}/avatar?v=${avatarUpdatedAt ?? ''}`
       : null;
 
   return (

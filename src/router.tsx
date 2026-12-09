@@ -1,6 +1,7 @@
 import { QueryClient, QueryCache, MutationCache } from '@tanstack/react-query';
 import { createRouter } from '@tanstack/react-router';
 import { client } from '@/client/client.gen';
+import { apiBaseUrl } from '@/lib/api-base';
 import { logNetworkError } from '@/lib/network-logging';
 import { Flex } from '@/components/ui/flex';
 import { LoadingState } from '@/components/states/LoadingState';
@@ -10,9 +11,9 @@ import { routeTree } from './routeTree.gen';
 
 // Point the generated client at the API and send the session cookie. Module scope so
 // it's set on both the SSR pass and the client (harmless on the server, public routes
-// never fetch there). VITE_API_URL is inlined at build time on both sides.
+// never fetch there). The address is read at runtime, see lib/api-base.ts.
 client.setConfig({
-  baseUrl: import.meta.env.VITE_API_URL,
+  baseUrl: apiBaseUrl(),
   credentials: 'include',
 });
 

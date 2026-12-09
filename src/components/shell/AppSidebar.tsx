@@ -5,7 +5,7 @@ import {
   FAILING_ROUTE,
   FLAKY_ROUTE,
   LOGIN_ROUTE,
-  ORG_BILLING_ROUTE,
+  ORG_USAGE_ROUTE,
   ORG_INTEGRATIONS_ROUTE,
   ORG_KEYS_ROUTE,
   ORG_PROJECTS_ROUTE,
@@ -19,7 +19,7 @@ import {
   Home01Icon,
   Building03Icon,
   SquareLock02Icon,
-  CreditCardIcon,
+  DashboardSpeed01Icon,
   PlugSocketIcon,
   ArrowLeft01Icon,
   Task01Icon,
@@ -52,6 +52,7 @@ import { glyphFor } from '@/lib/project-glyph';
 import { ProjectGlyphIcon } from '@/components/projects/ProjectGlyphIcon';
 import { Logo } from '@/components/auth/Logo';
 import { AccountMenu } from '@/components/users/AccountMenu';
+import { SidebarUsage } from '@/components/usage/SidebarUsage';
 import { OrgSwitcher } from './OrgSwitcher';
 import { useShellNav, initialsFrom, type SubRoute } from './use-shell-nav';
 
@@ -296,7 +297,7 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader>
         <Flex align="center" className="px-2 py-1">
-          <Logo label="Nijam.dev" />
+          <Logo />
         </Flex>
         {/* Inside a project the project chip + "Back to projects" carry the context,
             so the org switcher is redundant, hide it there. */}
@@ -314,6 +315,7 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter>
+        {orgId && <SidebarUsage orgId={orgId} onNavigate={closeMobile} />}
         <SidebarMenu>
           <SettingsNavItem
             inProject={inProject}
@@ -324,10 +326,10 @@ export function AppSidebar() {
           />
           {!inProject && (
             <SidebarMenuItem>
-              <SidebarMenuButton asChild isActive={active === 'billing'} className={NAV_ACTIVE}>
-                <Link to={ORG_BILLING_ROUTE} params={{ orgId }} onClick={closeMobile}>
-                  <NavGlyph icon={CreditCardIcon} active={active === 'billing'} />
-                  <span>Billing &amp; usage</span>
+              <SidebarMenuButton asChild isActive={active === 'usage'} className={NAV_ACTIVE}>
+                <Link to={ORG_USAGE_ROUTE} params={{ orgId }} onClick={closeMobile}>
+                  <NavGlyph icon={DashboardSpeed01Icon} active={active === 'usage'} />
+                  <span>Usage</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>

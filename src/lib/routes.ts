@@ -8,7 +8,7 @@
 // Marketing / public
 export const HOME_ROUTE = '/';
 export const FEATURES_ROUTE = '/features';
-export const PRICING_ROUTE = '/pricing';
+export const SELF_HOST_ROUTE = '/self-host';
 export const INTEGRATIONS_ROUTE = '/integrations';
 // Competitor comparison pages live under /compare/* so more can be added later.
 export const COMPARE_DATADOG_ROUTE = '/compare/datadog';
@@ -36,7 +36,7 @@ export const PROFILE_DANGER_ROUTE = '/profile/danger';
 // Org
 export const ORGS_ROUTE = '/orgs';
 export const ORG_PROJECTS_ROUTE = '/orgs/$orgId/projects';
-export const ORG_BILLING_ROUTE = '/orgs/$orgId/billing';
+export const ORG_USAGE_ROUTE = '/orgs/$orgId/usage';
 export const ORG_KEYS_ROUTE = '/orgs/$orgId/keys';
 export const ORG_KEYS_INGESTION_ROUTE = '/orgs/$orgId/keys/ingestion';
 export const ORG_KEYS_MCP_ROUTE = '/orgs/$orgId/keys/mcp';
@@ -45,10 +45,7 @@ export const ORG_INTEGRATIONS_GITHUB_ROUTE = '/orgs/$orgId/integrations/github';
 export const ORG_INTEGRATIONS_GITLAB_ROUTE = '/orgs/$orgId/integrations/gitlab';
 export const ORG_INTEGRATIONS_SLACK_ROUTE = '/orgs/$orgId/integrations/slack';
 export const ORG_SETTINGS_ROUTE = '/orgs/$orgId/settings';
-export const ORG_SETTINGS_SSO_ROUTE = '/orgs/$orgId/settings/sso';
 export const ORG_SETTINGS_USERS_ROUTE = '/orgs/$orgId/settings/users';
-export const ORG_SETTINGS_DOMAINS_ROUTE = '/orgs/$orgId/settings/domains';
-export const ORG_SETTINGS_BYOC_ROUTE = '/orgs/$orgId/settings/byoc';
 
 // Project
 export const RUNS_ROUTE = '/orgs/$orgId/projects/$projectId/runs';

@@ -16,31 +16,31 @@ import { AccountMenu } from '@/components/users/AccountMenu';
 import { OrgAvatar } from '@/components/orgs/OrgAvatar';
 import { CreateOrgDialog } from '@/components/orgs/CreateOrgDialog';
 import { PendingInvitations } from '@/components/orgs/PendingInvitations';
-import { JoinableOrgs } from '@/components/orgs/JoinableOrgs';
+import { OrgLimitNotice } from '@/components/orgs/OrgLimitNotice';
+import { useInstance } from '@/lib/instance';
 import { privateSeo } from '@/lib/seo';
 
 export const Route = createFileRoute('/_authed/orgs/')({
   head: () => privateSeo('Organizations'),
-  // `ssoOrg` (the org name) is set by the SSO callback when someone authenticates via SSO
-  // but isn't a member of that org yet, so we can point them at an invite instead of the
-  // "create your first org" empty state.
-  validateSearch: (s: Record<string, unknown>): { ssoOrg?: string } => ({
-    ssoOrg: typeof s.ssoOrg === 'string' && s.ssoOrg ? s.ssoOrg : undefined,
-  }),
   component: OrgsPicker,
 });
 
 function OrgsPicker() {
   const { data, isLoading, error, refetch } = useQuery(listOrgsOptions());
   const navigate = useNavigate();
-  const { ssoOrg } = Route.useSearch();
   const user = useQuery({ ...getMeOptions(), retry: false }).data?.user;
   const [dialogOpen, setDialogOpen] = useState(false);
   const orgs = data?.orgs ?? [];
+  // False once this account has created as many organizations as the instance allows
+  // (MAX_ORGS_PER_USER). Joining by invitation is never limited.
+  const canCreate = data?.canCreate ?? true;
+  const { instance } = useInstance();
+  const limitNotice = <OrgLimitNotice limit={instance.limits.orgsPerUser} />;
 
   const renderOrgs = () => {
     if (isLoading) return <LoadingState />;
     if (error) return <ErrorState error={error} onRetry={() => refetch()} />;
+    if (orgs.length === 0 && !canCreate) return limitNotice;
     if (orgs.length === 0)
       return (
         <Flex
@@ -87,12 +87,14 @@ function OrgsPicker() {
         <Button
           variant="outline"
           onClick={() => setDialogOpen(true)}
+          disabled={!canCreate}
           className="mt-1 self-start"
           data-testid="create-org-trigger"
         >
           <HugeiconsIcon icon={PlusSignIcon} size={16} />
           New organization
         </Button>
+        {!canCreate && limitNotice}
       </Flex>
     );
   };
@@ -121,26 +123,6 @@ function OrgsPicker() {
             <Text variant="h1">Your organizations</Text>
             <Text color="muted">Select an organization to continue, or create a new one.</Text>
           </Flex>
-
-          {ssoOrg && orgs.length === 0 && (
-            <Flex
-              direction="col"
-              gap={1}
-              className="rounded-lg border border-info/40 bg-info/5 px-4 py-3"
-            >
-              <Text as="span" className="text-sm font-medium">
-                You're signed in, but not a member of {ssoOrg} yet
-              </Text>
-              <Text as="span" className="text-sm text-muted-foreground">
-                Single sign-on verifies who you are; joining an organization is separate. Ask an
-                admin of {ssoOrg} to invite you, or to turn on auto-join for your email domain.
-              </Text>
-            </Flex>
-          )}
-
-          <JoinableOrgs
-            onJoined={(orgId) => navigate({ to: ORG_PROJECTS_ROUTE, params: { orgId } })}
-          />
 
           <PendingInvitations
             onAccepted={(orgId) => navigate({ to: ORG_PROJECTS_ROUTE, params: { orgId } })}

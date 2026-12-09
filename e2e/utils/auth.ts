@@ -11,8 +11,7 @@ export const E2E_PASSWORD = 'e2e-Passw0rd!verify';
 const LANDING_URL = /\/orgs(\/|$|\?)/;
 
 /**
- * Log in with an email + password. The form is identity-first: enter the email and
- * Continue, then the password field appears (it's skipped entirely for SSO domains).
+ * Log in with an email + password, both on one form.
  *
  * On success the app lands **either** on the org picker (`/orgs`) or straight in the
  * account's last-opened org (`/orgs/<id>/projects`), decided by `users.last_org_id`
@@ -26,16 +25,15 @@ export async function login(page: Page, email: string, password: string): Promis
 }
 
 /**
- * Walk the login form and submit, without asserting what happens next. Split out of
- * `login` so the rejected path can reuse it: the identity-first sequence is the same
- * either way, and only the expected outcome differs.
+ * Fill the login form and submit, without asserting what happens next. Split out of
+ * `login` so the rejected path can reuse it: the steps are the same either way, and
+ * only the expected outcome differs.
  */
 export async function submitLogin(page: Page, email: string, password: string): Promise<void> {
   await page.goto('/login');
+  // Email and password are one step. The form renders once the instance settings
+  // have loaded, so fill() auto-waits for it to appear.
   await page.getByTestId('login-email').fill(email);
-  await page.getByTestId('login-continue').click();
-  // The password step only renders after the email step resolves (SSO discovery),
-  // so fill() auto-waits for it to appear.
   await page.getByTestId('login-password').fill(password);
   await page.getByTestId('login-submit').click();
 }

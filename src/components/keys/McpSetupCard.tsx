@@ -3,61 +3,81 @@ import { Text } from '@/components/ui/text';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { CopyButton } from '@/components/ui/copy-button';
 import { SettingsPanel } from '@/components/settings/SettingsPanel';
+import { customApiUrl } from '@/lib/api-base';
 
 const KEY_PLACEHOLDER = 'nij_rk_...';
 
-// The standard `mcpServers` JSON block, Cursor and Claude Desktop both use it.
-const MCP_SERVERS_JSON = `{
-  "mcpServers": {
-    "nijam": {
-      "command": "npx",
-      "args": ["-y", "@nijam/mcp-server"],
-      "env": { "NIJAM_API_KEY": "${KEY_PLACEHOLDER}" }
-    }
-  }
-}`;
-
-/** Per-client setup. A `command` renders as a one-liner row; `code` as a block. */
-const CLIENTS: Array<{
+interface McpClient {
   id: string;
   label: string;
   command?: string;
   fileHint?: string;
   code?: string;
-}> = [
-  {
-    id: 'claude-code',
-    label: 'Claude Code',
-    command: `claude mcp add -s user nijam -e NIJAM_API_KEY=${KEY_PLACEHOLDER} -- npx -y @nijam/mcp-server`,
-  },
-  {
-    id: 'cursor',
-    label: 'Cursor',
-    fileHint: 'Add to ~/.cursor/mcp.json (or .cursor/mcp.json in a project)',
-    code: MCP_SERVERS_JSON,
-  },
-  {
-    id: 'codex',
-    label: 'Codex',
-    fileHint: 'Add to ~/.codex/config.toml',
-    code: `[mcp_servers.nijam]
+}
+
+/**
+ * Per-client setup. A `command` renders as a one-liner row; `code` as a block.
+ * `apiUrl` is this instance's API address when the MCP server would not find it on its
+ * own (see `customApiUrl`); it is passed along as `NIJAM_API_URL`.
+ */
+function mcpClients(apiUrl: string | null): McpClient[] {
+  const jsonEnv = apiUrl
+    ? `{ "NIJAM_API_KEY": "${KEY_PLACEHOLDER}", "NIJAM_API_URL": "${apiUrl}" }`
+    : `{ "NIJAM_API_KEY": "${KEY_PLACEHOLDER}" }`;
+  const tomlEnv = apiUrl
+    ? `{ NIJAM_API_KEY = "${KEY_PLACEHOLDER}", NIJAM_API_URL = "${apiUrl}" }`
+    : `{ NIJAM_API_KEY = "${KEY_PLACEHOLDER}" }`;
+  const cliEnv = apiUrl
+    ? `-e NIJAM_API_KEY=${KEY_PLACEHOLDER} -e NIJAM_API_URL=${apiUrl}`
+    : `-e NIJAM_API_KEY=${KEY_PLACEHOLDER}`;
+
+  // The standard `mcpServers` JSON block, Cursor and Claude Desktop both use it.
+  const mcpServersJson = `{
+  "mcpServers": {
+    "nijam": {
+      "command": "npx",
+      "args": ["-y", "@nijam/mcp-server"],
+      "env": ${jsonEnv}
+    }
+  }
+}`;
+
+  return [
+    {
+      id: 'claude-code',
+      label: 'Claude Code',
+      command: `claude mcp add -s user nijam ${cliEnv} -- npx -y @nijam/mcp-server`,
+    },
+    {
+      id: 'cursor',
+      label: 'Cursor',
+      fileHint: 'Add to ~/.cursor/mcp.json (or .cursor/mcp.json in a project)',
+      code: mcpServersJson,
+    },
+    {
+      id: 'codex',
+      label: 'Codex',
+      fileHint: 'Add to ~/.codex/config.toml',
+      code: `[mcp_servers.nijam]
 command = "npx"
 args = ["-y", "@nijam/mcp-server"]
-env = { NIJAM_API_KEY = "${KEY_PLACEHOLDER}" }`,
-  },
-  {
-    id: 'claude-desktop',
-    label: 'Claude Desktop',
-    fileHint: 'Add to claude_desktop_config.json',
-    code: MCP_SERVERS_JSON,
-  },
-];
+env = ${tomlEnv}`,
+    },
+    {
+      id: 'claude-desktop',
+      label: 'Claude Desktop',
+      fileHint: 'Add to claude_desktop_config.json',
+      code: mcpServersJson,
+    },
+  ];
+}
 
 /**
  * Copy-paste setup for the Nijam MCP server, shown on the secret-keys page -
  * a read key created above is the credential the snippets need.
  */
 export function McpSetupCard() {
+  const clients = mcpClients(customApiUrl());
   return (
     <SettingsPanel title="Use with AI agents (MCP)">
       <Flex direction="col" gap={4} className="px-5 py-4">
@@ -67,16 +87,16 @@ export function McpSetupCard() {
           and what&rsquo;s flaky. It needs a read key (nij_rk_…) and can never change anything.
         </Text>
 
-        <Tabs defaultValue={CLIENTS[0]!.id}>
+        <Tabs defaultValue={clients[0]!.id}>
           <TabsList>
-            {CLIENTS.map((c) => (
+            {clients.map((c) => (
               <TabsTrigger key={c.id} value={c.id}>
                 {c.label}
               </TabsTrigger>
             ))}
           </TabsList>
 
-          {CLIENTS.map((c) => (
+          {clients.map((c) => (
             <TabsContent key={c.id} value={c.id}>
               {c.command ? (
                 <Flex align="center" gap={2} className="rounded-md bg-muted py-1.5 pr-1.5 pl-3">

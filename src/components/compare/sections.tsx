@@ -1,7 +1,11 @@
 import type { ReactNode } from 'react';
+import { Link } from '@tanstack/react-router';
 import { HugeiconsIcon } from '@hugeicons/react';
 import type { IconSvgElement } from '@hugeicons/react';
 import { Tick02Icon, Cancel01Icon } from '@hugeicons/core-free-icons';
+import { SELF_HOST_ROUTE, SIGNUP_ROUTE } from '@/lib/routes';
+import { LogoMark } from '@/components/auth/Logo';
+import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Flex } from '@/components/ui/flex';
 import { Text } from '@/components/ui/text';
@@ -10,6 +14,23 @@ import { cn } from '@/lib/utils';
 
 // Shared presentational pieces for the /compare/* pages, so every competitor
 // comparison keeps the same structure and styling.
+
+/**
+ * The two actions under every comparison hero, in the same order as the landing
+ * page: run your own instance first, the hosted sandbox second.
+ */
+export function CompareActions() {
+  return (
+    <Flex justify="center" gap={3} wrap className="mt-7">
+      <Button asChild size="lg">
+        <Link to={SELF_HOST_ROUTE}>Deploy your own</Link>
+      </Button>
+      <Button asChild size="lg" variant="outline">
+        <Link to={SIGNUP_ROUTE}>Try the hosted sandbox</Link>
+      </Button>
+    </Flex>
+  );
+}
 
 export function SectionHead({
   eyebrow,
@@ -73,7 +94,7 @@ export function FrameworkCard({ name, body }: { name: string; body: string }) {
   );
 }
 
-export function PricingCard({
+export function CostCard({
   header,
   kicker,
   rows,
@@ -87,7 +108,9 @@ export function PricingCard({
   footer?: ReactNode;
 }) {
   return (
-    <Card className={cn('flex flex-col p-6 shadow-sm sm:p-7', highlight && 'ring-1 ring-primary/30')}>
+    <Card
+      className={cn('flex flex-col p-6 shadow-sm sm:p-7', highlight && 'ring-1 ring-primary/30')}
+    >
       <Flex align="center" gap={2.5}>
         {header}
       </Flex>
@@ -126,10 +149,59 @@ export function PricingCard({
   );
 }
 
+// What Nijam costs, which is the same whichever product it sits next to: nothing
+// to buy, and infrastructure you run.
+const NIJAM_COST_ROWS = [
+  'Your own instance: no test limit, no organization limit',
+  'Runs and artifacts in your own Postgres and storage',
+  'Unlimited members, every feature included',
+  'Hosted sandbox to try it: free, 100 tests a month, one organization',
+];
+
+/**
+ * Nijam's side of the cost section. The defaults fit a paid, hosted competitor; a
+ * page comparing against another free, self-run tool passes rows about what you
+ * operate instead.
+ */
+export function NijamCostCard({
+  kicker = 'Open source, run it yourself',
+  rows = NIJAM_COST_ROWS,
+}: {
+  kicker?: string;
+  rows?: string[];
+}) {
+  return (
+    <CostCard
+      highlight
+      header={
+        <>
+          <LogoMark className="size-6" />
+          <Text as="span" className="text-base font-semibold tracking-tight">
+            Nijam
+          </Text>
+        </>
+      }
+      kicker={kicker}
+      rows={rows}
+      footer={
+        <Button asChild variant="outline" className="w-full">
+          <Link to={SELF_HOST_ROUTE}>How self-hosting works</Link>
+        </Button>
+      }
+    />
+  );
+}
+
 /** Legend explaining the tri-state icons in the CompareTable. */
 export function FeatureLegend() {
   return (
-    <Flex align="center" justify="center" gap={5} wrap className="mt-5 text-xs text-muted-foreground">
+    <Flex
+      align="center"
+      justify="center"
+      gap={5}
+      wrap
+      className="mt-5 text-xs text-muted-foreground"
+    >
       <Flex align="center" gap={1.5}>
         <HugeiconsIcon icon={Tick02Icon} size={14} strokeWidth={2.2} className="text-success" />
         First-class

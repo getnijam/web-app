@@ -4,8 +4,7 @@ import { Flex } from '@/components/ui/flex';
 import { Text } from '@/components/ui/text';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
-
-export type MeterTone = 'default' | 'warning' | 'danger';
+import type { MeterTone } from '@/lib/usage';
 
 // Recolor the Progress fill via its data-slot (default fill is `bg-primary`).
 const INDICATOR: Record<MeterTone, string> = {
@@ -38,7 +37,12 @@ export function UsageMeter({
       <Flex align="center" justify="between" gap={3}>
         <Flex align="center" gap={2}>
           {icon && (
-            <HugeiconsIcon icon={icon} size={16} strokeWidth={1.8} className="text-muted-foreground" />
+            <HugeiconsIcon
+              icon={icon}
+              size={16}
+              strokeWidth={1.8}
+              className="text-muted-foreground"
+            />
           )}
           <Text as="span" className="text-sm font-semibold">
             {label}
@@ -50,7 +54,7 @@ export function UsageMeter({
       </Flex>
       {percent !== null && <Progress value={percent} className={cn('h-2', INDICATOR[tone])} />}
       {hint && (
-        <Text as="span" className="text-xs text-muted-foreground text-pretty">
+        <Text as="span" className="text-xs text-pretty text-muted-foreground">
           {hint}
         </Text>
       )}

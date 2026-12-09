@@ -2,6 +2,10 @@ import { useId } from 'react';
 import { cn } from '@/lib/utils';
 import { Flex } from '@/components/ui/flex';
 import { Text } from '@/components/ui/text';
+import { IS_NIJAM_CLOUD } from '@/lib/cloud';
+
+/** The hosted sandbox carries its domain in the wordmark; an instance you run is just "Nijam". */
+const DEFAULT_LABEL = IS_NIJAM_CLOUD ? 'Nijam.dev' : 'Nijam';
 
 /**
  * The Nijam brand mark, a single self-contained SVG (rounded-square gradient +
@@ -77,7 +81,7 @@ export function LogoMark({ className }: { className?: string }) {
  * Nijam brand lockup: the mark + wordmark. The portion from the first "." onward
  * is muted (e.g. "Nijam" bold + ".dev").
  */
-export function Logo({ className, label = 'Nijam.dev' }: { className?: string; label?: string }) {
+export function Logo({ className, label = DEFAULT_LABEL }: { className?: string; label?: string }) {
   const dot = label.indexOf('.');
   const head = dot >= 0 ? label.slice(0, dot) : label;
   const tail = dot >= 0 ? label.slice(dot) : '';

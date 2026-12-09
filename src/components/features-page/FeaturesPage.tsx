@@ -10,7 +10,6 @@ import {
   ShieldBanIcon,
   AiChat02Icon,
   ShieldKeyIcon,
-  CloudServerIcon,
   RefreshIcon,
 } from '@hugeicons/core-free-icons';
 import { CTA } from '@/components/home/components/CTA';
@@ -97,13 +96,7 @@ const WORKFLOW: Feature[] = [
     icon: ShieldKeyIcon,
     tint: 'bg-primary/15 text-primary',
     title: 'Single sign-on',
-    body: 'Sign in with your own identity provider (Okta, Entra ID, Auth0, any OIDC) with just-in-time provisioning and optional enforcement. A Pro feature.',
-  },
-  {
-    icon: CloudServerIcon,
-    tint: 'bg-primary/15 text-primary',
-    title: 'Bring your own cloud',
-    body: 'Store your runs and artifacts in your own Postgres and your own S3, Google Cloud Storage, or Azure bucket. Your test data never leaves your infrastructure, and enabling it waives metered usage. A Pro feature.',
+    body: 'Sign in through your own identity provider (Okta, Entra ID, Auth0, any OIDC), with accounts created on first sign-in and optional enforcement. It is set in the env file of an instance you run, so it is not part of the hosted sandbox.',
   },
 ];
 

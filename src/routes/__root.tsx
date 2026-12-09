@@ -15,6 +15,7 @@ import { FullPageError } from '@/components/states/FullPageError';
 import { RouteProgress } from '@/components/shell/RouteProgress';
 import { useDeploymentUpdateNotice } from '@/hooks/use-deployment-update';
 import { registerAuthInterceptor } from '@/lib/auth-interceptor';
+import { runtimeConfigScript } from '@/lib/api-base';
 import { baseHead } from '@/lib/seo';
 import appCss from '@/styles/globals.css?url';
 
@@ -65,6 +66,10 @@ function RootDocument() {
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_NO_FLASH }} />
+        {/* Where the API lives, read from the server's environment at request time. The
+            browser renders the same string back from window.__NIJAM_CONFIG__, so the
+            two passes match. */}
+        <script dangerouslySetInnerHTML={{ __html: runtimeConfigScript() }} />
         <HeadContent />
       </head>
       <body>
