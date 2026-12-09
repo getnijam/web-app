@@ -31,11 +31,12 @@ import { Label } from '@/components/ui/label';
 import { ErrorBanner } from '@/components/states/ErrorState';
 import { FieldError } from '@/components/auth/AuthLayout';
 import { isApiError } from '@/lib/api-error';
+import { tooLongMessage } from '@/lib/form-messages';
 import { cn } from '@/lib/utils';
 import { ScopeTag, ProjectGlyphMini } from './ScopeTag';
 
 const CreateSchema = z.object({
-  name: z.string().min(1, 'Enter a name for this key.').max(80),
+  name: z.string().min(1, 'Enter a name for this key.').max(80, tooLongMessage(80)),
 });
 type CreateForm = z.infer<typeof CreateSchema>;
 type Scope = 'org' | 'project';

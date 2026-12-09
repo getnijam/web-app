@@ -94,7 +94,7 @@ function makeSchema(hasPassword: boolean) {
       message: "Passwords don't match.",
     });
 }
-type FormValues = { currentPassword?: string; newPassword: string; confirm: string };
+type FormValues = z.infer<ReturnType<typeof makeSchema>>;
 
 /** Dialog holding the set/change password form, opened from the summary row. */
 function PasswordDialog({
@@ -134,7 +134,9 @@ function PasswordDialog({
       if (isApiError(err) && err.error.code === 'WRONG_PASSWORD') {
         form.setError('currentPassword', { message: err.error.message });
       } else {
-        setFormError(isApiError(err) ? err.error.message : 'Something went wrong. Please try again.');
+        setFormError(
+          isApiError(err) ? err.error.message : 'Something went wrong. Please try again.',
+        );
       }
     },
   });

@@ -32,6 +32,7 @@ import { OrgAvatar } from '@/components/orgs/OrgAvatar';
 import { TransferAdminControl } from '@/components/orgs/TransferAdminControl';
 import { ConfirmDeleteDialog } from '@/components/settings/ConfirmDeleteDialog';
 import { isApiError } from '@/lib/api-error';
+import { tooLongMessage } from '@/lib/form-messages';
 import { notify } from '@/lib/notify';
 import { privateSeo } from '@/lib/seo';
 
@@ -41,10 +42,10 @@ export const Route = createFileRoute('/_authed/orgs/$orgId/settings/')({
 });
 
 const Schema = z.object({
-  name: z.string().min(1, 'Enter an organization name.').max(120),
-  description: z.string().max(2000).optional(),
-  website: z.string().max(500).optional(),
-  contactEmail: z.string().max(320).optional(),
+  name: z.string().min(1, 'Enter an organization name.').max(120, tooLongMessage(120)),
+  description: z.string().max(2000, tooLongMessage(2000)).optional(),
+  website: z.string().max(500, tooLongMessage(500)).optional(),
+  contactEmail: z.string().max(320, tooLongMessage(320)).optional(),
 });
 type FormValues = z.infer<typeof Schema>;
 

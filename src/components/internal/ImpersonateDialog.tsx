@@ -20,13 +20,17 @@ import { ErrorBanner } from '@/components/states/ErrorState';
 import { FieldError } from '@/components/auth/AuthLayout';
 import { useStartImpersonation } from '@/hooks/use-impersonation';
 import { isApiError } from '@/lib/api-error';
+import { tooLongMessage } from '@/lib/form-messages';
 
 // User id only, deliberately. There is no lookup by email and no user search: having
 // to fetch a uuid from the database is the friction that keeps impersonation a
 // considered act rather than something started from memory or off a support ticket.
+//
+// `z.guid()` accepts any 8-4-4-4-12 hex id, which is what `z.string().uuid()` meant in
+// zod 3. zod 4's `z.uuid()` also checks the RFC 9562 version and variant bits.
 const ImpersonateSchema = z.object({
-  userId: z.string().uuid('Enter a valid user id.'),
-  reason: z.string().max(200).optional(),
+  userId: z.guid('Enter a valid user id.'),
+  reason: z.string().max(200, tooLongMessage(200)).optional(),
 });
 type ImpersonateForm = z.infer<typeof ImpersonateSchema>;
 
