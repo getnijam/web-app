@@ -138,7 +138,7 @@ const GROUPS: CompareGroup[] = [
       {
         feature: 'Free hosted tier',
         competitor: { state: 'partial', text: 'Trial' },
-        nijam: { state: 'partial', text: 'Sandbox only: 100 tests a month, one organization' },
+        nijam: { state: 'partial', text: 'Sandbox only: 1,000 tests a month, one organization' },
       },
       {
         feature: 'Predictability',

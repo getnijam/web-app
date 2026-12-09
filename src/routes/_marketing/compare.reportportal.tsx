@@ -242,7 +242,7 @@ const NIJAM_COST = [
   'Open source under the MIT license, nothing to buy',
   'You run two containers, a Postgres, and a bucket',
   'No test, member, or organization limit on your own instance',
-  'Hosted sandbox to try it: free, 100 tests a month, one organization',
+  'Hosted sandbox to try it: free, 1,000 tests a month, one organization',
 ];
 
 const FAQS: { q: string; a: string }[] = [
@@ -268,7 +268,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Is there a hosted version of Nijam?',
-    a: 'Only a sandbox. nijam.dev runs the same build, free for one organization and 100 tests a month, so you can see your own suite in it before you deploy. ReportPortal sells a managed SaaS. Nijam does not.',
+    a: 'Only a sandbox. nijam.dev runs the same build, free for one organization and 1,000 tests a month, so you can see your own suite in it before you deploy. ReportPortal sells a managed SaaS. Nijam does not.',
   },
 ];
 

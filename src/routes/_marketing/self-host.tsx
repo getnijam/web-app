@@ -20,7 +20,7 @@ export const Route = createFileRoute('/_marketing/self-host')({
     seo({
       title: 'Self-host',
       description:
-        'Nijam is free and open source under the MIT license. Run it on your own infrastructure with no limits, or try the hosted sandbox: one organization and 100 tests a month.',
+        'Nijam is free and open source under the MIT license. Run it on your own infrastructure with no limits, or try the hosted sandbox: one organization and 1,000 tests a month.',
       path: '/self-host',
     }),
   component: SelfHostPage,
@@ -63,7 +63,7 @@ const OPTIONS: Option[] = [
   },
   {
     name: 'Hosted sandbox',
-    figure: '100 tests',
+    figure: '1,000 tests',
     figureNote: 'a month, free',
     blurb:
       'The same product on nijam.dev, capped so it can stay free. For a first look with your own suite.',
@@ -74,7 +74,7 @@ const OPTIONS: Option[] = [
     ),
     features: [
       <>
-        <strong className={STRONG}>100</strong> test results per organization, per month
+        <strong className={STRONG}>1,000</strong> test results per organization, per month
       </>,
       <>
         <strong className={STRONG}>1</strong> organization per account, unlimited members
@@ -113,7 +113,7 @@ const LIMITS: { variable: string; caps: string; hosted: string }[] = [
   {
     variable: 'MAX_TESTS_PER_MONTH',
     caps: 'Test results per organization, per monthly cycle',
-    hosted: '100',
+    hosted: '1000',
   },
   {
     variable: 'MAX_ORGS_PER_USER',

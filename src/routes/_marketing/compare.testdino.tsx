@@ -137,7 +137,7 @@ const GROUPS: CompareGroup[] = [
       {
         feature: 'Free hosted tier',
         competitor: { state: 'yes', text: '5,000 executions, 1 member, 1 project' },
-        nijam: { state: 'partial', text: 'Sandbox only: 100 tests a month, one organization' },
+        nijam: { state: 'partial', text: 'Sandbox only: 1,000 tests a month, one organization' },
       },
     ],
   },
@@ -279,7 +279,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Can I try Nijam without leaving TestDino?',
-    a: 'Yes. Reporters are independent, so you can add Nijam’s reporter to the same Playwright config and send results to both while you compare. Point it at your own instance, or at the hosted sandbox on nijam.dev, which is free for one organization and 100 tests a month.',
+    a: 'Yes. Reporters are independent, so you can add Nijam’s reporter to the same Playwright config and send results to both while you compare. Point it at your own instance, or at the hosted sandbox on nijam.dev, which is free for one organization and 1,000 tests a month.',
   },
 ];
 

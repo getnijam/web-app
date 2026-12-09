@@ -95,7 +95,7 @@ const GROUPS: CompareGroup[] = [
       {
         feature: 'Free hosted tier',
         competitor: { state: 'yes', text: 'Free tier with limits' },
-        nijam: { state: 'partial', text: 'Sandbox only: 100 tests a month, one organization' },
+        nijam: { state: 'partial', text: 'Sandbox only: 1,000 tests a month, one organization' },
       },
     ],
   },
@@ -237,7 +237,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Is there a hosted version to try first?',
-    a: 'Yes. The hosted sandbox on nijam.dev is free for one organization and 100 tests a month, enough to see your own suite in it. It is a place to look, not the product: your own instance has no limits.',
+    a: 'Yes. The hosted sandbox on nijam.dev is free for one organization and 1,000 tests a month, enough to see your own suite in it. It is a place to look, not the product: your own instance has no limits.',
   },
 ];
 

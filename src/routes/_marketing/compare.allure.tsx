@@ -174,7 +174,7 @@ const GROUPS: CompareGroup[] = [
       {
         feature: 'Hosted product',
         competitor: { state: 'partial', text: 'Allure TestOps, a paid enterprise product' },
-        nijam: { state: 'partial', text: 'Sandbox only: 100 tests a month, one organization' },
+        nijam: { state: 'partial', text: 'Sandbox only: 1,000 tests a month, one organization' },
       },
       {
         feature: 'Effort per pipeline',
@@ -254,7 +254,7 @@ const NIJAM_COST = [
   'Open source under the MIT license, nothing to buy',
   'You run two containers, a Postgres, and a bucket',
   'History, flaky ranking, and accounts with no pipeline to build',
-  'Hosted sandbox to try it: free, 100 tests a month, one organization',
+  'Hosted sandbox to try it: free, 1,000 tests a month, one organization',
 ];
 
 const FAQS: { q: string; a: string }[] = [
@@ -272,7 +272,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Are both free?',
-    a: 'Yes. Allure Report is free and open source, and it is excellent for per-run reports; its hosted, team-oriented product is Allure TestOps, which is paid. Nijam is free and open source under the MIT license, with no paid product behind it. The hosted sandbox on nijam.dev is free too, capped at one organization and 100 tests a month.',
+    a: 'Yes. Allure Report is free and open source, and it is excellent for per-run reports; its hosted, team-oriented product is Allure TestOps, which is paid. Nijam is free and open source under the MIT license, with no paid product behind it. The hosted sandbox on nijam.dev is free too, capped at one organization and 1,000 tests a month.',
   },
   {
     q: 'Which frameworks are supported?',

@@ -199,7 +199,7 @@ function SupportPage() {
                 You can change your password, set up two-factor authentication, and manage connected
                 accounts from your account settings. Nijam is free and open source, so there is
                 nothing to buy. The hosted sandbox on nijam.dev is limited to one organization per
-                account and 100 tests a month; when an organization reaches the limit, reporting
+                account and 1,000 tests a month; when an organization reaches the limit, reporting
                 pauses and resumes at its next monthly cycle. To report without limits, run your own
                 instance: the{' '}
                 <Link
