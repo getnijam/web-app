@@ -27,10 +27,7 @@ function Row({
       <Reveal>
         <Grid cols={[1, 1, 2]} className="items-center gap-12">
           <div className={cn(flip && 'md:order-2')}>
-            <Text
-              as="h3"
-              className="text-2xl font-bold tracking-tight text-balance sm:text-3xl"
-            >
+            <Text as="h3" className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
               {heading}
             </Text>
             <Text className="mt-3.5 max-w-md text-base text-muted-foreground">{body}</Text>
@@ -61,8 +58,8 @@ export function HighlightRows() {
           flip
           id="github"
           heading="Every pull request gets a verdict"
-          body="Install the GitHub App and Nijam posts a status check on each PR (green when it passes, red when it fails), plus a results comment it keeps up to date as you push."
-          proof="One status check and one sticky results comment per PR. Updated in place on each rerun."
+          body="Install the GitHub App and Nijam posts a status check on each PR (green when it passes, red when it fails), plus a results comment it keeps up to date as you push. On GitLab, a commit status and a merge request note do the same."
+          proof="One status and one sticky results comment per pull or merge request. Updated in place on each rerun."
         >
           <GitHubCard />
         </Row>
