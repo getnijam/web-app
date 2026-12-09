@@ -260,7 +260,7 @@ export const rejectMyInvitation = <ThrowOnError extends boolean = false>(options
 export const listOrgs = <ThrowOnError extends boolean = false>(options?: Options<ListOrgsData, ThrowOnError>): RequestResult<ListOrgsResponses, ListOrgsErrors, ThrowOnError> => (options?.client ?? client).get<ListOrgsResponses, ListOrgsErrors, ThrowOnError>({ url: '/v1/orgs', ...options });
 
 /**
- * Create an organization (the creator becomes its owner)
+ * Create an organization (the creator becomes its first admin)
  */
 export const createOrg = <ThrowOnError extends boolean = false>(options?: Options<CreateOrgData, ThrowOnError>): RequestResult<CreateOrgResponses, CreateOrgErrors, ThrowOnError> => (options?.client ?? client).post<CreateOrgResponses, CreateOrgErrors, ThrowOnError>({
     url: '/v1/orgs',

@@ -505,7 +505,7 @@ export const listOrgsOptions = (options?: Options<ListOrgsData>) => queryOptions
 });
 
 /**
- * Create an organization (the creator becomes its owner)
+ * Create an organization (the creator becomes its first admin)
  */
 export const createOrgMutation = (options?: Partial<Options<CreateOrgData>>): UseMutationOptions<CreateOrgResponse, CreateOrgError, Options<CreateOrgData>> => {
     const mutationOptions: UseMutationOptions<CreateOrgResponse, CreateOrgError, Options<CreateOrgData>> = {
