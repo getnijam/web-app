@@ -4,13 +4,13 @@ export type ClientOptions = {
     baseUrl: `${string}://${string}` | (string & {});
 };
 
+export type SignupResponse = {
+    user: UserMinimal;
+};
+
 export type UserMinimal = {
     id: string;
     email: string;
-};
-
-export type SignupResponse = {
-    user: UserMinimal;
 };
 
 export type ApiError = {
@@ -29,6 +29,12 @@ export type SignupBody = {
     inviteToken?: string;
 };
 
+export type LoginResult = UserResponse | TwoFactorChallengeResponse;
+
+export type UserResponse = {
+    user: UserPublic;
+};
+
 export type UserPublic = {
     id: string;
     email: string;
@@ -43,16 +49,10 @@ export type UserPublic = {
     createdAt: string;
 };
 
-export type UserResponse = {
-    user: UserPublic;
-};
-
 export type TwoFactorChallengeResponse = {
     twoFactorRequired: true;
     challengeToken: string;
 };
-
-export type LoginResult = UserResponse | TwoFactorChallengeResponse;
 
 export type LoginBody = {
     email: string;
@@ -84,14 +84,14 @@ export type ResetPasswordBody = {
     password: string;
 };
 
+export type OAuthAccountsResponse = {
+    accounts: Array<OAuthAccountInfo>;
+};
+
 export type OAuthAccountInfo = {
     provider: 'google' | 'github';
     email: string;
     createdAt: string;
-};
-
-export type OAuthAccountsResponse = {
-    accounts: Array<OAuthAccountInfo>;
 };
 
 export type AuthOkResponse = {
@@ -188,17 +188,17 @@ export type AcceptMyInvitationResponse = {
     orgName: string;
 };
 
+export type OrgListResponse = {
+    orgs: Array<OrgSummary>;
+    canCreate: boolean;
+};
+
 export type OrgSummary = {
     id: string;
     name: string;
     role: 'admin' | 'member';
     hasLogo: boolean;
     logoUpdatedAt: string | null;
-};
-
-export type OrgListResponse = {
-    orgs: Array<OrgSummary>;
-    canCreate: boolean;
 };
 
 export type OrgResponse = {
@@ -231,6 +231,10 @@ export type OkResponse = {
     ok: boolean;
 };
 
+export type MemberListResponse = {
+    members: Array<MemberSummary>;
+};
+
 export type MemberSummary = {
     userId: string;
     email: string;
@@ -241,12 +245,12 @@ export type MemberSummary = {
     joinedAt: string;
 };
 
-export type MemberListResponse = {
-    members: Array<MemberSummary>;
-};
-
 export type UpdateMemberRoleBody = {
     role: 'admin' | 'member';
+};
+
+export type InvitationListResponse = {
+    invitations: Array<InvitationSummary>;
 };
 
 export type InvitationSummary = {
@@ -256,10 +260,6 @@ export type InvitationSummary = {
     invitedAt: string;
     expiresAt: string;
     status: 'pending' | 'expired' | 'rejected';
-};
-
-export type InvitationListResponse = {
-    invitations: Array<InvitationSummary>;
 };
 
 export type CreateInviteBody = {
@@ -289,6 +289,18 @@ export type UsageResponse = {
     pendingInvites: number;
 };
 
+export type ProjectSummary = {
+    id: string;
+    name: string;
+    description: string | null;
+    icon: string | null;
+    color: string | null;
+    testFramework: 'playwright' | 'pytest' | 'vitest' | null;
+    createdAt: string;
+    stats: ProjectStats;
+    chartRuns: Array<RunBar>;
+};
+
 export type ProjectStats = {
     status: 'pass' | 'fail' | 'flaky';
     passRate: number;
@@ -314,18 +326,6 @@ export type RunBar = {
     branch: string | null;
 };
 
-export type ProjectSummary = {
-    id: string;
-    name: string;
-    description: string | null;
-    icon: string | null;
-    color: string | null;
-    testFramework: 'playwright' | 'pytest' | 'vitest';
-    createdAt: string;
-    stats: ProjectStats;
-    chartRuns: Array<RunBar>;
-};
-
 export type CreateProjectBody = {
     name: string;
     description?: string;
@@ -338,15 +338,15 @@ export type ProjectListResponse = {
     projects: Array<ProjectSummary>;
 };
 
+export type AccessibleProjectsResponse = {
+    projects: Array<AccessibleProject>;
+};
+
 export type AccessibleProject = {
     id: string;
     name: string;
     description: string | null;
     createdAt: string;
-};
-
-export type AccessibleProjectsResponse = {
-    projects: Array<AccessibleProject>;
 };
 
 export type UpdateProjectBody = {
@@ -358,6 +358,11 @@ export type UpdateProjectBody = {
 
 export type ProjectDeletedResponse = {
     ok: true;
+};
+
+export type TestExplorerResponse = {
+    tests: Array<TestCaseSummary>;
+    specFileCount: number;
 };
 
 export type TestCaseSummary = {
@@ -373,22 +378,13 @@ export type TestCaseSummary = {
     quarantined: boolean;
 };
 
-export type TestExplorerResponse = {
-    tests: Array<TestCaseSummary>;
-    specFileCount: number;
-};
-
-export type FlakyTestSummary = TestCaseSummary & {
-    flakeCount: number;
-};
-
 export type FlakyTestsResponse = {
     tests: Array<FlakyTestSummary>;
     runWindow: number;
 };
 
-export type FailingTestSummary = TestCaseSummary & {
-    failCount: number;
+export type FlakyTestSummary = TestCaseSummary & {
+    flakeCount: number;
 };
 
 export type FailingTestsResponse = {
@@ -396,13 +392,24 @@ export type FailingTestsResponse = {
     runWindow: number;
 };
 
+export type FailingTestSummary = TestCaseSummary & {
+    failCount: number;
+};
+
+export type FlakyTrendResponse = {
+    points: Array<FlakyTrendPoint>;
+};
+
 export type FlakyTrendPoint = {
     date: string;
     count: number;
 };
 
-export type FlakyTrendResponse = {
-    points: Array<FlakyTrendPoint>;
+export type TestDetailResponse = {
+    test: TestCaseSummary;
+    history: Array<TestHistoryEntry>;
+    latestRun: RunGitRef;
+    source: TestSourceRef;
 };
 
 export type TestHistoryEntry = {
@@ -427,23 +434,8 @@ export type TestSourceRef = RunGitRef & ({
     line: number | null;
 } | null);
 
-export type TestDetailResponse = {
-    test: TestCaseSummary;
-    history: Array<TestHistoryEntry>;
-    latestRun: RunGitRef;
-    source: TestSourceRef;
-};
-
-export type QuarantineActor = {
-    id: string;
-    name: string | null;
-    email: string;
-} | null;
-
-export type QuarantineHistoryEntry = {
-    runId: string;
-    status: 'passed' | 'failed' | 'flaky' | 'skipped';
-    startedAt: string;
+export type QuarantineListResponse = {
+    entries: Array<QuarantineEntry>;
 };
 
 export type QuarantineEntry = {
@@ -458,8 +450,16 @@ export type QuarantineEntry = {
     consecutivePasses: number;
 };
 
-export type QuarantineListResponse = {
-    entries: Array<QuarantineEntry>;
+export type QuarantineActor = {
+    id: string;
+    name: string | null;
+    email: string;
+} | null;
+
+export type QuarantineHistoryEntry = {
+    runId: string;
+    status: 'passed' | 'failed' | 'flaky' | 'skipped';
+    startedAt: string;
 };
 
 export type AddQuarantineBody = {
@@ -556,6 +556,13 @@ export type UploadSourceBody = {
     content: string;
 };
 
+export type FailedTestsResponse = {
+    runId: string | null;
+    ciRunId: string;
+    attempt: number | null;
+    tests: Array<FailedTestIdentifier>;
+};
+
 export type FailedTestIdentifier = {
     testId: string;
     file: string;
@@ -563,13 +570,6 @@ export type FailedTestIdentifier = {
     title: string;
     titlePath: Array<string>;
     projectName: string | null;
-};
-
-export type FailedTestsResponse = {
-    runId: string | null;
-    ciRunId: string;
-    attempt: number | null;
-    tests: Array<FailedTestIdentifier>;
 };
 
 export type RunFiltersResponse = {
@@ -580,6 +580,14 @@ export type RunFiltersResponse = {
     }>;
     environments: Array<string>;
     hasUnset: boolean;
+};
+
+export type RunListResponse = {
+    runs: Array<RunSummary>;
+    total: number;
+    page: number;
+    pageSize: number;
+    totalPages: number;
 };
 
 export type RunSummary = {
@@ -617,12 +625,11 @@ export type RunSummary = {
     createdAt: string;
 };
 
-export type RunListResponse = {
-    runs: Array<RunSummary>;
-    total: number;
-    page: number;
-    pageSize: number;
-    totalPages: number;
+export type RunDetailResponse = {
+    run: RunSummary;
+    summary: RunAggregate;
+    files: Array<RunFileSummary>;
+    group: RunGroup;
 };
 
 export type RunAggregate = {
@@ -645,6 +652,13 @@ export type RunFileSummary = {
     quarantined: number;
     pending: boolean;
 };
+
+export type RunGroup = {
+    ciRunId: string;
+    status: string;
+    attempts: Array<RunAttemptSummary>;
+    rolledUp: RunGroupRollup;
+} | null;
 
 export type RunAttemptSummary = {
     runId: string;
@@ -672,20 +686,6 @@ export type RunGroupRollup = {
     recovered: number;
 };
 
-export type RunGroup = {
-    ciRunId: string;
-    status: string;
-    attempts: Array<RunAttemptSummary>;
-    rolledUp: RunGroupRollup;
-} | null;
-
-export type RunDetailResponse = {
-    run: RunSummary;
-    summary: RunAggregate;
-    files: Array<RunFileSummary>;
-    group: RunGroup;
-};
-
 export type RunLocationResponse = {
     orgId: string;
     projectId: string;
@@ -696,13 +696,18 @@ export type RunDeletedResponse = {
     ok: true;
 };
 
-export type ArtifactSummary = {
-    id: string;
-    kind: 'trace' | 'screenshot' | 'video';
-    contentType: string;
-    sizeBytes: number;
-    name: string | null;
-    url: string | null;
+export type RunFileTestsResponse = {
+    file: string;
+    tests: Array<TestCase>;
+};
+
+export type TestCase = {
+    testId: string;
+    title: string;
+    titlePath: Array<string>;
+    status: 'passed' | 'failed' | 'flaky' | 'skipped';
+    quarantined: boolean;
+    attempts: Array<AttemptSummary>;
 };
 
 export type AttemptSummary = {
@@ -716,18 +721,32 @@ export type AttemptSummary = {
     artifacts: Array<ArtifactSummary>;
 };
 
-export type TestCase = {
-    testId: string;
-    title: string;
-    titlePath: Array<string>;
-    status: 'passed' | 'failed' | 'flaky' | 'skipped';
-    quarantined: boolean;
-    attempts: Array<AttemptSummary>;
+export type ArtifactSummary = {
+    id: string;
+    kind: 'trace' | 'screenshot' | 'video';
+    contentType: string;
+    sizeBytes: number;
+    name: string | null;
+    url: string | null;
 };
 
-export type RunFileTestsResponse = {
-    file: string;
-    tests: Array<TestCase>;
+export type RunTimelineResponse = {
+    startedAt: string;
+    finishedAt: string | null;
+    wallMs: number;
+    groups: Array<RunTimelineGroup>;
+};
+
+export type RunTimelineGroup = {
+    projectName: string | null;
+    machineCount: number;
+    fileCount: number;
+    lanes: Array<RunTimelineLane>;
+};
+
+export type RunTimelineLane = {
+    shardIndex: number | null;
+    bars: Array<RunTimelineBar>;
 };
 
 export type RunTimelineBar = {
@@ -744,25 +763,6 @@ export type RunTimelineBar = {
     startedAt: string;
 };
 
-export type RunTimelineLane = {
-    shardIndex: number | null;
-    bars: Array<RunTimelineBar>;
-};
-
-export type RunTimelineGroup = {
-    projectName: string | null;
-    machineCount: number;
-    fileCount: number;
-    lanes: Array<RunTimelineLane>;
-};
-
-export type RunTimelineResponse = {
-    startedAt: string;
-    finishedAt: string | null;
-    wallMs: number;
-    groups: Array<RunTimelineGroup>;
-};
-
 export type ArtifactUrlResponse = {
     url: string;
 };
@@ -770,6 +770,10 @@ export type ArtifactUrlResponse = {
 export type SourceResponse = {
     file: string;
     content: string;
+};
+
+export type SecretKeyListResponse = {
+    keys: Array<SecretKeySummary>;
 };
 
 export type SecretKeySummary = {
@@ -787,10 +791,6 @@ export type SecretKeySummary = {
     } | null;
     createdAt: string;
     lastUsedAt: string | null;
-};
-
-export type SecretKeyListResponse = {
-    keys: Array<SecretKeySummary>;
 };
 
 export type SecretKeyCreatedResponse = {
@@ -842,7 +842,7 @@ export type InstanceResponse = {
 export type SlackStatusResponse = {
     configured: boolean;
     connected: boolean;
-    status: 'connected' | 'error';
+    status: 'connected' | 'error' | null;
     teamName: string | null;
     defaultChannel: {
         id: string;
@@ -911,7 +911,7 @@ export type UpdateProjectSlackBody = {
 export type GitHubStatusResponse = {
     configured: boolean;
     connected: boolean;
-    status: 'connected' | 'error';
+    status: 'connected' | 'error' | null;
     accountLogin: string | null;
     postChecks: boolean;
     postComments: boolean;
@@ -950,7 +950,7 @@ export type UpdateProjectGitHubBody = {
 export type GitLabStatusResponse = {
     configured: boolean;
     connected: boolean;
-    status: 'connected' | 'error';
+    status: 'connected' | 'error' | null;
     gitlabUsername: string | null;
     postStatuses: boolean;
     postComments: boolean;
@@ -996,6 +996,15 @@ export type FeedbackResponse = {
     createdAt: string;
 };
 
+export type CreateFeedbackBody = {
+    kind: 'bug' | 'idea' | 'other';
+    message: string;
+    orgId?: string;
+    context?: FeedbackContextBody;
+    screenshot?: string | null;
+    screenshotDeclined?: boolean;
+};
+
 export type FeedbackContextBody = {
     path?: string;
     projectId?: string;
@@ -1005,15 +1014,6 @@ export type FeedbackContextBody = {
         height: number;
     };
     theme?: string;
-};
-
-export type CreateFeedbackBody = {
-    kind: 'bug' | 'idea' | 'other';
-    message: string;
-    orgId?: string;
-    context?: FeedbackContextBody;
-    screenshot?: string | null;
-    screenshotDeclined?: boolean;
 };
 
 export type SignupData = {
