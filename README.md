@@ -52,4 +52,4 @@ The published image is `ghcr.io/getnijam/web-app`. It is the same on every domai
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The license covers the code, not the Nijam name or logo: see [TRADEMARKS.md](TRADEMARKS.md).
