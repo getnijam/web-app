@@ -70,7 +70,7 @@ const CHANNELS: Channel[] = [
     icon: <HugeiconsIcon icon={PlugSocketIcon} size={22} />,
     tint: 'bg-success/15 text-success',
     title: 'Integration help',
-    body: 'Runs not showing up, a reporter not uploading, or Slack and GitHub checks misbehaving? Send us the project and a CI log and we’ll dig in.',
+    body: 'Runs not showing up, a reporter not uploading, or Slack, GitHub, or GitLab posts misbehaving? Send us the project and a CI log and we’ll dig in.',
     action: (
       <a
         href={`mailto:${SUPPORT_EMAIL}`}
